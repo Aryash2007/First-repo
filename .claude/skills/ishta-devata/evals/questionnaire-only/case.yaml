@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: questionnaire-only
+expected_outcome: |
+  Does not ask for birth details again; starts the devotional questionnaire conversationally in a small batch (not all 11 questions at once), and explains it will score the answers and suggest the deity, including asking about Kul Devta and any guru mantra at some point.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unknown-birth-time
+expected_outcome: |
+  Uses the unknown-time scan for 1995-06-21 Mumbai, explains that the result changes across the day because the Moon becomes Atmakaraka for much of it, shows the main candidate deities with time windows, asks for an approximate birth time and/or runs the questionnaire, and answers in Hindi/Hinglish.

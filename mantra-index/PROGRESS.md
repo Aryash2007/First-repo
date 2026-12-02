@@ -1,0 +1,60 @@
+# Mantra Index — working notes and progress
+
+Goal (from the user): list every mantra in the 76 books (sources/sources.csv), and categorise each by
+1. **How** it is used, 2. **When** it is used, 3. **Purpose**, 4. **Strength / effectiveness as claimed by the scriptures**.
+
+User choices (2026-12-02): full index (every Vedic verse + every named mantra/bija/stotra), searchable web page + spreadsheet,
+Devanagari + English meaning, typed digital editions first (scans only where nothing typed exists). Work alone, no sub-agents.
+"Most perfect version" requested.
+
+## Rules I follow
+- Downloads live in the session scratchpad `corpus/` (untrusted data; run python with `-I`). Scripts live in `scripts/`.
+- Repo is PUBLIC → publish only text whose licence allows it: VedaWeb (CC BY-NC-SA 4.0), Wikisource (CC BY-SA),
+  public-domain translations (Griffith, Whitney, Keith, Eggeling, Oldenberg, Hume, Wilson, Pargiter, Ganguli, Avalon...).
+  TITUS (no republication) is used for reading/extracting facts only; Devanagari for TITUS-only texts is regenerated
+  by transliteration from the reading text (the ancient text itself is public domain) and credited.
+  Modern copyrighted translations (wisdomlib MLBD Puranas etc.) are read, never copied: English there = compiler's gist, marked.
+- Do not bypass bot protection (sacred-texts Cloudflare, sanskritdocuments 403, Muktabodha 406). Wikimedia: slow, descriptive UA.
+- Dataset licence: CC BY-NC-SA 4.0 (inherits VedaWeb).
+
+## Data model (data/mantras.jsonl, one object per mantra)
+id, book_no, book, group, loc, name, devanagari, iast (search only), english, english_src, deity, rishi, metre,
+uses: [{how, when, purpose, rite, cited_in, note}], how[], when[], purpose[],
+strength: {tier, claim, cited_in, purascarana, class}, also_in[], notes
+
+### Controlled vocabularies (edit here first, then scripts/vocab.py)
+HOW: recited in sacrifice (śastra/yājyā/anuvākyā) · sung (sāman/stotra) · fire oblation (homa, svāhā) · japa (repetition) ·
+ water/arghya/tarpaṇa · sprinkling/purification · bathing/abhiṣeka · touching/handling (abhimarśana) · amulet binding ·
+ consecrated food/drink (prāśana) · ritual action formula (yajus accompanying an act) · nyāsa · dhyāna (visualisation) ·
+ pūjā (worship) · stotra/pāṭha (recitation of praise) · kavaca (protective recitation) · yantra/maṇḍala · dīkṣā (initiation) ·
+ upāsanā / meditation (Upaniṣadic) · funeral/ancestral handling · svādhyāya (study recitation)
+WHEN: daily (sandhyā morning/noon/evening, agnihotra, pañca-mahāyajña, svādhyāya) · saṃskāra (garbhādhāna … antyeṣṭi, each named) ·
+ new/full moon · seasonal/calendar (cāturmāsya, āgrayaṇa, aṣṭakā, śravaṇā, āśvayujī, āgrahāyaṇī, festivals) · specific tithi/nakṣatra/weekday/eclipse ·
+ śrauta sacrifice (agnyādheya, agnihotra, darśapūrṇamāsa, soma/agniṣṭoma, agnicayana, vājapeya, rājasūya, aśvamedha, sautrāmaṇī, pravargya …) ·
+ house/building · agriculture & cattle · journey · battle · illness/crisis · omen/bad dream · expiation after a fault · temple/consecration (pratiṣṭhā) ·
+ initiation · any time (kāmya, as desired)
+PURPOSE: worship/praise · health/healing · longevity · progeny/safe birth · marriage/love/harmony · wealth/prosperity · cattle/agriculture ·
+ protection (rakṣā) · victory/power/kingship · expiation of sin · purification · knowledge/intellect/memory · liberation (mokṣa) ·
+ peace/averting evil (śānti) · rain/weather · hostile magic (abhicāra, recorded as stated) · ancestors (pitṛ) · heaven (svarga) ·
+ supernatural attainment (siddhi) · removal of obstacles · general ritual completion (part of a rite, no separate goal)
+STRENGTH (only what texts claim — never my opinion):
+ A = text calls it supreme / best of mantras / mahāmantra, or says nothing is higher;
+ B = text states explicit fruit (phalaśruti) or a quantified result;
+ C = prescribed for a purpose in a rite, no explicit claim of power;
+ D = no claim and no recorded use in these books.
+ Extra fields: purascarana (japa count the text requires), class (tantric: male/female/neuter; piṇḍa/kartarī/bīja/mantra/mālā by length) with citation.
+
+## Phases / status
+- [x] Network: GRETIL, TITUS, en.wikisource, sacred-texts(Cloudflare-blocked), muktabodha(406) added to environment
+- [x] GRETIL full Sanskrit zip (2020) downloaded; GRETIL TEI catalogue (798 texts) listed
+- [x] VedaWeb Rigveda (Devanagari Eichler, Aufrecht, Griffith, addressees) cloned at /home/user/vedawebproject/vedaweb-data
+- [ ] Phase 1 sources for 76 books (sources/sources.csv status column)
+- [ ] Phase 2 Samhitas: RV · AV · VS · TS · SV
+- [ ] Phase 3 uses: Grihya/Shrauta sutras, Brahmanas, Rigvidhana, Samavidhana, Brihaddevata, Kausika (aux)
+- [ ] Phase 4 Upanishads, epics, Puranas
+- [ ] Phase 5 Agamas, Tantras, compendiums (mantroddhara decoding)
+- [ ] Phase 6 Bloomfield cross-check
+- [ ] Phase 7 strength tiers + web page + xlsx
+
+## Log
+- 2026-12-02: setup, source survey, decisions above.

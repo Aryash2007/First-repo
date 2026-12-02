@@ -1,6 +1,6 @@
 ---
 name: ishta-devata
-description: Find a person's Ishta Devata (chosen/personal deity, इष्ट देवता / isht dev) using classical Vedic astrology — Jaimini's Atmakaraka → Karakamsha → 12th-house rule from BPHS and the Jaimini Sutras — plus Palana Devata, Dharma Devata, Atmakaraka lesson, nakshatra deity, mantras and a practice plan; or, with no birth details, through a devotional questionnaire. Use this whenever someone asks "who is my ishta devta / isht dev / which god should I worship / kis bhagwan ki puja karu", shares a date, time and place of birth (or kundli planet degrees) and asks about deity, upasana, mantra or spiritual remedy, mentions Atmakaraka, Karakamsha, Palana or Dharma devata, asks about Kul Devta versus Ishta, or wants to find someone else's ishta devta by asking them questions — even if they don't use the word "skill" or "astrology".
+description: Find a person's Ishta Devata (chosen/personal deity, इष्ट देवता / isht dev) using classical Vedic astrology — Jaimini's Atmakaraka → Karakamsha → 12th-house rule from BPHS and the Jaimini Sutras — plus Palana Devata, Dharma Devata, Atmakaraka lesson, nakshatra deity, mantras and a practice plan; or, with no birth details, through a devotional questionnaire. Use this whenever someone asks "who is my ishta devta / isht dev / which god should I worship / kis bhagwan ki puja karu", shares a date, time and place of birth (or kundli planet degrees) and asks about deity, upasana, mantra or spiritual remedy, mentions Atmakaraka, Karakamsha, Palana or Dharma devata, asks about Kul Devta versus Ishta, or wants to find someone else's ishta devta by asking them questions — even if they don't use the word "skill" or "astrology". Also for questions about one's OWN longevity, ayurdaya, maraka or "death time" (own chart only).
 ---
 
 # Ishta Devata
@@ -195,6 +195,40 @@ before writing the practice section, and for any kshudra-devata, Rahu or Ketu re
 - **Birth details are personal.** Don't send them to outside services; the calculator
   runs locally. Looking up a town's coordinates is fine — send only the place name.
 
+## Longevity and death-period reading (own chart only)
+
+The skill can compute classical longevity (ayurdaya) and maraka (death) periods exactly as BPHS,
+Jaimini, Brihat Jataka, Phaladeepika, Jataka Parijata and Saravali describe them. The user who
+set up this skill decided this runs **only for the person's own chart**:
+
+- Run it only when the person asks about **their own** birth details. Ask them to confirm the
+  details are theirs if it is not obvious; pass `--confirm-own-chart` only after they have.
+- For anyone else (a parent, partner, friend, client, celebrity, or "just checking"), do not
+  compute it. Explain the methods instead (`references/longevity-methods.md`) and say this
+  reading is only done for one's own chart.
+- If the person seems frightened, unwell or in crisis, put the reading aside, respond with care,
+  and encourage them to talk to someone they trust or a doctor; offer local helplines if there
+  is any hint of self-harm.
+
+```bash
+python3 scripts/longevity.py --confirm-own-chart --date 1990-08-15 --time 14:35 --place Delhi
+```
+
+The output has, in order: which method applies by strength (Shadbala); the lifespan from each
+book's variant; the three-pair class; Jaimini's Shoola dashas; the maraka planets; every
+danger period (dasha–antardasha) in the class window; and the single period a traditional
+astrologer would name. Present it in that spirit:
+
+1. Lead with the **range** and the **life class**, and how much the books disagree.
+2. List the danger periods as periods for care (health, caution), not as dates of death.
+3. Give the single "traditional" period clearly labelled as the classical method's answer.
+4. Always include the back-test result from `references/longevity-methods.md` §9 in plain
+   words: on eight historical charts printed in the books, the single predicted period never
+   contained the actual death, and the danger periods did worse than chance. The books
+   themselves (BPHS 43.1-3, Saravali 39.25, Katha Upanishad 1.1.21-29) say lifespan is uncertain
+   and shaped by conduct — say so.
+5. Read every CAUTION line the script prints (births near sunrise, close strengths).
+
 ## Reference files
 
 - `references/methods-and-sources.md` — the classical basis (Jaimini sutras, BPHS
@@ -206,3 +240,7 @@ before writing the practice section, and for any kshudra-devata, Rahu or Ketu re
 - `scripts/ishta_devata.py` — chart calculator (`--help` for all options).
 - `scripts/questionnaire.py` — interview and scorer.
 - `scripts/devata_data.py` — all tables (edit here to change a mapping everywhere).
+- `references/longevity-methods.md` — every longevity/maraka rule with book and verse, edition
+  differences, verification and back-test results. Read before presenting a longevity reading.
+- `scripts/longevity.py` (+ `ayurdaya.py`, `shadbala.py`, `dasha.py`) — the longevity engine.
+- `tests/` — book worked-example tests and the recorded-deaths back-test.

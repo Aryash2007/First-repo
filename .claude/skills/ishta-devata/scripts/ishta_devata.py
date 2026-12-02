@@ -282,7 +282,7 @@ def read_house(chart, target, varga, purpose):
         if "Ketu" in occ and non_ketu:
             named = [p for p in non_ketu if p in ("Sun", "Moon", "Venus", "Mars")]
             if named:
-                notes.append(f"Ketu sits with {', '.join(named)}: BPHS 33.68-71 names exactly these "
+                notes.append(f"Ketu sits with {', '.join(named)}: BPHS 33.63-74 (Santhanam) names exactly these "
                              f"combinations (Ketu+Sun Shiva, +Moon Gauri, +Venus Lakshmi, +Mars Skanda), "
                              f"so the companion's deity rules, with a strong renunciation colour.")
             else:
@@ -308,10 +308,10 @@ def read_house(chart, target, varga, purpose):
             kshudra = True
         elif target in (9, 10):
             notes.append("Saturn is in its own sign (Capricorn/Aquarius). Some read Saturn's signs as "
-                         "'malefic signs' (giving kshudra devata, BPHS 33.73); most take Saturn's own "
+                         "'malefic signs' (giving kshudra devata, BPHS 33.63-74); most take Saturn's own "
                          "sign as strength and read Vishnu.")
     if basis != "lord of empty house" and primary == "Venus" and target in (0, 4, 7, 9, 10):
-        notes.append("Venus is in a malefic-owned sign. Some editions of Jaimini (1.2.81 'Shukre cha') "
+        notes.append("Venus is in a malefic-owned sign. Jaimini 1.2.81 'Shukre cha' and BPHS 33.63-74 ('Venus and Saturn ... in a malefic's sign') "
                      "extend the kshudra-devata rule to Venus here; most practitioners still read Lakshmi.")
     if primary == "Rahu":
         notes.append("BPHS reads Rahu here as Durga 'or a kshudra devata'; fierce forms of the Mother "

@@ -3,6 +3,45 @@
 Read this when the person asks *on what basis* a deity is chosen, wants the
 scriptural references, or follows a teacher whose method differs from the default.
 
+## Book-verified basis (read in the scanned editions)
+
+The rules this skill uses were checked line by line in scans of published editions (see
+`longevity-methods.md` §1 for the list). What the books themselves say:
+
+- **BPHS 33.63-74 (Santhanam):** "If the Sun and Ketu are in the said 12th the native will worship
+  Lord Siva. The Moon and Ketu ... Gauri ... Venus and Ketu ... Lakshmi ... and a wealthy person.
+  Mars and Ketu ... Lord Subramanya. Rahu in the 12th from Karakamsa will make one worship Durga or
+  some mean deity. Ketu alone ... Subramanya's or Ganesa's worshipper. If Saturn is in the said
+  12th in a malefic's sign one will worship mean deities. Venus and Saturn in the said 12th in a
+  malefic's sign will also ... Similar inferences can be drawn from the 6th Navamsa counted from
+  Amatya Karaka's Navamsa." — the last sentence is the textual source of the **Palana Devata**.
+  The 1923 Khemaraj Sanskrit (ch.9 v.66-79) confirms the table and adds Ketu → Heramba (Ganesha),
+  Ketu in Aries/Sagittarius with benefic aspect → kaivalya (liberation).
+- **Jaimini 1.2.68-83 (B. S. Rao):** 68 benefics in the 12th → superior worlds; 70 Mesha/Dhanus
+  12th with Ketu → moksha; 71 malefics there → no bliss; 72 *Ravi-Ketubhyam Shive bhaktih*
+  (Sun **with** Ketu → Shiva); 73 Moon → Gauri; 74 Venus → Lakshmi; 75 Mars → Skanda; 76 Mercury
+  and Saturn → Vishnu; 77 Jupiter → Samba Shiva; 78 Rahu → "evil spirits and Durga"; 79 Ketu →
+  Ganesa and Kumaraswami; 80 Saturn in an evil sign → kshudra devata; 81 Venus likewise;
+  82 *Amatya dase caivam* (same from the 6th of the Amatyakaraka); 83 two malefics in trines →
+  mantra/tantra. Rao reads these as planets **in** the Karakamsha; Abhyankar, Parashara and Rath
+  (Crux 15.5) apply them to the **12th** from it.
+- **BPHS ch.2 (avatars):** Sun–Rama, Moon–Krishna, Mars–Narasimha, Mercury–Buddha, Jupiter–Vamana,
+  Venus–Parashurama, Saturn–Kurma, Rahu–Varaha, Ketu–Matsya (Meena) — confirmed in the Sanskrit.
+- **Planetary deities in the other books:** BPHS ch.3 sl.18 and Jataka Parijata 2.20-21
+  (Agni, Varuna, Subrahmanya/Kumara, Vishnu, Indra, Sachi, Brahma); Brihat Jataka II.5
+  (Agni, Ambu, Kumara, Kesava, Indra, Indrani, Ka/Brahma); **Phaladeepika II (Rudra, Amba, Guha,
+  Vishnu, Brahman, Lakshmi, Kala, Adisesha, Brahman)** — Phaladeepika is closest to the Jaimini
+  Ishta table.
+- **D20 (BPHS ch.6 sl.17-21):** "Vimsamsa for worship"; its 40 goddesses are in `devata_data.py`.
+- **Crux of Vedic Astrology 15.5 (Rath):** Ishta from the 12th from Karakamsa (lord if empty),
+  refined in D20; 6th from Amatyakaraka for material sustenance; 4th house kula devata.
+- **Renunciation (Pravrajya) by the strongest planet:** Brihat Jataka XV.1, Saravali 20.30-36,
+  Phaladeepika 27, BPHS 79 — each lists the sect for each planet (e.g. BJ: Vriddha devoted to
+  Eswara, Ajivika to Vishnu).
+
+The web pages and videos below were the starting point; where they differ from the books, the
+books are followed.
+
 ## Contents
 1. The terms: Ishta, Kula, Palana, Dharma devata
 2. The classical basis (Jaimini, Parashara)
@@ -185,7 +224,7 @@ Sadhana-focused teachers stress that the Ishta is revealed through practice and 
 - On choosing a deity in Hindu practice: https://en.wikipedia.org/wiki/Ishtadevata, https://himalayanacademy.com/view/gr_2001-04-02_how-do-i-choose-a-god-to
 - Calculators reviewed: AstroSage, AstroTalk, InstaAstro, VedicMarga, OnlineJyotish, PanchangBodh, KundliGPT. They mostly use the 7-karaka Karakamsha method, and some use the Moon nakshatra.
 
-## 8. What could not be verified
+## 8. What could not be verified (initial web research — since superseded by the book reading above)
 - Direct page fetches were blocked while this skill was researched. The verse
   contents above were confirmed through search-result extracts of the sites listed. Jaimini
   sutras 72–76 and BPHS 33.68–70 and 33.73 were confirmed this way. The wording of sutras 77–81 follows

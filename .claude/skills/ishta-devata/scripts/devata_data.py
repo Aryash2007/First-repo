@@ -59,7 +59,8 @@ MOVABLE, FIXED, DUAL = {0, 3, 6, 9}, {1, 4, 7, 10}, {2, 5, 8, 11}
 # ---------------------------------------------------------------------------
 # Planet -> deity, by tradition
 # ---------------------------------------------------------------------------
-# "jaimini": Jaimini Upadesa Sutras 1.2.72-81 and BPHS ch. 33 (Karakamsha phala).
+# "jaimini": Jaimini Upadesa Sutras 1.2.72-82 (B. S. Rao) and BPHS 33.63-74 (Santhanam) /
+#            Khemaraj Sanskrit ch.9 v.66-79 — all verified in the book scans.
 #            These are the rules astrologers use for the Ishta Devata.
 # "avatar":  BPHS ch. 2 (Avatara-kathana): Vishnu's incarnations from the grahas.
 #            Use for people of Vaishnava temperament.
@@ -68,17 +69,17 @@ MOVABLE, FIXED, DUAL = {0, 3, 6, 9}, {1, 4, 7, 10}, {2, 5, 8, 11}
 PLANET_DEITY = {
     "Sun": {
         "jaimini": "Shiva",
-        "jaimini_note": "Sun (alone or with Ketu) -> devotion to Shiva (Jaimini 1.2.72; BPHS 33.68)",
+        "jaimini_note": "Sun with Ketu -> Shiva (Jaimini 1.2.72 'Ravi-Ketubhyam Shive bhaktih'; BPHS 33.63-74); the Sun alone is read the same way by later teachers",
         "avatar": "Rama", "mahavidya": "Matangi", "popular": ["Surya Narayana", "Gayatri"],
     },
     "Moon": {
         "jaimini": "Gauri (Parvati)",
-        "jaimini_note": "Moon -> Gauri, Shiva's consort (Jaimini 1.2.73; BPHS 33.69 with Ketu)",
+        "jaimini_note": "Moon -> Gauri, Shiva's consort (Jaimini 1.2.73; BPHS 33.63-74, Moon with Ketu)",
         "avatar": "Krishna", "mahavidya": "Bhuvaneshwari", "popular": ["Parvati", "Lalita", "Annapurna"],
     },
     "Mars": {
         "jaimini": "Skanda (Kartikeya / Murugan / Subrahmanya)",
-        "jaimini_note": "Mars -> Skanda (Jaimini 1.2.75; BPHS 33.71 with Ketu)",
+        "jaimini_note": "Mars -> Skanda (Jaimini 1.2.75; BPHS 33.63-74, Mars with Ketu -> Subramanya)",
         "avatar": "Narasimha", "mahavidya": "Bagalamukhi", "popular": ["Hanuman"],
     },
     "Mercury": {
@@ -93,23 +94,23 @@ PLANET_DEITY = {
     },
     "Venus": {
         "jaimini": "Lakshmi",
-        "jaimini_note": "Venus -> Lakshmi (Jaimini 1.2.74; BPHS 33.70 with Ketu)",
+        "jaimini_note": "Venus -> Lakshmi (Jaimini 1.2.74; BPHS 33.63-74, Venus with Ketu, 'and a wealthy person')",
         "avatar": "Parashurama", "mahavidya": "Kamala", "popular": ["Mahalakshmi", "Annapurna"],
     },
     "Saturn": {
         "jaimini": "Vishnu",
         "jaimini_note": ("Mercury and Saturn -> Vishnu (Jaimini 1.2.76); but Saturn in a "
-                         "malefic sign -> kshudra devata (Jaimini 1.2.80; BPHS 33.73)"),
+                         "malefic sign -> kshudra devata (Jaimini 1.2.80; BPHS 33.63-74)"),
         "avatar": "Kurma", "mahavidya": "Kali", "popular": ["Narayana", "Hanuman", "Shani"],
     },
     "Rahu": {
         "jaimini": "Durga (in her Tamasic form)",
-        "jaimini_note": "Rahu -> Tamasi Durga (Jaimini 1.2.78); BPHS: Durga or a kshudra devata",
+        "jaimini_note": "Rahu -> 'tamasyam Durgayam ca' (Jaimini 1.2.78; B. S. Rao: 'evil spirits and Durga'); BPHS 33.63-74: 'Durga or some mean deity'",
         "avatar": "Varaha", "mahavidya": "Chhinnamasta", "popular": ["Durga", "Kali", "Chamunda"],
     },
     "Ketu": {
         "jaimini": "Ganesha (or Skanda)",
-        "jaimini_note": "Ketu alone -> Ganesha or Skanda (Jaimini 1.2.79; BPHS ch. 33)",
+        "jaimini_note": "Ketu -> Ganesa and Kumaraswami/Skanda (Jaimini 1.2.79); BPHS 33.63-74: Ketu alone -> Subramanya or Ganesa; Sanskrit adds Heramba",
         "avatar": "Matsya", "mahavidya": "Dhumavati", "popular": ["Ganesha"],
     },
 }
@@ -255,11 +256,12 @@ NAKSHATRAS = [
     ("Purva Bhadrapada", "Aja Ekapada"), ("Uttara Bhadrapada", "Ahir Budhnya"), ("Revati", "Pushan"),
 ]
 
-# Vimshamsha (D20) presiding deities, BPHS ch. 7 (Santhanam ed.): odd signs, even signs.
+# Vimshamsha (D20) presiding deities, BPHS ch.6 sl.17-21 (Santhanam): odd signs, even signs.
+# ("Megha" as printed by Santhanam; other editions read "Medha".) BPHS: D20 is for worship.
 D20_ODD = ["Kali", "Gauri", "Jaya", "Lakshmi", "Vijaya", "Vimala", "Sati", "Tara",
            "Jwalamukhi", "Shweta", "Lalita", "Bagalamukhi", "Pratyangira", "Shachi",
            "Raudri", "Bhavani", "Varada", "Jaya", "Tripura", "Sumukhi"]
-D20_EVEN = ["Daya", "Medha", "Chhinnashirsha", "Pishachini", "Dhumavati", "Matangi", "Bala",
+D20_EVEN = ["Daya", "Megha", "Chhinnashirsha", "Pishachini", "Dhumavati", "Matangi", "Bala",
             "Bhadra", "Aruna", "Anala", "Pingala", "Chuchchuka", "Ghora", "Varahi",
             "Vaishnavi", "Sita", "Bhuvaneshi", "Bhairavi", "Mangala", "Aparajita"]
 

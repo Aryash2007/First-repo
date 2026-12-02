@@ -26,5 +26,16 @@ python3 .claude/skills/ishta-devata/scripts/ishta_devata.py --date 1990-08-15 --
 python3 .claude/skills/ishta-devata/scripts/questionnaire.py --print
 ```
 
-Sources, method comparisons and the YouTube lectures consulted are in
-`.claude/skills/ishta-devata/references/methods-and-sources.md`.
+It also computes a **classical longevity / death-period reading for one's own chart only**
+(`scripts/longevity.py --confirm-own-chart ...`): Pindayu, Amsayu and Nisargayu with the
+haranas as BPHS, Brihat Jataka and Jataka Parijata give them, the BPHS/Jaimini three-pair
+method, Jaimini's Shoola dasha, maraka dashas, and the single period a traditional astrologer
+would name. The code reproduces Santhanam's worked BPHS example to four decimals
+(`tests/test_ayurdaya_book_examples.py`); a back-test on eight historical charts from the books
+(`tests/backtest_recorded_deaths.py`) shows the methods themselves did not predict those deaths.
+
+Sources: every rule was read in scans of published editions of BPHS, the Jaimini Sutras,
+Brihat Jataka, Phaladeepika, Saravali, Jataka Parijata, Jataka Chandrika / Laghu Parashari,
+Uttara Kalamrita, Bhavartha Ratnakara, Crux of Vedic Astrology, the Garuda Purana and the
+Katha Upanishad (English and Sanskrit). See `references/methods-and-sources.md` and
+`references/longevity-methods.md` in the skill folder.

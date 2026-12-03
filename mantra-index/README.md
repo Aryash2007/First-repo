@@ -21,12 +21,12 @@ that its sources do not say; where a record carries only the compiler's summary 
 
 | | |
 |---|---|
-| Records (mantra verses / formulas / hymn verses) | ≈ 55,000 |
-| Records with at least one recorded use | ≈ 50,000 |
-| Uses recorded (with source quotation) | ≈ 84,000 |
-| Strength tiers | A ≈ 6,000 · B ≈ 14,600 · C ≈ 29,300 · D ≈ 5,200 |
+| Records (mantra verses / formulas / hymn verses) | ≈ 60,000 |
+| Records with at least one recorded use | ≈ 54,000 |
+| Uses recorded (with source quotation) | ≈ 88,000 |
+| Strength tiers | A ≈ 6,100 · B ≈ 15,000 · C ≈ 33,300 · D ≈ 5,200 |
 | Explicit mantra formulas with tantric class | ≈ 800 |
-| Records with a prescribed japa / homa count | ≈ 3,500 |
+| Records with a prescribed japa / homa count | ≈ 3,900 |
 | Records with English translation | ≈ 19,900 |
 
 ## How to read a record
@@ -92,9 +92,9 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
 | 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291 | scanned verse by verse from Sanskrit Wikisource |
 | 46 Skanda | GRETIL (Adhy. 1–31, Revākhaṇḍa) + all khaṇḍas from Sanskrit Wikisource (1,730 chapter pages), scanned verse by verse |
 | 52 Kāmika, 56–63, 65–66 | scanned (Wikisource / GRETIL / Muktabodha) |
-| 53 Kāraṇa, 54 Ajita, 71 Śāradātilaka | from OCR of printed editions — only verses with mantra content kept; OCR errors possible |
+| 53 Kāraṇa, 54 Ajita, 64 Rudrayāmala (Uttaratantra), 71 Śāradātilaka, 72 Mantra-mahodadhi | from OCR of printed editions (Rudrayāmala: R. P. Tripathi's edition, 58 of 66 paṭalas; Mantra-mahodadhi: 24 of 25 taraṅgas) — verses with mantra content kept; OCR errors possible |
 | 73 Mantra-mahārṇava | only the part available on Wikisource |
-| 55 Raurava, 64 Rudrayāmala, 70 Prapañcasāra, 72 Mantra-mahodadhi, 74 Mantramuktāvalī, 75 Tantrasāra | no usable digital text found (scans are commentary-heavy or unreadable by OCR); not indexed |
+| 55 Raurava, 70 Prapañcasāra, 74 Mantramuktāvalī, 75 Tantrasāra (Kṛṣṇānanda) | no usable digital text found — Raurava's scan OCR is unreadable, the Prapañcasāra scans are commentary-dominated, the Mantramuktāvalī exists only as manuscript images, the Tantrasāra scan yields almost no verses; not indexed |
 | 69 Bṛhaddevatā | used for deity / legend notes on the Ṛgveda verses it cites |
 | 76 Bloomfield | coverage check: RV 96.9 %, AV 88 %, VS 94.5 % of index records found in the concordance |
 

@@ -48,6 +48,9 @@ SATKARMA = [(r"śānti|śāntik", "śānti (pacification)"), (r"vaśy|vaśīkar"
             (r"māraṇ|mārayet", "māraṇa (killing)"), (r"puṣṭi|pauṣṭik", "puṣṭi (prosperity)")]
 
 
+COMPENDIA = {"MMD", "SarT", "MKaum", "PurasA", "MMarn", "RudY", "TantraR"}  # texts made almost entirely of mantra rules
+
+
 def mscore(t):
     t = t.replace("-", "")
     sc = sum(1 for rx in MFEAT if re.search(rx, t)) + min(2, len(bija.hints(t)))
@@ -59,7 +62,8 @@ def mscore(t):
 def mantra_rule_rows(key, bno, bname, src, verses, taken):
     """Verses carrying mantra-rule content (not already in a hymn/annotated block), grouped into passages."""
     rows, st = [], Counter()
-    sel = [i for i, v in enumerate(verses) if v["ref"] not in taken and mscore(v["text"]) >= 3]
+    thr = 2 if key in COMPENDIA else 3
+    sel = [i for i, v in enumerate(verses) if v["ref"] not in taken and mscore(v["text"]) >= thr]
     groups, cur = [], []
     for i in sel:
         if cur and (i - cur[-1] > 2 or verses[i]["ch"] != verses[cur[-1]]["ch"]):
@@ -107,7 +111,7 @@ def main():
     for key, bno, bname, verses in tantra_texts.load_all():
         src = "GRETIL (CC BY-NC-SA)" if key in ("VBT", "VaikhMP") else (
             "Muktabodha e-text via Sanskrit Wikisource (CC BY-NC)" if key == "MNT" else (
-                "archive.org scan (OCR of printed edition; root verses only; may contain OCR errors)" if key == "SarT"
+                "archive.org scan (OCR of printed edition; root verses only; may contain OCR errors)" if key in ("SarT", "MMD", "RudY", "AjitaA", "KaranaA")
                 else "Sanskrit Wikisource (CC BY-SA)"))
         if key == "VaikhMP":
             rows = vaikhanasa_rows(key, bno, bname, verses)

@@ -166,7 +166,7 @@ ORDN = ["प्रथम", "द्वितीय", "तृतीय", "चत�
 HINDI = re.compile(r"(?:^|\s)(?:है|हैं|होता|होती|होते|करना|करें|करे|करके|के|की|का|में|से|और|यह|इस|उस|भी|लिए|चाहिए|हो|गया|गये|जाता|वाला|अर्थात्‌?)(?=\s|$|।)")
 
 
-def ocr_root_verses(paths, title):
+def ocr_root_verses(paths, title, unit="पटल"):
     """Root verses from an OCR'd printed edition with commentary/translation: a verse-metre line pair whose second line
     ends '॥ n ॥', with no Hindi function words and no commentary tell-tales. Chapter from the running headers
     '<ordinal> पटलः' (fuzzy-matched against the ordinals, as OCR garbles them)."""
@@ -178,7 +178,7 @@ def ocr_root_verses(paths, title):
             continue
         lines = [l.strip() for l in open(p, encoding="utf-8", errors="replace").read().split("\n")]
         for i in range(1, len(lines)):
-            mh = re.match(r"^[\^\s]*(?:अथ\s*)?(\S{2,12}?)ः?\s*पटल[ःः:]", lines[i])
+            mh = re.match(r"^[\^\s]*(?:अथ\s*)?(\S{2,12}?)ः?\s*" + unit + r"[ःः:]", lines[i])
             if mh and "समाप्त" not in lines[i]:
                 w = mh.group(1).rstrip("ः:")
                 c = difflib.get_close_matches(w, ords, n=1, cutoff=0.6)
@@ -324,10 +324,13 @@ def ocr_inline_verses(path, title, minlen=25):
             if len(txt) < minlen or n > 400:
                 continue
             txt = re.split(r"[।॥]", txt)
-            txt = " । ".join(x.strip() for x in txt[-2:] if x.strip())
+            txt = " । ".join(x.strip() for x in txt[-4:] if x.strip())
             ref = f"{ch}.{n}"
-            if ref in seen:
-                continue
+            if ref in seen:  # numbering restarts inside the chapter (stotras, sub-sections): keep with a suffix
+                k = 2
+                while f"{ref}~{k}" in seen:
+                    k += 1
+                ref = f"{ref}~{k}"
             seen.add(ref)
             out.append({"ref": ref, "ch": str(ch), "v": str(n), "text": deva_to_iast(txt.replace(" । ", " / ")), "deva": txt + " ॥",
                         "speaker": "", "title": f"{title}, paṭala {ch}", "colophon": "", "ocr": True})
@@ -341,3 +344,53 @@ _replace("AjitaA", ("AjitaA", 54, "Ajita Āgama, vol. I (OCR of the IFP critical
                     lambda: ocr_inline_verses(os.path.join(_AG, "AjitagamaVolIN.R.Bhatt/Ajitagama Vol I - N.R. Bhatt_djvu.txt"), "Ajita Āgama")))
 _replace("KaranaA", ("KaranaA", 53, "Kāraṇa Āgama (OCR of a printed edition; mantra-rule verses only; may contain OCR errors)",
                      lambda: ocr_inline_verses(os.path.join(_AG, "juje-karanagama-ed.-ram-chandra-pandey/Karanagama - Ed. Ram Chandra Pandey_djvu.txt"), "Kāraṇa Āgama")))
+
+
+def mantramahodadhi():
+    p = os.path.join(CORPUS, "ia/tantra3/unas-mantra-mahodadhi-mahidhar-trans.-by-sudhakar-malav/"
+                     "Mantra Mahodadhi - Mahidhar - Trans. by Sudhakar Malaviya_djvu.txt")
+    return ocr_root_verses([p], "Mantra-mahodadhi", unit="तरङ्ग")
+
+
+_replace("MMD", ("MMD", 72, "Mantra-mahodadhi of Mahīdhara (root verses from OCR of a printed edition; may contain OCR errors)",
+                 mantramahodadhi))
+
+
+ORDN_EXT = ORDN + ["षड्विंश", "सप्तविंश", "अष्टाविंश", "एकोनत्रिंश", "त्रिंश", "एकत्रिंश", "द्वात्रिंश", "त्रयस्त्रिंश",
+                   "चतुस्त्रिंश", "पञ्चत्रिंश", "षट्त्रिंश", "सप्तत्रिंश", "अष्टात्रिंश", "एकोनचत्वारिंश", "चत्वारिंश",
+                   "एकचत्वारिंश", "द्विचत्वारिंश", "त्रिचत्वारिंश", "चतुश्चत्वारिंश", "पञ्चचत्वारिंश", "षट्चत्वारिंश",
+                   "सप्तचत्वारिंश", "अष्टचत्वारिंश", "एकोनपञ्चाश", "पञ्चाश", "एकपञ्चाश", "द्विपञ्चाश", "त्रिपञ्चाश",
+                   "चतुःपञ्चाश", "पञ्चपञ्चाश", "षट्पञ्चाश", "सप्तपञ्चाश", "अष्टपञ्चाश", "एकोनषष्टितम", "षष्टितम",
+                   "एकषष्टितम", "द्विषष्टितम", "त्रिषष्टितम", "चतुःषष्टितम", "पञ्चषष्टितम", "षट्षष्टितम"]
+
+
+def rudrayamala():
+    """Rudrayāmala, Uttaratantra (ed. R. P. Tripathi, 2 parts; OCR). Chapters from '<ordinal> पटलः' headings with
+    ordinals up to 66 (strict fuzzy match)."""
+    import difflib
+    base = os.path.join(CORPUS, "ia/tantra4")
+    parts = ["QjOF_rudrayamalam-uttar-tantra-part-1-of-madan-mishra-by-ram-prasad-tripathi-sampurna",
+             "RudrayamalamUttaraTantramIIRamPrasadTripathi"]
+    global ORDN
+    saved = ORDN
+    out = []
+    try:
+        ORDN = ORDN_EXT
+        for d in parts:
+            dd = os.path.join(base, d)
+            if not os.path.isdir(dd):
+                continue
+            f = os.path.join(dd, [x for x in os.listdir(dd) if x.endswith(".txt")][0])
+            out += ocr_inline_verses(f, "Rudrayāmala (Uttaratantra)")
+    finally:
+        ORDN = saved
+    res, seen = [], set()
+    for v in out:
+        while v["ref"] in seen:
+            v = {**v, "ref": v["ref"] + "'"}
+        seen.add(v["ref"])
+        res.append(v)
+    return res
+
+
+_replace("RudY", ("RudY", 64, "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)", rudrayamala))

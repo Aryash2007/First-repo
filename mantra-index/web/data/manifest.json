@@ -697,9 +697,9 @@
   {
    "key": "TantraR",
    "book": "Tantrarāja Tantra (root verses from the edition with the Manoramā commentary)",
-   "count": 161,
+   "count": 659,
    "file": "TantraR.json",
-   "with_use": 161
+   "with_use": 659
   },
   {
    "key": "TripR",
@@ -718,37 +718,51 @@
   {
    "key": "SarT",
    "book": "Śāradātilaka of Lakṣmaṇa Deśika (root verses from OCR of a printed edition; may contain OCR errors)",
-   "count": 241,
+   "count": 580,
    "file": "SarT.json",
-   "with_use": 241
+   "with_use": 580
   },
   {
    "key": "PurasA",
    "book": "Puraścaryārṇava (supplementary mantra compendium, outside the 76-book list)",
-   "count": 662,
+   "count": 1784,
    "file": "PurasA.json",
-   "with_use": 662
+   "with_use": 1784
   },
   {
    "key": "MKaum",
    "book": "Mantrakaumudī (supplementary mantra compendium, outside the 76-book list)",
-   "count": 242,
+   "count": 651,
    "file": "MKaum.json",
-   "with_use": 242
+   "with_use": 651
   },
   {
    "key": "AjitaA",
    "book": "Ajita Āgama, vol. I (OCR of the IFP critical edition; mantra-rule verses only; may contain OCR errors)",
-   "count": 10,
+   "count": 36,
    "file": "AjitaA.json",
-   "with_use": 10
+   "with_use": 36
   },
   {
    "key": "KaranaA",
    "book": "Kāraṇa Āgama (OCR of a printed edition; mantra-rule verses only; may contain OCR errors)",
-   "count": 14,
+   "count": 30,
    "file": "KaranaA.json",
-   "with_use": 14
+   "with_use": 30
+  },
+  {
+   "key": "MMD",
+   "book": "Mantra-mahodadhi of Mahīdhara (root verses from OCR of a printed edition; may contain OCR errors)",
+   "count": 867,
+   "file": "MMD.json",
+   "with_use": 867
+  },
+  {
+   "key": "RudY",
+   "book": "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)",
+   "count": 1246,
+   "file": "RudY.json",
+   "with_use": 1246
   }
  ]
 }

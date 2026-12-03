@@ -112,3 +112,7 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   Release 4 published (Version 4). Pipeline additions: parse_griffith_vs → build_yv (uses ts_keith.json);
   parse_muller → build_upanisad. NEXT: finish Skanda crawl → build_purana → build_puranic_citations → merge → export →
   republish (Artifact list files first) → commit.
+- Release 6: Mantra-mahodadhi (Malaviya ed. OCR, taraṅgas via ocr_root_verses(unit="तरङ्ग")) and Rudrayāmala Uttaratantra
+  (Tripathi ed. OCR, ocr_inline_verses with ordinals to 66; repeated verse numbers kept with '~n' suffix); compendia use
+  mantra-rule threshold 2. Not available: Raurava (OCR garbage), Prapañcasāra (commentary-dominated scans),
+  Mantramuktāvalī (manuscript images), Kṛṣṇānanda's Tantrasāra (scan yields ~60 verses).

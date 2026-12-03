@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 mantra-index/data/work/
 mantra-index/data/mantras.jsonl
+mantra-index/data/mantras.csv

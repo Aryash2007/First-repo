@@ -13,7 +13,7 @@ Every use is quoted with its source passage (Sanskrit) and an English summary. N
 that its sources do not say; where a record carries only the compiler's summary of a passage, this is marked.
 
 * **Web explorer**: `web/index.html` + `web/data/*.json` (published as a private claude.ai artifact).
-* **Spreadsheet**: `data/mantras.xlsx` (one sheet per collection), `data/mantras.csv` (all records).
+* **Spreadsheet**: `data/mantras.xlsx` (one sheet per collection), `data/mantras.csv.gz` (all records, gzipped CSV).
 * **Full data**: `data/mantras.jsonl.gz` (one JSON record per mantra with all uses and quotations).
 * **Coverage check**: `data/bloomfield_coverage.json`.
 

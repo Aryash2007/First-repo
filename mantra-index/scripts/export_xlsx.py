@@ -71,6 +71,8 @@ def main():
     wb.save(os.path.join(DATA, "mantras.xlsx"))
     with open(os.path.join(DATA, "mantras.jsonl"), "rb") as fi, gzip.open(os.path.join(DATA, "mantras.jsonl.gz"), "wb") as fo:
         shutil.copyfileobj(fi, fo)
+    with open(os.path.join(DATA, "mantras.csv"), "rb") as fi, gzip.open(os.path.join(DATA, "mantras.csv.gz"), "wb") as fo:
+        shutil.copyfileobj(fi, fo)
     print("xlsx", os.path.getsize(os.path.join(DATA, "mantras.xlsx")) / 1e6, "MB; gz",
           os.path.getsize(os.path.join(DATA, "mantras.jsonl.gz")) / 1e6, "MB")
 

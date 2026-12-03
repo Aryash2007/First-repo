@@ -27,8 +27,12 @@ def main():
     ix = pratika.build_index()
     out = defaultdict(list)
     stats = Counter()
-    for key, (bno, bname, files) in pp.GRETIL_PURANAS.items():
-        vs = pp.load(key)
+    import purana_ws
+    sources = [(key, bno, bname, None) for key, (bno, bname, files) in pp.GRETIL_PURANAS.items()]
+    sources += [(key, bno, bname, vs) for key, bno, bname, vs in purana_ws.load_all()]
+    for key, bno, bname, vs in sources:
+        if vs is None:
+            vs = pp.load(key)
         for i, v in enumerate(vs):
             t = v["text"].replace("-", "")
             if " iti" not in t and "iti " not in t and "eti" not in t and "ity" not in t:

@@ -21,12 +21,13 @@ that its sources do not say; where a record carries only the compiler's summary 
 
 | | |
 |---|---|
-| Records (mantra verses / formulas / hymn verses) | ≈ 44,000 |
-| Records with at least one recorded use | ≈ 39,000 |
-| Uses recorded (with source quotation) | ≈ 69,000 |
-| Strength tiers | A ≈ 5,400 · B ≈ 8,700 · C ≈ 24,900 · D ≈ 5,200 |
-| Explicit mantra formulas with tantric class | ≈ 700 |
-| Records with a prescribed japa / homa count | ≈ 2,600 |
+| Records (mantra verses / formulas / hymn verses) | ≈ 53,000 |
+| Records with at least one recorded use | ≈ 48,000 |
+| Uses recorded (with source quotation) | ≈ 81,000 |
+| Strength tiers | A ≈ 6,100 · B ≈ 13,500 · C ≈ 28,000 · D ≈ 5,200 |
+| Explicit mantra formulas with tantric class | ≈ 800 |
+| Records with a prescribed japa / homa count | ≈ 3,500 |
+| Records with English translation | ≈ 19,100 |
 
 ## Strength tiers (claims made by the texts, not measurements)
 
@@ -70,7 +71,8 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
 | 24–31 Kalpa-sūtras | used as sources of uses (≈ 10,000 citations) |
 | 32–33 Rāmāyaṇa, Mahābhārata | Gītā complete; named stotras / mantras; uses for Vedic mantras |
 | 34, 36–41, 43–44, 46–51 Purāṇas | scanned verse by verse (GRETIL; Brahmavaivarta, Śiva saṃhitās, Lalitā-sahasranāma from Wikisource) |
-| 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291, rest of Skanda | being downloaded from Sanskrit Wikisource; added in the next build |
+| 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291 | scanned verse by verse from Sanskrit Wikisource |
+| 46 Skanda (khaṇḍas beyond GRETIL) | partly downloaded from Sanskrit Wikisource; completed in later builds |
 | 52 Kāmika, 56–63, 65–66 | scanned (Wikisource / GRETIL / Muktabodha) |
 | 53 Kāraṇa, 54 Ajita, 71 Śāradātilaka | from OCR of printed editions — only verses with mantra content kept; OCR errors possible |
 | 73 Mantra-mahārṇava | only the part available on Wikisource |

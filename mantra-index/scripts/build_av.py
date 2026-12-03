@@ -137,6 +137,21 @@ def main():
             "text_src": "GRETIL (Whitney-Roth ed.) / Sanskrit Wikisource",
             "uses": uses,
         })
+    # English for verses that are also Ṛgveda verses (book 20 and many others): Griffith's Ṛgveda translation
+    from build_sv import dkey
+    rvx = {}
+    for r in read_jsonl(os.path.join(DATA, "work/rv.jsonl")):
+        rvx.setdefault(dkey(r["devanagari"])[:18], r)
+    added = 0
+    for r in rows:
+        if r.get("english") or not r.get("devanagari"):
+            continue
+        k = dkey(r["devanagari"])[:18]
+        if len(k) >= 14 and k in rvx and rvx[k].get("english"):
+            r["english"] = rvx[k]["english"]
+            r["english_src"] = f"Griffith, Ṛgveda {rvx[k]['loc']} (same verse)"
+            added += 1
+    print("AV english borrowed from RV parallels:", added)
     write_jsonl(os.path.join(DATA, "work/av_full.jsonl"), rows)
     print("AV verses", len(rows), "ws", sum(1 for r in rows if r["rishi_sa"]), "english", sum(1 for r in rows if r["english"]),
           "with uses", sum(1 for r in rows if r["uses"]))

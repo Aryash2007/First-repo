@@ -111,7 +111,7 @@
    "book": "Rigveda Samhita",
    "count": 2006,
    "file": "RV-01.json",
-   "with_use": 1693
+   "with_use": 1695
   },
   {
    "key": "RV-02",
@@ -132,7 +132,7 @@
    "book": "Rigveda Samhita",
    "count": 589,
    "file": "RV-04.json",
-   "with_use": 453
+   "with_use": 454
   },
   {
    "key": "RV-05",
@@ -146,21 +146,21 @@
    "book": "Rigveda Samhita",
    "count": 765,
    "file": "RV-06.json",
-   "with_use": 631
+   "with_use": 632
   },
   {
    "key": "RV-07",
    "book": "Rigveda Samhita",
    "count": 841,
    "file": "RV-07.json",
-   "with_use": 654
+   "with_use": 657
   },
   {
    "key": "RV-08",
    "book": "Rigveda Samhita",
    "count": 1716,
    "file": "RV-08.json",
-   "with_use": 1369
+   "with_use": 1371
   },
   {
    "key": "RV-09",
@@ -174,14 +174,14 @@
    "book": "Rigveda Samhita",
    "count": 1754,
    "file": "RV-10.json",
-   "with_use": 1189
+   "with_use": 1192
   },
   {
    "key": "RVKh",
    "book": "Rigveda Samhita — Khila (appendix)",
    "count": 571,
    "file": "RVKh.json",
-   "with_use": 167
+   "with_use": 168
   },
   {
    "key": "AV-01",
@@ -286,7 +286,7 @@
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 141,
    "file": "AV-15.json",
-   "with_use": 0
+   "with_use": 1
   },
   {
    "key": "AV-16",
@@ -321,7 +321,7 @@
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 958,
    "file": "AV-20.json",
-   "with_use": 216
+   "with_use": 219
   },
   {
    "key": "VS",
@@ -342,7 +342,7 @@
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
    "count": 150,
    "file": "TS-02.json",
-   "with_use": 129
+   "with_use": 132
   },
   {
    "key": "TS-03",
@@ -356,7 +356,7 @@
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
    "count": 164,
    "file": "TS-04.json",
-   "with_use": 139
+   "with_use": 140
   },
   {
    "key": "TS-05",
@@ -564,9 +564,9 @@
   {
    "key": "SkP",
    "book": "Skanda Purāṇa (Adhy. 1–31 & Revākhaṇḍa)",
-   "count": 560,
+   "count": 1503,
    "file": "SkP.json",
-   "with_use": 560
+   "with_use": 1503
   },
   {
    "key": "VamP",
@@ -585,9 +585,9 @@
   {
    "key": "MatsP",
    "book": "Matsya Purāṇa (Adhy. 1–176)",
-   "count": 393,
+   "count": 481,
    "file": "MatsP.json",
-   "with_use": 393
+   "with_use": 481
   },
   {
    "key": "GarP",

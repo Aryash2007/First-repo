@@ -32,6 +32,7 @@ def main():
     paras, cur = [], []
     for l in lines:
         s = l.strip().strip("|").strip()
+        s = re.sub(r"^[\^'‘*•»«]+\s*", "", s)
         m = re.match(r"B[O0Q]{2}K\s+T[HB][EB]\s+([A-Za-z\- ,]+?)[\.,]?$", s)
         if m:
             import difflib
@@ -64,9 +65,11 @@ def main():
         n = num(m.group(1)) if m else None
         body = m.group(2) if m else p
         is_note = bool(re.match(r"^[^.:;]{1,70}\s?[:;]", body)) or body.startswith(("Spoken", "The ", "He ", "Cf", "See "))
-        if n is not None and is_note and n in range(B["_nn"], B["_nn"] + 3):
+        if n is None and not B["verses"] and not B["notes"] and B["intro"] == "" and not is_note and len(body) > 30:
+            B["verses"][1] = p; B["_nv"] = 2; B["_last"] = ("v", 1)
+        elif n is not None and is_note and B["_nn"] <= n <= B["_nn"] + 12:
             B["notes"][n] = body; B["_nn"] = n + 1; B["_last"] = ("n", n)
-        elif n is not None and not is_note and n in range(B["_nv"], B["_nv"] + 3):
+        elif n is not None and not is_note and B["_nv"] <= n <= B["_nv"] + 12:
             B["verses"][n] = body; B["_nv"] = n + 1; B["_last"] = ("v", n)
         elif n is None and not B["verses"] and not B["notes"]:
             B["intro"] += " " + p

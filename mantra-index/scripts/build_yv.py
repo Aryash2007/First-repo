@@ -172,6 +172,15 @@ def main():
     vs = vs_records()
     ts = ts_records()
     write_jsonl(os.path.join(DATA, "work/vs_full.jsonl"), vs)
+    kp = os.path.join(DATA, "work/ts_keith.json")
+    if os.path.exists(kp):
+        keith = json.load(open(kp, encoding="utf-8"))
+        for r in ts:
+            k = ".".join(r["loc"].split(".")[:3])
+            if not r.get("english") and keith.get(k):
+                r["english"] = keith[k]
+                r["english_src"] = f"Keith 1914 (HOS 18–19; public domain; OCR) — translation of the whole anuvāka {k}"
+        print("TS units with Keith English:", sum(1 for r in ts if r.get("english")))
     write_jsonl(os.path.join(DATA, "work/ts_full.jsonl"), ts)
     print("VS kandikas", len(vs), "with english", sum(1 for r in vs if r["english"]),
           "| TS kandikas", len(ts), "with section heading", sum(1 for r in ts if r["section_sa"]))

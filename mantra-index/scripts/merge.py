@@ -37,6 +37,27 @@ def named_patterns():
     return pats
 
 
+MANTRA_RX = re.compile(r"((?:oṃ|om|hrīṃ|śrīṃ|klīṃ|aiṃ|krīṃ|hūṃ|glauṃ)\b.{0,400}?\b(?:namaḥ|nama|svāhā|phaṭ|hūṃ phaṭ|vauṣaṭ|vaṣaṭ|svadhā))(?:\s|$|/|\||iti|।)")
+VOWELS = re.compile(r"ai|au|[aāiīuūṛṝḷeo]")
+
+
+def tantric_class(r):
+    """Gender class of an explicit mantra formula by its ending, as stated in Śāradātilaka 2.58–59
+    (hūṃ phaṭ → masculine, svāhā → feminine, namaḥ → neuter), plus its syllable count."""
+    t = (r.get("iast") or "").replace("-", "").lower()
+    if not t:
+        return ""
+    m = MANTRA_RX.search(t)
+    if not m:
+        return ""
+    f = m.group(1).strip()
+    end = f.split()[-1]
+    g = {"phaṭ": "masculine (ends in hūṃ phaṭ / phaṭ)", "hūṃ": "masculine (ends in hūṃ)", "svāhā": "feminine (ends in svāhā)",
+         "namaḥ": "neuter (ends in namaḥ)", "nama": "neuter (ends in namaḥ)"}.get(end, "")
+    n = len(VOWELS.findall(f.replace(" ", "")))
+    return (f"Formula: {f[:120]} · {n} syllables" + (f" · {g} — Śāradātilaka 2.58–59" if g else ""))
+
+
 def search_key(r):
     import unicodedata
     ia = r.get("iast") or ""
@@ -105,6 +126,13 @@ def main():
             rec["strength_claims"] = [{"source": c["source"], "en": c.get("en", ""), "sa": c.get("sa", "")} for c in claims]
             rec["uses"] = U
             rec["text_src"] = r.get("text_src", "")
+            rec["tantric_class"] = tantric_class(r) if r.get("group") in ("Purāṇa", "Āgama / Tantra", "Itihāsa") or r.get("kind") else ""
+            cnts = []
+            for u in U:
+                for c in u.get("counts", []) or []:
+                    if c not in cnts:
+                        cnts.append(c)
+            rec["japa_counts"] = cnts
             out.append(rec)
     # ---------- write full jsonl
     with open(os.path.join(DATA, "mantras.jsonl"), "w", encoding="utf-8") as f:
@@ -112,7 +140,7 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     # ---------- CSV
     cols = ["id", "book_no", "book", "loc", "name", "hymn_title", "devanagari", "english", "deity", "rishi", "metre",
-            "how", "when", "purpose", "strength_tier", "strength_claim", "sources", "english_src", "text_src"]
+            "how", "when", "purpose", "strength_tier", "strength_claim", "japa_counts", "tantric_class", "sources", "english_src", "text_src"]
     with open(os.path.join(DATA, "mantras.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -120,6 +148,7 @@ def main():
             w.writerow([r["id"], r["book_no"], r["book"], r["loc"], r["name"], r["hymn_title"], r["devanagari"], r["english"],
                         r["deity"], r["rishi"], r["metre"], " | ".join(r["how"]), " | ".join(r["when"]), " | ".join(r["purpose"]),
                         r["strength_tier"], " || ".join(f"{c['source']}: {c['en']}" for c in r["strength_claims"][:3]),
+                        "; ".join(r["japa_counts"]), r["tantric_class"],
                         " | ".join(sorted({u['source'] for u in r['uses']}))[:3000], r["english_src"], r["text_src"]])
     # ---------- web data (compact, per corpus)
     wd = os.path.join(REPO, "web", "data")
@@ -170,7 +199,7 @@ def main():
                 [LAB["when"][x] for x in r["when"] if x in LAB["when"]],
                 [LAB["purpose"][x] for x in r["purpose"] if x in LAB["purpose"]],
                 r["strength_tier"], own[:15], gkeys, len(r["uses"]), r["english_src"], r["book_no"],
-                search_key(r),
+                search_key(r), r["group"], r["tantric_class"], "; ".join(r["japa_counts"][:4]),
             ])
         fn = f"{corp}.json"
         json.dump({"rows": compact, "shared": shared}, open(os.path.join(wd, fn), "w", encoding="utf-8"),

@@ -197,6 +197,11 @@ def use_from(phala_texts, kind, deity, speaker, src_ref, book_no, gkey=None, ctx
         en += " When: " + "; ".join(pr["when_en"]) + "."
     if pr["counts"]:
         en += " Count prescribed: " + "; ".join(pr["counts"]) + "."
+    if kind in ("mantravidhi", "mantra"):
+        import bija
+        hb = bija.hints(ctx)
+        if len(hb) >= 2:
+            en += " Bīja code-words named (standard equivalents): " + "; ".join(hb[:8]) + "."
     u = {"source": src_ref, "source_books": [book_no], "how": list(dict.fromkeys(how)), "when": when, "purpose": purpose,
          "en": en, "sa": " … ".join(t[:160] for t in phala_texts[:3]), "cites": [], "tier": tier,
          "scope": "passage" if gkey else "verse", "counts": pr["counts"]}
@@ -227,9 +232,18 @@ def build_one(key, verses, bno, bname, src):
     pos = {v["ref"]: i for i, v in enumerate(verses)}
     byref = {}
     # (0) hand-located famous passages
+    def resolve(ref):
+        """exact ref, or the last verse of the same chapter numbered at or below it"""
+        if ref in pos:
+            return ref
+        ch, _, n = ref.rpartition(".")
+        cands = [v["ref"] for v in verses if v["ch"] == ch and v["v"].isdigit() and n.isdigit() and int(v["v"]) <= int(n)]
+        return cands[-1] if cands else ref
     for a in [a for a in ANN if a["key"] == key]:
+        a = dict(a)
+        a["to"] = resolve(a["to"]) if a.get("to") else a["to"]
         if a["from"] not in pos or (a["to"] or a["from"]) not in pos:
-            if not (a["from"].startswith("LSN") and not any(v["ref"].startswith("LSN") for v in verses[:1])):
+            if any(v["ch"] == a["from"].rpartition(".")[0] for v in verses):
                 print("  annotation range not found:", key, a["from"], a["to"])
             continue
         seg = verses[pos[a["from"]]: pos[a["to"] or a["from"]] + 1]
@@ -274,6 +288,8 @@ def build_one(key, verses, bno, bname, src):
             nm = sum(1 for v in seg if MVIDHI.search(v["text"].replace("-", "")))
             if "mantr" in (tname or "") or nm >= max(3, len(seg) // 15):
                 kind = "mantravidhi"
+            if GROUP["name"] != "Purāṇa" and kind in ("kavaca", "names", "mantravidhi") and not re.search(r"kavac|nām|stotr|stav", tname or ""):
+                continue  # in Tantras 'kavaca' is usually the aṅga-nyāsa limb; mantra rules are picked verse by verse instead
             alltext = " ".join(v["text"] for v in seg)
             deity = deity_of(alltext)
             speaker = next((v["speaker"] for v in seg if v.get("speaker")), "")
@@ -302,10 +318,14 @@ def build_one(key, verses, bno, bname, src):
     return rows, stats
 
 
+GROUP = {"name": "Purāṇa"}
+
+
 def mkrow(key, v, bno, bname, src, name, deity, kind, uses):
     iast = v["text"]
-    return {"id": f"{key} {v['ref']}", "book_no": bno, "book": bname, "group": "Purāṇa", "loc": v["ref"], "hymn": name,
-            "hymn_title": name, "name": name, "kind": kind, "devanagari": iast_to_deva(iast.replace(" / ", " । ")) + " ॥",
+    deva = v.get("deva") or (iast_to_deva(iast.replace(" / ", " । ")) + " ॥")
+    return {"id": f"{key} {v['ref']}", "book_no": bno, "book": bname, "group": GROUP["name"], "loc": v["ref"], "hymn": name,
+            "hymn_title": name, "name": name, "kind": kind, "devanagari": deva,
             "iast": iast, "english": "", "english_src": "", "deity": deity, "speaker": v.get("speaker", ""),
             "text_src": src, "uses": uses}
 

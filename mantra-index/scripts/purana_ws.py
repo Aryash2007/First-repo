@@ -30,7 +30,7 @@ def ws_verses(text):
     body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]|'''|''", " ", body)
     body = body.replace("।।", "॥").replace("||", "॥").replace("|", "।")
     out, speaker = [], ""
-    for mm in re.finditer(r"(.*?)॥\s*([०-९0-9]+)\s*॥", body, re.S):
+    for mm in re.finditer(r"(.*?)॥\s*((?:[०-९0-9]+[./])*[०-९0-9]+)\s*॥", body, re.S):
         seg = mm.group(1)
         lines = [l.strip(" ।॥\t") for l in seg.split("\n") if l.strip(" ।॥\t")]
         txt_lines = []
@@ -42,7 +42,7 @@ def ws_verses(text):
         if not txt_lines:
             continue
         deva = " । ".join(txt_lines) + " ॥"
-        out.append({"v": str(int(mm.group(2).translate(DIG))), "deva": deva, "text": deva_to_iast(" / ".join(txt_lines)),
+        out.append({"v": str(int(re.split(r"[./]", mm.group(2))[-1].translate(DIG))), "deva": deva, "text": deva_to_iast(" / ".join(txt_lines)),
                     "speaker": speaker})
     return out
 

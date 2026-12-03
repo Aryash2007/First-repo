@@ -134,8 +134,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
         </div>
         <div>
           <h3>Sources</h3>
-          <p>Texts: VedaWeb (Cologne), Sanskrit Wikisource, GRETIL. Translations: Griffith, Whitney (public domain); compiler's translation where marked. Uses: Sāyaṇa's commentaries, the Ṛgvidhāna, the Gṛhya and Śrauta Sūtras, Brāhmaṇas. TITUS (Frankfurt) was read for references only.</p>
-          <p>This release covers the Vedic Saṃhitās and the thirteen principal Upaniṣads. The epics, Purāṇas, Āgamas and Tantras are being added.</p>
+          <p>Texts: VedaWeb (Cologne), Sanskrit Wikisource, GRETIL, Muktabodha (Mahānirvāṇa), archive.org scans (Śāradātilaka, OCR, marked). Translations: Griffith, Whitney, Besant (Gītā) — public domain; compiler's translation where marked. Uses: Sāyaṇa, the Ṛgvidhāna and Sāmavidhāna, Gṛhya and Śrauta Sūtras, Brāhmaṇas, and the phalaśruti of the epics, Purāṇas and Tantras. TITUS (Frankfurt) was read for references only.</p>
+          <p>Covers the Vedic Saṃhitās, the thirteen principal Upaniṣads, the Mahābhārata (with the Gītā) and Rāmāyaṇa, the Purāṇas, and the Āgamas, Tantras and compendia that are available in digital form. In the Purāṇas and Tantras every verse was scanned; hymns, name-litanies, kavacas, mantra-rule passages and explicit mantras are listed with the fruit their own text states. "Count prescribed" quotes japa / homa numbers given in the text. "Tantric class" applies Śāradātilaka 2.58–59 to explicit formulas: ending in hūṃ phaṭ is masculine, svāhā feminine, namaḥ neuter.</p>
         </div>
       </div>
     </details>
@@ -147,7 +147,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
         <label for="q">Search</label>
         <input type="search" id="q" placeholder="गायत्री, tryambakam, fever, RV 3.62…" autocomplete="off">
       </div>
-      <details class="facet" open id="f-coll"><summary>Collection</summary><div class="opts"></div></details>
+      <details class="facet" open id="f-grp"><summary>Text group</summary><div class="opts"></div></details>
+      <details class="facet" id="f-coll"><summary>Book / collection</summary><div class="opts"></div></details>
       <details class="facet" open id="f-tier"><summary>Strength claimed</summary><div class="opts"></div></details>
       <details class="facet" open id="f-purpose"><summary>Purpose</summary><div class="opts"></div></details>
       <details class="facet" id="f-when"><summary>When / occasion</summary><div class="opts"></div></details>
@@ -156,6 +157,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
         <label class="opt"><input type="checkbox" id="only-used"><span>Mantras with a recorded use</span><span></span></label>
         <label class="opt"><input type="checkbox" id="only-named"><span>Named mantras and sūktas</span><span></span></label>
         <label class="opt"><input type="checkbox" id="only-en"><span>With an English translation</span><span></span></label>
+        <label class="opt"><input type="checkbox" id="only-count"><span>With a prescribed japa / homa count</span><span></span></label>
+        <label class="opt"><input type="checkbox" id="only-formula"><span>Explicit mantra formulas (oṃ … namaḥ / svāhā / phaṭ)</span><span></span></label>
       </div></details>
     </aside>
 
@@ -177,7 +180,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   let LABELS = { how: [], when: [], purpose: [] };
   const recs = [];          // {r: array, coll, file}
   const shared = {};        // file -> group map
-  const F = { coll: new Set(), tier: new Set(), how: new Set(), when: new Set(), purpose: new Set() };
+  const F = { grp: new Set(), coll: new Set(), tier: new Set(), how: new Set(), when: new Set(), purpose: new Set() };
+  const GRP = (r) => r[16] || "Veda";
   let q = "", shown = 40, current = [];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -190,6 +194,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   }
   function matches(rec, skip) {
     const r = rec.r;
+    if (skip !== "grp" && F.grp.size && !F.grp.has(GRP(r))) return false;
     if (skip !== "coll" && F.coll.size && !F.coll.has(rec.coll)) return false;
     if (skip !== "tier" && F.tier.size && !F.tier.has(r[9])) return false;
     for (const [d, i] of [["how", 6], ["when", 7], ["purpose", 8]]) {
@@ -198,6 +203,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
     if ($("only-used").checked && !r[12]) return false;
     if ($("only-named").checked && !r[1]) return false;
     if ($("only-en").checked && !r[3]) return false;
+    if ($("only-count").checked && !r[18]) return false;
+    if ($("only-formula").checked && !r[17]) return false;
     if (q) { const k = key(rec); for (const t of q) if (!k.includes(t)) return false; }
     return true;
   }
@@ -214,6 +221,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
     }).join("");
   }
   function renderFacets() {
+    const grps = ["Veda", "Upaniṣad", "Itihāsa", "Purāṇa", "Āgama / Tantra"].filter((g) => recs.some((x) => GRP(x.r) === g));
+    renderFacet("f-grp", grps, F.grp, facetCounts("grp", (x) => [GRP(x.r)]), (v) => v);
     const colls = [...new Set(recs.map((x) => x.coll))];
     renderFacet("f-coll", colls, F.coll, facetCounts("coll", (x) => [x.coll]), (v) => COLL[v] || v);
     renderFacet("f-tier", ["A", "B", "C", "D"], F.tier, facetCounts("tier", (x) => [x.r[9]]), (v) => TIERS[v]);
@@ -241,6 +250,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
       <div class="deva" lang="sa">${esc(r[2])}</div>
       ${en}
       <div class="meta">${r[4] ? `<span>Deity: <span class="deva-inline">${esc(r[4])}</span></span>` : ""}${r[5] ? `<span>Seer: <span class="deva-inline">${esc(r[5])}</span></span>` : ""}<span>${esc(COLL[rec.coll] || rec.coll)}</span></div>
+      ${r[17] ? `<div class="meta"><span>Tantric class: ${esc(r[17])}</span></div>` : ""}
+      ${r[18] ? `<div class="meta"><span>Count prescribed: ${esc(r[18])}</span></div>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${r[12] ? `<details class="uses"><summary>${r[12]} recorded use${r[12] > 1 ? "s" : ""} with sources</summary>${uses}</details>` : ""}
     </article>`;
@@ -252,6 +263,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
     box.innerHTML = current.length ? current.slice(0, shown).map(card).join("") : `<div class="empty">No mantra matches these filters. Remove a filter or shorten the search.</div>`;
     $("more").hidden = current.length <= shown;
     const chips = [];
+    for (const v of F.grp) chips.push([`f-grp`, v, v]);
     for (const v of F.coll) chips.push([`f-coll`, v, COLL[v] || v]);
     for (const v of F.tier) chips.push([`f-tier`, v, "Tier " + v]);
     for (const d of ["purpose", "when", "how"]) for (const v of F[d]) chips.push([`f-${d}`, v, LABELS[d][v]]);
@@ -260,7 +272,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   let raf = 0;
   function refresh(resetShown = true) { if (resetShown) shown = 40; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderResults(); renderFacets(); }); }
   function toggle(f, v) {
-    const d = f.replace("f-", ""); const set = F[d]; const val = (d === "coll" || d === "tier") ? v : Number(v);
+    const d = f.replace("f-", ""); const set = F[d]; const val = (d === "coll" || d === "tier" || d === "grp") ? v : Number(v);
     set.has(val) ? set.delete(val) : set.add(val); refresh();
   }
   document.addEventListener("change", (e) => { const t = e.target; if (t.dataset && t.dataset.f) toggle(t.dataset.f, t.dataset.v); else if (t.id && t.id.startsWith("only-")) refresh(); });
@@ -269,7 +281,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   });
   let qt; $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { const v = e.target.value.trim(); q = v ? v.split(/\s+/).map((t) => /[\u0900-\u097F]/.test(t) ? dfold(t) : fold(t)) : []; refresh(); }, 180); });
   $("more").addEventListener("click", () => { shown += 40; renderResults(); });
-  $("clear").addEventListener("click", () => { for (const s of Object.values(F)) s.clear(); for (const id of ["only-used", "only-named", "only-en"]) $(id).checked = false; $("q").value = ""; q = []; refresh(); });
+  $("clear").addEventListener("click", () => { for (const s of Object.values(F)) s.clear(); for (const id of ["only-used", "only-named", "only-en", "only-count", "only-formula"]) $(id).checked = false; $("q").value = ""; q = []; refresh(); });
 
   async function load() {
     const man = await (await fetch("data/manifest.json")).json();

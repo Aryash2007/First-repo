@@ -522,9 +522,9 @@
   {
    "key": "SivP",
    "book": "Śiva Purāṇa (Vidyeśvara & Vāyavīya saṃhitās)",
-   "count": 624,
+   "count": 1183,
    "file": "SivP.json",
-   "with_use": 624
+   "with_use": 1183
   },
   {
    "key": "BhP",
@@ -606,9 +606,114 @@
   {
    "key": "BVP",
    "book": "Brahmavaivarta Purāṇa",
-   "count": 440,
+   "count": 2384,
    "file": "BVP.json",
-   "with_use": 440
+   "with_use": 2384
+  },
+  {
+   "key": "KamikaA",
+   "book": "Kāmika Āgama (pūrvabhāga)",
+   "count": 54,
+   "file": "KamikaA.json",
+   "with_use": 54
+  },
+  {
+   "key": "VBT",
+   "book": "Vijñāna-bhairava Tantra",
+   "count": 162,
+   "file": "VBT.json",
+   "with_use": 162
+  },
+  {
+   "key": "JayS",
+   "book": "Jayākhya Saṃhitā",
+   "count": 270,
+   "file": "JayS.json",
+   "with_use": 270
+  },
+  {
+   "key": "AhirS",
+   "book": "Ahirbudhnya Saṃhitā",
+   "count": 165,
+   "file": "AhirS.json",
+   "with_use": 165
+  },
+  {
+   "key": "SatS",
+   "book": "Sātvata (Sāttvata) Saṃhitā",
+   "count": 339,
+   "file": "SatS.json",
+   "with_use": 339
+  },
+  {
+   "key": "LakT",
+   "book": "Lakṣmī Tantra",
+   "count": 319,
+   "file": "LakT.json",
+   "with_use": 319
+  },
+  {
+   "key": "VaikhMP",
+   "book": "Vaikhānasa Mantrapraśna 5–8 (Vaikhānasa Āgama tradition)",
+   "count": 609,
+   "file": "VaikhMP.json",
+   "with_use": 609
+  },
+  {
+   "key": "MNT",
+   "book": "Mahānirvāṇa Tantra",
+   "count": 291,
+   "file": "MNT.json",
+   "with_use": 291
+  },
+  {
+   "key": "KulT",
+   "book": "Kulārṇava Tantra",
+   "count": 279,
+   "file": "KulT.json",
+   "with_use": 279
+  },
+  {
+   "key": "TantraR",
+   "book": "Tantrarāja Tantra (root verses from the edition with the Manoramā commentary)",
+   "count": 161,
+   "file": "TantraR.json",
+   "with_use": 161
+  },
+  {
+   "key": "TripR",
+   "book": "Tripurā-rahasya (Jñāna-khaṇḍa)",
+   "count": 11,
+   "file": "TripR.json",
+   "with_use": 11
+  },
+  {
+   "key": "MMarn",
+   "book": "Mantra-mahārṇava",
+   "count": 87,
+   "file": "MMarn.json",
+   "with_use": 87
+  },
+  {
+   "key": "SarT",
+   "book": "Śāradātilaka of Lakṣmaṇa Deśika (root verses from OCR of a printed edition; may contain OCR errors)",
+   "count": 241,
+   "file": "SarT.json",
+   "with_use": 241
+  },
+  {
+   "key": "PurasA",
+   "book": "Puraścaryārṇava (supplementary mantra compendium, outside the 76-book list)",
+   "count": 662,
+   "file": "PurasA.json",
+   "with_use": 662
+  },
+  {
+   "key": "MKaum",
+   "book": "Mantrakaumudī (supplementary mantra compendium, outside the 76-book list)",
+   "count": 242,
+   "file": "MKaum.json",
+   "with_use": 242
   }
  ]
 }

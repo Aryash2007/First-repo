@@ -106,3 +106,9 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   stripped. Mantras CSV now shipped gzipped (data/mantras.csv.gz; plain CSV git-ignored).
   After crawls: build_purana → build_puranic_citations → merge → export_xlsx → republish artifact (list files first:
   Artifact action=list scope=files, then publish with all web/data files) → commit.
+- 2026-12-03 (session 3, release 4+): English alignment added — parse_griffith_vs.py fixed (VS 1,077), parse_keith_ts.py
+  (Keith 1914 TS, 1,183 units by anuvāka), AV via RV parallels (+799), parse_muller.py (Müller SBE 1/15 Upaniṣads, 836
+  units; explicit OCR line spans in RANGES). Bhaviṣya/Matsya crawled; Skanda crawl running (crawl_skanda.sh, resumable).
+  Release 4 published (Version 4). Pipeline additions: parse_griffith_vs → build_yv (uses ts_keith.json);
+  parse_muller → build_upanisad. NEXT: finish Skanda crawl → build_purana → build_puranic_citations → merge → export →
+  republish (Artifact list files first) → commit.

@@ -216,6 +216,17 @@ def main():
                               "en": "The text promises a fruit to the one who knows / meditates on this teaching.",
                               "sa": (r["iast"] or "")[:200], "cites": [], "tier": "B", "scope": "verse"})
             nphala += 1
+    mp = os.path.join(DATA, "work/upanisad_muller.json")
+    if os.path.exists(mp):
+        import json as _json
+        mul = _json.load(open(mp, encoding="utf-8"))
+        nm = 0
+        for r in rows:
+            k = f"{r['hymn']} {r['loc']}"
+            if not r["english"] and k in mul:
+                r["english"], r["english_src"] = mul[k], "Max Müller, SBE 1/15 (1879/1884; public domain; OCR)"
+                nm += 1
+        print("Müller English attached:", nm)
     for r in rows:
         r.pop("_flat", None)
     write_jsonl(os.path.join(DATA, "work/upanisad_full.jsonl"), rows)

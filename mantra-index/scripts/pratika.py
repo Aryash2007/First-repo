@@ -16,7 +16,7 @@ MAXLEN = 60
 
 def flat(s):
     """letters only, no diacritics, lowercase (IAST/ISO input)."""
-    s = s.replace("ʰ", "h").replace("r̥", "ṛ")
+    s = s.replace("ʰ", "h").replace("r̥", "ṛ").replace("~", "m").replace("m̐", "m")
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z]", "", s)
@@ -24,7 +24,7 @@ def flat(s):
 
 def deva_to_iast(s):
     from indic_transliteration import sanscript
-    s = re.sub(r"[॒॑᳐-᳿꣠-ꣿ]", "", s).replace("ꣳ", "ं").replace("ꣴ", "ं")
+    s = re.sub(r"[॒॑᳐-᳿꣠-ꣿ]", "", s).replace("ꣳ", "ं").replace("ꣴ", "ं").replace("ँ", "ं")
     return sanscript.transliterate(s, sanscript.DEVANAGARI, sanscript.IAST)
 
 

@@ -103,7 +103,31 @@ def load_titus(key):
     return rows
 
 
+def load_svb():
+    """Sāmavidhāna Brāhmaṇa from Sanskrit Wikisource (3 prapāṭhakas)."""
+    from pratika import deva_to_iast
+    rows = []
+    for pr in (1, 2, 3):
+        p = os.path.join(CORPUS, "wikisource_sa/sv", f"svb_{pr}.txt")
+        if not os.path.exists(p):
+            continue
+        t = re.sub(r"<[^>]+>|\[https?://\S+\s*([^\]]*)\]", r"\1", open(p, encoding="utf-8").read())
+        t = t.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+        for sec in re.split(r"(?m)^\s*(?=\d+\.\d+\s)", t):
+            m = re.match(r"\s*(\d+\.\d+)\s", sec)
+            if not m:
+                continue
+            for sm in re.finditer(r"(.*?)॥\s*(\d+)\s*॥", sec[m.end():], re.S):
+                deva = re.sub(r"\s+", " ", sm.group(1)).strip()
+                if deva:
+                    rows.append({"text_key": "SVB", "label": "Sāmavidhāna Brāhmaṇa", "ref": f"{m.group(1)}.{sm.group(2)}",
+                                 "section": m.group(1), "iast": deva_to_iast(deva), "deva": deva})
+    return rows
+
+
 def load(key):
+    if key == "SVB":
+        return load_svb()
     return load_gretil(key) if key in GRETIL else load_titus(key)
 
 

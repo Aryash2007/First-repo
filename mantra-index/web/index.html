@@ -135,7 +135,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
         <div>
           <h3>Sources</h3>
           <p>Texts: VedaWeb (Cologne), Sanskrit Wikisource, GRETIL. Translations: Griffith, Whitney (public domain); compiler's translation where marked. Uses: Sāyaṇa's commentaries, the Ṛgvidhāna, the Gṛhya and Śrauta Sūtras, Brāhmaṇas. TITUS (Frankfurt) was read for references only.</p>
-          <p>This release covers the Vedic Saṃhitās. Upaniṣads, epics, Purāṇas, Āgamas and Tantras are being added.</p>
+          <p>This release covers the Vedic Saṃhitās and the thirteen principal Upaniṣads. The epics, Purāṇas, Āgamas and Tantras are being added.</p>
         </div>
       </div>
     </details>
@@ -280,6 +280,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
       const data = await (await fetch("data/" + c.file)).json();
       shared[c.file] = data.shared || {};
       const coll = c.key.split("-")[0];
+      if (!COLL[coll]) COLL[coll] = c.book;
       for (const r of data.rows) recs.push({ r, coll, file: c.file });
       done += c.count;
       $("bar").style.width = (100 * done / total).toFixed(1) + "%";

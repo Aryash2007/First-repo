@@ -21,6 +21,7 @@ TEXTS = {
     "pargs": (27, ("VS",)), "katyss": (26, ("VS",)), "sbm": (7, ("VS",)),
     "apgs": (28, ("TS", "TBTA")), "ApGS": (28, ("TS", "TBTA")), "apss": (28, ("TS", "TBTA")), "baudhgs": (29, ("TS", "TBTA")),
     "baudhss": (29, ("TS", "TBTA")), "tb": (8, ("TS",)), "ta": (8, ("TS",)), "vaikhgs": (61, ("TS", "TBTA")),
+    "SVB": (68, ("SV", "RV")),
     "gobhgs": (30, ("SV", "MB", "RV")), "khadgs": (31, ("SV", "MB", "RV")), "PB": (9, ("SV", "RV")),
 }
 TABLES = {"AsvGS": "sutra_rites_AsvGS.tsv", "SankhGS": "sutra_rites_SankhGS.tsv", "pargs": "sutra_rites_pargs.tsv",
@@ -56,6 +57,16 @@ def rite_from_table(table, section):
         if r["_from"] <= s <= r["_to"]:
             return r
     return None
+
+
+import re as _re
+FRUIT = _re.compile(r"avāpnoti|āpnoti|prīṇāti|amṛtatvam|svargaṃ lokam|labhate|vindate|mucyate|pramucyate|sidhyati|bhavati ya evaṃ veda")
+
+
+def tier_for(key, iast):
+    if key in ("SVB", "RgV") and FRUIT.search(iast):
+        return "B"
+    return "C"
 
 
 def main():
@@ -101,7 +112,7 @@ def main():
                         "source": f"{label} {r['ref']}", "source_books": [book_no] if book_no else [],
                         "how": how, "when": when, "purpose": purpose or ([codes.P["rite"]] if when else []),
                         "en": en or f"Quoted in {label} {r['ref']}", "sa": r["iast"][:400], "cites": [f"{label} {r['ref']}"],
-                        "tier": "C", "scope": "verse", "matched": cand})
+                        "tier": tier_for(key, r["iast"]), "scope": "verse", "matched": cand})
                     stats[key] += 1
         print(key, "citations", stats[key], flush=True)
     json.dump(out, open(os.path.join(DATA, "work/sutra_uses.json"), "w", encoding="utf-8"), ensure_ascii=False)

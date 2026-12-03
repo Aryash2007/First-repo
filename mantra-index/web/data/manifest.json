@@ -111,35 +111,35 @@
    "book": "Rigveda Samhita",
    "count": 2006,
    "file": "RV-01.json",
-   "with_use": 1683
+   "with_use": 1686
   },
   {
    "key": "RV-02",
    "book": "Rigveda Samhita",
    "count": 429,
    "file": "RV-02.json",
-   "with_use": 335
+   "with_use": 336
   },
   {
    "key": "RV-03",
    "book": "Rigveda Samhita",
    "count": 617,
    "file": "RV-03.json",
-   "with_use": 543
+   "with_use": 551
   },
   {
    "key": "RV-04",
    "book": "Rigveda Samhita",
    "count": 589,
    "file": "RV-04.json",
-   "with_use": 451
+   "with_use": 452
   },
   {
    "key": "RV-05",
    "book": "Rigveda Samhita",
    "count": 727,
    "file": "RV-05.json",
-   "with_use": 492
+   "with_use": 493
   },
   {
    "key": "RV-06",
@@ -153,14 +153,14 @@
    "book": "Rigveda Samhita",
    "count": 841,
    "file": "RV-07.json",
-   "with_use": 651
+   "with_use": 652
   },
   {
    "key": "RV-08",
    "book": "Rigveda Samhita",
    "count": 1716,
    "file": "RV-08.json",
-   "with_use": 1364
+   "with_use": 1366
   },
   {
    "key": "RV-09",
@@ -174,14 +174,14 @@
    "book": "Rigveda Samhita",
    "count": 1754,
    "file": "RV-10.json",
-   "with_use": 1170
+   "with_use": 1174
   },
   {
    "key": "RVKh",
    "book": "Rigveda Samhita — Khila (appendix)",
    "count": 571,
    "file": "RVKh.json",
-   "with_use": 152
+   "with_use": 154
   },
   {
    "key": "AV-01",
@@ -378,6 +378,104 @@
    "count": 212,
    "file": "TS-07.json",
    "with_use": 212
+  },
+  {
+   "key": "SV",
+   "book": "Sāmaveda Saṃhitā (Kauthuma)",
+   "count": 1870,
+   "file": "SV.json",
+   "with_use": 1860
+  },
+  {
+   "key": "ChU",
+   "book": "Chāndogya Upaniṣad",
+   "count": 473,
+   "file": "ChU.json",
+   "with_use": 39
+  },
+  {
+   "key": "BAU",
+   "book": "Bṛhadāraṇyaka Upaniṣad",
+   "count": 352,
+   "file": "BAU.json",
+   "with_use": 42
+  },
+  {
+   "key": "PrU",
+   "book": "Praśna Upaniṣad",
+   "count": 54,
+   "file": "PrU.json",
+   "with_use": 4
+  },
+  {
+   "key": "AiU",
+   "book": "Aitareya Upaniṣad",
+   "count": 26,
+   "file": "AiU.json",
+   "with_use": 2
+  },
+  {
+   "key": "KaU",
+   "book": "Kaṭha Upaniṣad",
+   "count": 120,
+   "file": "KaU.json",
+   "with_use": 7
+  },
+  {
+   "key": "SvU",
+   "book": "Śvetāśvatara Upaniṣad",
+   "count": 113,
+   "file": "SvU.json",
+   "with_use": 3
+  },
+  {
+   "key": "IsU",
+   "book": "Īśa Upaniṣad",
+   "count": 18,
+   "file": "IsU.json",
+   "with_use": 4
+  },
+  {
+   "key": "KeU",
+   "book": "Kena Upaniṣad",
+   "count": 35,
+   "file": "KeU.json",
+   "with_use": 1
+  },
+  {
+   "key": "MuU",
+   "book": "Muṇḍaka Upaniṣad",
+   "count": 64,
+   "file": "MuU.json",
+   "with_use": 4
+  },
+  {
+   "key": "MaU",
+   "book": "Māṇḍūkya Upaniṣad",
+   "count": 12,
+   "file": "MaU.json",
+   "with_use": 6
+  },
+  {
+   "key": "KauU",
+   "book": "Kauṣītaki Upaniṣad",
+   "count": 51,
+   "file": "KauU.json",
+   "with_use": 6
+  },
+  {
+   "key": "MNU",
+   "book": "Mahānārāyaṇa Upaniṣad",
+   "count": 267,
+   "file": "MNU.json",
+   "with_use": 23
+  },
+  {
+   "key": "TU",
+   "book": "Taittirīya Upaniṣad",
+   "count": 28,
+   "file": "TU.json",
+   "with_use": 9
   }
  ]
 }

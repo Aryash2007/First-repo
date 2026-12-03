@@ -74,3 +74,12 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
 - 2026-12-03: RV base (10,552 verses) done; Ṛgvidhāna fully read → notes/rgvidhana_annotations.tsv (267 rows, tiers A50/B169/C48);
   RV merge with Sāyaṇa viniyoga working (re-run build_rv_full.py when rv crawl finishes).
   NEXT: AV build (GRETIL + Wikisource Sāyaṇa/Kauśika + Whitney + Griffith), RV-Khila records (Śrī Sūkta etc.), VS, TS, SV.
+- 2026-12-03 (later): AV/VS/TS/SV/RV-Khila built; sutra matcher (pratika.py + sutras.py + build_sutra_uses.py) over GRETIL+TITUS
+  sūtras/brāhmaṇas + Sāmavidhāna → 10,213 uses; rite tables notes/sutra_rites_*.tsv (ĀśvGS, ŚāṅkhGS, PārGS, GobhGS, KhādGS).
+  Release 1 published (artifact https://claude.ai/artifact/6cbJ1LeYeJ64Wbhp6zyW1v), repo data/mantras.csv/.xlsx/.jsonl.gz.
+  Upaniṣads built (1,613 units, 55 annotated in notes/upanisad_annotations.tsv; GRETIL + Wikisource). Release 2 published.
+  Pipeline order: build_rv.py → build_rv_full.py → build_av.py → build_yv.py → build_sv.py → build_rvkh.py → build_upanisad.py
+  → build_sutra_uses.py → merge.py → export_xlsx.py ; web: web/index.html + web/data/*.json
+  NEXT: Epics (Rāmāyaṇa: Āditya-hṛdaya etc.; MBh: Gītā, Viṣṇu-sahasranāma, other stotras), 18 Purāṇas (stotras, kavacas,
+  sahasranāmas, bīja/mūla mantras, phalaśruti → strength), then Āgamas/Tantras/compendia (mantroddhāra), Bloomfield.
+  Known gaps: English for ~50% AV, most VS/TS; Upaniṣad English only for annotated units.

@@ -34,7 +34,8 @@ def main(outname, roots, maxdepth=3):
         t = read(p)
         if "<poem>" not in t and d < maxdepth:
             for L in links(t, final):
-                if L not in seen and ("सामवेद" in L or re.match(r"^\d", L) or L.startswith(final)):
+                flt = os.environ.get("TREE_FILTER", "सामवेद")
+                if L not in seen and (re.search(flt, L) or re.match(r"^\d", L) or L.startswith(final)):
                     stack.append((L, d + 1))
     print("done", n, flush=True)
 

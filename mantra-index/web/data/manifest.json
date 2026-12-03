@@ -1,0 +1,383 @@
+{
+ "labels": {
+  "how": [
+   "Recited as litany in sacrifice (śastra)",
+   "Recited as offering verse (yājyā)",
+   "Recited as invitatory verse (puronuvākyā / anuvākyā)",
+   "Sung as a chant (sāman / stotra of the Udgātṛ)",
+   "Fire oblation (homa / āhuti, with svāhā)",
+   "Muttered repetition (japa)",
+   "Addressing / consecrating an object (abhimantraṇa)",
+   "Standing worship / adoration (upasthāna)",
+   "Sprinkling / purification (prokṣaṇa, mārjana)",
+   "Bathing / ablution (snāna, abhiṣeka)",
+   "Touching (ālambhana, abhimarśana)",
+   "Binding an amulet (maṇi-bandhana)",
+   "Giving consecrated food or drink (prāśana)",
+   "Kindling / placing fire-sticks (samidh, agni-manthana)",
+   "Water offering (tarpaṇa, arghya)",
+   "Ritual action formula (yajus spoken while performing an act)",
+   "Recitation of praise (stotra / pāṭha)",
+   "Protective recitation (kavaca, rakṣā)",
+   "Placing on the body (nyāsa)",
+   "Meditation / visualisation (dhyāna, upāsanā)",
+   "Worship with offerings (pūjā)",
+   "Diagram / yantra / maṇḍala",
+   "Study / continuous recitation (svādhyāya, pārāyaṇa)"
+  ],
+  "when": [
+   "Daily — sandhyā (twilight worship)",
+   "Daily — agnihotra (morning/evening fire offering)",
+   "Daily — Vedic study (brahmayajña / svādhyāya)",
+   "Daily — five great sacrifices / bali offerings",
+   "Śrauta — agnyādhāna (setting up the sacred fires)",
+   "Śrauta — new- and full-moon sacrifice (darśa-pūrṇamāsa)",
+   "Śrauta — four-monthly seasonal sacrifices (cāturmāsya)",
+   "Śrauta — first-fruits offering (āgrayaṇa)",
+   "Śrauta — animal sacrifice (paśubandha)",
+   "Śrauta — Soma sacrifice (agniṣṭoma and its forms)",
+   "Śrauta — twelve-day and year-long Soma rites (dvādaśāha, gavām-ayana, sattra)",
+   "Śrauta — Pravargya (hot-milk offering)",
+   "Śrauta — building the fire altar (agnicayana)",
+   "Śrauta — Vājapeya",
+   "Śrauta — royal consecration (rājasūya)",
+   "Śrauta — horse sacrifice (aśvamedha)",
+   "Śrauta — Puruṣamedha / Sarvamedha",
+   "Śrauta — Sautrāmaṇī",
+   "Śrauta — special offerings (iṣṭi)",
+   "Ancestral — piṇḍapitṛyajña / pitṛmedha",
+   "Saṃskāra — marriage (vivāha)",
+   "Saṃskāra — conception (garbhādhāna)",
+   "Saṃskāra — puṃsavana (for a male child)",
+   "Saṃskāra — sīmantonnayana (parting the hair in pregnancy)",
+   "Saṃskāra — birth (jātakarma) and safe delivery",
+   "Saṃskāra — naming (nāmakaraṇa)",
+   "Saṃskāra — first outing / first solid food (niṣkramaṇa, annaprāśana)",
+   "Saṃskāra — tonsure / first shave (cūḍākaraṇa, godāna)",
+   "Saṃskāra — initiation (upanayana)",
+   "Saṃskāra — beginning / closing of Vedic study term (upākarma, utsarjana)",
+   "Saṃskāra — graduation bath (samāvartana)",
+   "Saṃskāra — funeral (antyeṣṭi)",
+   "Ancestral — śrāddha / aṣṭakā",
+   "Domestic seasonal rites (śravaṇā, āśvayujī, āgrahāyaṇī, śūlagava, serpent rite)",
+   "House building / entering a new house (vāstu)",
+   "Agriculture — ploughing, sowing, harvest",
+   "Cattle rites",
+   "Journey / setting out",
+   "Battle / war",
+   "Illness (healing rite)",
+   "Omens, portents, bad dreams",
+   "Expiation after a fault (prāyaścitta)",
+   "Temple / image consecration (pratiṣṭhā)",
+   "Royal rites (coronation, king's welfare)",
+   "Initiation (dīkṣā)",
+   "Festivals and vows (vrata, festival days)",
+   "Specific day / lunar day / constellation / eclipse",
+   "Any time — rite for a particular wish (kāmya)"
+  ],
+  "purpose": [
+   "Worship / praise of the deity",
+   "Health / healing of disease",
+   "Long life / averting untimely death",
+   "Children / progeny / safe pregnancy",
+   "Marriage, love and harmony",
+   "Wealth, prosperity and success",
+   "Cattle, crops and food",
+   "Protection from harm, demons and sorcery",
+   "Victory, power and kingship",
+   "Expiation of sin or ritual fault",
+   "Purification",
+   "Knowledge, intellect, speech and memory",
+   "Liberation and spiritual realisation",
+   "Peace and averting misfortune (śānti)",
+   "Rain and weather",
+   "Hostile magic (abhicāra) — as described in the text",
+   "Ancestors' welfare",
+   "Heaven and the next world",
+   "Supernatural attainments (siddhi)",
+   "Removal of obstacles",
+   "Completion of the rite (part of a larger ceremony)"
+  ]
+ },
+ "tiers": {
+  "A": "A — declared supreme / unfailing / equal to the Veda by the source",
+  "B": "B — explicit fruit (phalaśruti) stated by the source",
+  "C": "C — prescribed in a rite, no explicit claim of power",
+  "D": "D — no claim and no recorded use in the books searched"
+ },
+ "corpora": [
+  {
+   "key": "RV-01",
+   "book": "Rigveda Samhita",
+   "count": 2006,
+   "file": "RV-01.json",
+   "with_use": 1683
+  },
+  {
+   "key": "RV-02",
+   "book": "Rigveda Samhita",
+   "count": 429,
+   "file": "RV-02.json",
+   "with_use": 335
+  },
+  {
+   "key": "RV-03",
+   "book": "Rigveda Samhita",
+   "count": 617,
+   "file": "RV-03.json",
+   "with_use": 543
+  },
+  {
+   "key": "RV-04",
+   "book": "Rigveda Samhita",
+   "count": 589,
+   "file": "RV-04.json",
+   "with_use": 451
+  },
+  {
+   "key": "RV-05",
+   "book": "Rigveda Samhita",
+   "count": 727,
+   "file": "RV-05.json",
+   "with_use": 492
+  },
+  {
+   "key": "RV-06",
+   "book": "Rigveda Samhita",
+   "count": 765,
+   "file": "RV-06.json",
+   "with_use": 628
+  },
+  {
+   "key": "RV-07",
+   "book": "Rigveda Samhita",
+   "count": 841,
+   "file": "RV-07.json",
+   "with_use": 651
+  },
+  {
+   "key": "RV-08",
+   "book": "Rigveda Samhita",
+   "count": 1716,
+   "file": "RV-08.json",
+   "with_use": 1364
+  },
+  {
+   "key": "RV-09",
+   "book": "Rigveda Samhita",
+   "count": 1108,
+   "file": "RV-09.json",
+   "with_use": 1108
+  },
+  {
+   "key": "RV-10",
+   "book": "Rigveda Samhita",
+   "count": 1754,
+   "file": "RV-10.json",
+   "with_use": 1170
+  },
+  {
+   "key": "RVKh",
+   "book": "Rigveda Samhita — Khila (appendix)",
+   "count": 571,
+   "file": "RVKh.json",
+   "with_use": 152
+  },
+  {
+   "key": "AV-01",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 153,
+   "file": "AV-01.json",
+   "with_use": 150
+  },
+  {
+   "key": "AV-02",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 206,
+   "file": "AV-02.json",
+   "with_use": 197
+  },
+  {
+   "key": "AV-03",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 230,
+   "file": "AV-03.json",
+   "with_use": 230
+  },
+  {
+   "key": "AV-04",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 324,
+   "file": "AV-04.json",
+   "with_use": 324
+  },
+  {
+   "key": "AV-05",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 376,
+   "file": "AV-05.json",
+   "with_use": 361
+  },
+  {
+   "key": "AV-06",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 454,
+   "file": "AV-06.json",
+   "with_use": 445
+  },
+  {
+   "key": "AV-07",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 286,
+   "file": "AV-07.json",
+   "with_use": 277
+  },
+  {
+   "key": "AV-08",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 259,
+   "file": "AV-08.json",
+   "with_use": 259
+  },
+  {
+   "key": "AV-09",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 301,
+   "file": "AV-09.json",
+   "with_use": 278
+  },
+  {
+   "key": "AV-10",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 350,
+   "file": "AV-10.json",
+   "with_use": 350
+  },
+  {
+   "key": "AV-11",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 313,
+   "file": "AV-11.json",
+   "with_use": 297
+  },
+  {
+   "key": "AV-12",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 303,
+   "file": "AV-12.json",
+   "with_use": 266
+  },
+  {
+   "key": "AV-13",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 187,
+   "file": "AV-13.json",
+   "with_use": 187
+  },
+  {
+   "key": "AV-14",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 139,
+   "file": "AV-14.json",
+   "with_use": 139
+  },
+  {
+   "key": "AV-15",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 141,
+   "file": "AV-15.json",
+   "with_use": 0
+  },
+  {
+   "key": "AV-16",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 93,
+   "file": "AV-16.json",
+   "with_use": 59
+  },
+  {
+   "key": "AV-17",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 30,
+   "file": "AV-17.json",
+   "with_use": 30
+  },
+  {
+   "key": "AV-18",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 283,
+   "file": "AV-18.json",
+   "with_use": 283
+  },
+  {
+   "key": "AV-19",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 453,
+   "file": "AV-19.json",
+   "with_use": 388
+  },
+  {
+   "key": "AV-20",
+   "book": "Atharvaveda Samhita (Śaunaka)",
+   "count": 958,
+   "file": "AV-20.json",
+   "with_use": 211
+  },
+  {
+   "key": "VS",
+   "book": "Yajurveda — Vājasaneyi Saṃhitā (Śukla, Mādhyandina)",
+   "count": 1962,
+   "file": "VS.json",
+   "with_use": 1962
+  },
+  {
+   "key": "TS-01",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 312,
+   "file": "TS-01.json",
+   "with_use": 291
+  },
+  {
+   "key": "TS-02",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 150,
+   "file": "TS-02.json",
+   "with_use": 129
+  },
+  {
+   "key": "TS-03",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 110,
+   "file": "TS-03.json",
+   "with_use": 96
+  },
+  {
+   "key": "TS-04",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 164,
+   "file": "TS-04.json",
+   "with_use": 131
+  },
+  {
+   "key": "TS-05",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 237,
+   "file": "TS-05.json",
+   "with_use": 188
+  },
+  {
+   "key": "TS-06",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 132,
+   "file": "TS-06.json",
+   "with_use": 131
+  },
+  {
+   "key": "TS-07",
+   "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
+   "count": 212,
+   "file": "TS-07.json",
+   "with_use": 212
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+<title>Viniyoga Mantra Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a reading desk — filter rail on the left, a single column of mantra cards; saffron marks ritual use, ink-blue marks references */
+:root {
+  --bg: #f4f5f2;
+  --panel: #ffffff;
+  --ink: #1d2230;
+  --muted: #5b6273;
+  --line: #dfe2dc;
+  --accent: #b4590f;
+  --accent-soft: #fbead9;
+  --ref: #27508a;
+  --chip: #eef0ec;
+  --tierA: #8a2c0d; --tierA-bg: #fde3d3;
+  --tierB: #7a5a00; --tierB-bg: #fbf0cc;
+  --tierC: #2f5f4c; --tierC-bg: #dcefe5;
+  --tierD: #5b6273; --tierD-bg: #eceef0;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-deva: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Nirmala UI", "Mangal", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14171f; --panel: #1b1f29; --ink: #e8e9ec; --muted: #a3a9b8; --line: #2c3240;
+  --accent: #f0a35c; --accent-soft: #3a2a1b; --ref: #8db4ef; --chip: #252a36;
+  --tierA: #ffb8a0; --tierA-bg: #4a2417; --tierB: #f3d27c; --tierB-bg: #3e3417; --tierC: #9fd9bd; --tierC-bg: #1e3a2f; --tierD: #a3a9b8; --tierD-bg: #2a2f3b;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14171f; --panel: #1b1f29; --ink: #e8e9ec; --muted: #a3a9b8; --line: #2c3240;
+  --accent: #f0a35c; --accent-soft: #3a2a1b; --ref: #8db4ef; --chip: #252a36;
+  --tierA: #ffb8a0; --tierA-bg: #4a2417; --tierB: #f3d27c; --tierB-bg: #3e3417; --tierC: #9fd9bd; --tierC-bg: #1e3a2f; --tierD: #a3a9b8; --tierD-bg: #2a2f3b;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+a { color: var(--ref); }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+header.top { display: grid; gap: 8px; }
+header.top h1 { font-family: var(--font-head); font-weight: 600; font-size: 1.9rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header.top h1 .deva { font-family: var(--font-deva); font-weight: 400; color: var(--accent); margin-left: .4rem; font-size: 1.6rem; }
+header.top p { margin: 0; color: var(--muted); max-width: 70ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); font-weight: 600; }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+aside.filters { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow: auto; display: grid; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+@media (max-width: 860px) { aside.filters { position: static; max-height: none; } }
+.searchbox { display: grid; gap: 6px; }
+.searchbox label, .facet summary { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+input[type=search] { width: 100%; font: inherit; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+input[type=search]:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.facet { border-top: 1px solid var(--line); padding-top: 10px; }
+.facet summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.facet summary::-webkit-details-marker { display: none; }
+.facet summary::after { content: "+"; font-size: 1rem; color: var(--muted); }
+.facet[open] summary::after { content: "–"; }
+.opts { display: grid; gap: 2px; margin-top: 8px; }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 3px 4px; border-radius: 6px; cursor: pointer; font-size: .86rem; }
+.opt:hover { background: var(--chip); }
+.opt input { margin: 3px 0 0; accent-color: var(--accent); }
+.opt .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .78rem; }
+.opt.zero { opacity: .45; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--muted); }
+.toolbar b { color: var(--ink); font-variant-numeric: tabular-nums; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 6px 12px; }
+button.link { border: 0; background: none; color: var(--ref); padding: 0; }
+.active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.af { font-size: .78rem; background: var(--accent-soft); color: var(--accent); border: 0; padding: 3px 9px; border-radius: 999px; }
+.results { display: grid; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.card .head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.ref { font-family: var(--font-mono); font-size: .82rem; color: var(--ref); font-weight: 500; }
+.name { font-family: var(--font-head); font-weight: 600; font-size: 1rem; }
+.tier { margin-left: auto; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tier.A { color: var(--tierA); background: var(--tierA-bg); } .tier.B { color: var(--tierB); background: var(--tierB-bg); }
+.tier.C { color: var(--tierC); background: var(--tierC-bg); } .tier.D { color: var(--tierD); background: var(--tierD-bg); }
+.deva { font-family: var(--font-deva); font-size: 1.22rem; line-height: 1.85; overflow-wrap: anywhere; }
+.en { color: var(--ink); }
+.en .src, .meta { color: var(--muted); font-size: .8rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.meta .deva-inline { font-family: var(--font-deva); font-size: .95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: .74rem; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--ink); border: 0; cursor: pointer; text-align: left; }
+.tag.when { box-shadow: inset 3px 0 0 var(--accent); }
+.tag.how { box-shadow: inset 3px 0 0 var(--ref); }
+.tag.purpose { box-shadow: inset 3px 0 0 var(--tierC); }
+details.uses summary { cursor: pointer; font-size: .86rem; color: var(--ref); }
+.use { border-left: 2px solid var(--line); padding: 4px 0 4px 10px; margin-top: 8px; display: grid; gap: 2px; font-size: .88rem; }
+.use .us { font-weight: 600; font-size: .8rem; color: var(--muted); }
+.use .usa { font-family: var(--font-deva); color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.use .scope { font-size: .72rem; color: var(--accent); }
+.more { justify-self: center; }
+.empty { color: var(--muted); padding: 30px 0; text-align: center; }
+section.about { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+section.about summary { cursor: pointer; font-family: var(--font-head); font-weight: 600; }
+section.about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px; font-size: .9rem; }
+section.about h3 { font-family: var(--font-head); font-size: .95rem; margin: 0 0 4px; }
+section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Viniyoga Mantra Index <span class="deva">विनियोगः</span></h1>
+    <p>Every mantra of the source books, with how it is used, when, for what purpose, and how strongly the texts themselves rate it. Each use is traced to the commentary, sūtra or vidhāna that prescribes it.</p>
+    <div class="stats" id="stats"><span>Loading the index…</span></div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  </header>
+
+  <section class="about">
+    <details>
+      <summary>How to read this index</summary>
+      <div class="cols">
+        <div>
+          <h3>Categories</h3>
+          <p><b>How</b> is the ritual act (oblation, muttered repetition, litany, chant, sprinkling, amulet…). <b>When</b> is the occasion (daily rites, life-cycle saṃskāras, Śrauta sacrifices, seasonal and kāmya rites). <b>Purpose</b> is the stated aim.</p>
+          <p>A use marked "whole hymn" or "whole chapter" is prescribed for the hymn or chapter as a unit.</p>
+        </div>
+        <div>
+          <h3>Strength, as the texts claim it</h3>
+          <ul>
+            <li><b>A</b> — the source calls it supreme, unfailing or equal to the whole Veda.</li>
+            <li><b>B</b> — the source states an explicit fruit (phalaśruti).</li>
+            <li><b>C</b> — prescribed in a rite, no claim of power.</li>
+            <li><b>D</b> — no use or claim found in the books searched.</li>
+          </ul>
+          <p>These are the texts' own claims, quoted with their source; they are not measurements.</p>
+        </div>
+        <div>
+          <h3>Sources</h3>
+          <p>Texts: VedaWeb (Cologne), Sanskrit Wikisource, GRETIL. Translations: Griffith, Whitney (public domain); compiler's translation where marked. Uses: Sāyaṇa's commentaries, the Ṛgvidhāna, the Gṛhya and Śrauta Sūtras, Brāhmaṇas. TITUS (Frankfurt) was read for references only.</p>
+          <p>This release covers the Vedic Saṃhitās. Upaniṣads, epics, Purāṇas, Āgamas and Tantras are being added.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <div class="layout">
+    <aside class="filters" aria-label="Filters">
+      <div class="searchbox">
+        <label for="q">Search</label>
+        <input type="search" id="q" placeholder="गायत्री, tryambakam, fever, RV 3.62…" autocomplete="off">
+      </div>
+      <details class="facet" open id="f-coll"><summary>Collection</summary><div class="opts"></div></details>
+      <details class="facet" open id="f-tier"><summary>Strength claimed</summary><div class="opts"></div></details>
+      <details class="facet" open id="f-purpose"><summary>Purpose</summary><div class="opts"></div></details>
+      <details class="facet" id="f-when"><summary>When / occasion</summary><div class="opts"></div></details>
+      <details class="facet" id="f-how"><summary>How it is used</summary><div class="opts"></div></details>
+      <details class="facet" id="f-misc"><summary>Show only</summary><div class="opts">
+        <label class="opt"><input type="checkbox" id="only-used"><span>Mantras with a recorded use</span><span></span></label>
+        <label class="opt"><input type="checkbox" id="only-named"><span>Named mantras and sūktas</span><span></span></label>
+        <label class="opt"><input type="checkbox" id="only-en"><span>With an English translation</span><span></span></label>
+      </div></details>
+    </aside>
+
+    <main class="results-col" style="display:grid;gap:12px;min-width:0">
+      <div class="toolbar"><span><b id="count">0</b> mantras match</span>
+        <span class="active-filters" id="active"></span>
+        <button class="link" id="clear" type="button">Clear filters</button></div>
+      <div class="results" id="results"><div class="empty">Loading…</div></div>
+      <button class="more" id="more" type="button" hidden>Show 40 more</button>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  const COLL = { RV: "Ṛgveda", RVKh: "Ṛgveda Khila (appendix)", AV: "Atharvaveda (Śaunaka)", VS: "Śukla Yajurveda (Vājasaneyi)",
+    TS: "Kṛṣṇa Yajurveda (Taittirīya)", SV: "Sāmaveda (Kauthuma)", UP: "Upaniṣads", EP: "Itihāsa", PU: "Purāṇas", TA: "Āgamas & Tantras" };
+  const TIERS = { A: "A · declared supreme", B: "B · fruit stated", C: "C · prescribed use", D: "D · no use found" };
+  let LABELS = { how: [], when: [], purpose: [] };
+  const recs = [];          // {r: array, coll, file}
+  const shared = {};        // file -> group map
+  const F = { coll: new Set(), tier: new Set(), how: new Set(), when: new Set(), purpose: new Set() };
+  let q = "", shown = 40, current = [];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036F\u0951\u0952\u1CD0-\u1CFF]/g, "").toLowerCase();
+  const dfold = (s) => String(s || "").replace(/[\u0951\u0952\u1CD0-\u1CFF\uA8E0-\uA8FF\s\u0964\u0965]/g, "");
+
+  function key(rec) {
+    if (!rec._k) { const r = rec.r; rec._k = fold([r[0], r[1], r[3], r[4], r[5]].join(" ")) + " " + dfold(r[2]) + " " + fold(r[0]).replace(/\s/g, "") + " " + (r[15] || "") + " " + (r[15] || "").replace(/\s/g, ""); }
+    return rec._k;
+  }
+  function matches(rec, skip) {
+    const r = rec.r;
+    if (skip !== "coll" && F.coll.size && !F.coll.has(rec.coll)) return false;
+    if (skip !== "tier" && F.tier.size && !F.tier.has(r[9])) return false;
+    for (const [d, i] of [["how", 6], ["when", 7], ["purpose", 8]]) {
+      if (skip !== d && F[d].size) { let ok = false; for (const x of r[i]) if (F[d].has(x)) { ok = true; break; } if (!ok) return false; }
+    }
+    if ($("only-used").checked && !r[12]) return false;
+    if ($("only-named").checked && !r[1]) return false;
+    if ($("only-en").checked && !r[3]) return false;
+    if (q) { const k = key(rec); for (const t of q) if (!k.includes(t)) return false; }
+    return true;
+  }
+  function facetCounts(skip, idxFn) {
+    const c = new Map();
+    for (const rec of recs) { if (!matches(rec, skip)) continue; for (const v of idxFn(rec)) c.set(v, (c.get(v) || 0) + 1); }
+    return c;
+  }
+  function renderFacet(id, items, set, counts, labelFn) {
+    const box = document.querySelector(`#${id} .opts`);
+    box.innerHTML = items.map((v) => {
+      const n = counts.get(v) || 0, on = set.has(v);
+      return `<label class="opt${n || on ? "" : " zero"}"><input type="checkbox" data-f="${id}" data-v="${esc(v)}"${on ? " checked" : ""}><span>${esc(labelFn(v))}</span><span class="n">${n.toLocaleString()}</span></label>`;
+    }).join("");
+  }
+  function renderFacets() {
+    const colls = [...new Set(recs.map((x) => x.coll))];
+    renderFacet("f-coll", colls, F.coll, facetCounts("coll", (x) => [x.coll]), (v) => COLL[v] || v);
+    renderFacet("f-tier", ["A", "B", "C", "D"], F.tier, facetCounts("tier", (x) => [x.r[9]]), (v) => TIERS[v]);
+    for (const [d, i] of [["how", 6], ["when", 7], ["purpose", 8]]) {
+      const counts = facetCounts(d, (x) => x.r[i]);
+      const order = LABELS[d].map((_, k) => k).filter((k) => counts.get(k) || F[d].has(k)).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0));
+      renderFacet("f-" + d, order, F[d], counts, (k) => LABELS[d][k]);
+    }
+  }
+  function useHTML(u) {
+    const [src, en, tier, scope, sa] = u;
+    const sc = scope && scope !== "verse" ? `<span class="scope">applies to the whole ${scope === "maṇḍala" ? "maṇḍala" : scope}</span>` : "";
+    return `<div class="use"><span class="us">${esc(src)} · tier ${esc(tier)}</span>${sc}${en ? `<span>${esc(en)}</span>` : ""}${sa ? `<span class="usa" lang="sa">${esc(sa)}</span>` : ""}</div>`;
+  }
+  function card(rec) {
+    const r = rec.r;
+    const tags = [["purpose", 8], ["when", 7], ["how", 6]].map(([d, i]) => r[i].slice(0, 4).map((k) => `<button class="tag ${d}" type="button" data-f="f-${d}" data-v="${k}" title="Filter by this">${esc(LABELS[d][k])}</button>`).join("")).join("");
+    const groups = r[11] || [];
+    const sh = shared[rec.file] || {};
+    let uses = (r[10] || []).map(useHTML).join("");
+    for (const g of groups) uses += (sh[g] || []).map(useHTML).join("");
+    const en = r[3] ? `<div class="en">${esc(r[3])} <span class="src">— ${esc(r[13] || "")}</span></div>` : `<div class="en src">English translation not yet aligned for this verse.</div>`;
+    return `<article class="card">
+      <div class="head"><span class="ref">${esc(r[0])}</span>${r[1] ? `<span class="name">${esc(r[1])}</span>` : ""}<span class="tier ${r[9]}" title="${esc(TIERS[r[9]])}">${esc(TIERS[r[9]])}</span></div>
+      <div class="deva" lang="sa">${esc(r[2])}</div>
+      ${en}
+      <div class="meta">${r[4] ? `<span>Deity: <span class="deva-inline">${esc(r[4])}</span></span>` : ""}${r[5] ? `<span>Seer: <span class="deva-inline">${esc(r[5])}</span></span>` : ""}<span>${esc(COLL[rec.coll] || rec.coll)}</span></div>
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+      ${r[12] ? `<details class="uses"><summary>${r[12]} recorded use${r[12] > 1 ? "s" : ""} with sources</summary>${uses}</details>` : ""}
+    </article>`;
+  }
+  function renderResults() {
+    current = recs.filter((x) => matches(x));
+    $("count").textContent = current.length.toLocaleString();
+    const box = $("results");
+    box.innerHTML = current.length ? current.slice(0, shown).map(card).join("") : `<div class="empty">No mantra matches these filters. Remove a filter or shorten the search.</div>`;
+    $("more").hidden = current.length <= shown;
+    const chips = [];
+    for (const v of F.coll) chips.push([`f-coll`, v, COLL[v] || v]);
+    for (const v of F.tier) chips.push([`f-tier`, v, "Tier " + v]);
+    for (const d of ["purpose", "when", "how"]) for (const v of F[d]) chips.push([`f-${d}`, v, LABELS[d][v]]);
+    $("active").innerHTML = chips.map(([f, v, t]) => `<button class="af" type="button" data-f="${f}" data-v="${esc(v)}" title="Remove">${esc(t)} ×</button>`).join("");
+  }
+  let raf = 0;
+  function refresh(resetShown = true) { if (resetShown) shown = 40; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderResults(); renderFacets(); }); }
+  function toggle(f, v) {
+    const d = f.replace("f-", ""); const set = F[d]; const val = (d === "coll" || d === "tier") ? v : Number(v);
+    set.has(val) ? set.delete(val) : set.add(val); refresh();
+  }
+  document.addEventListener("change", (e) => { const t = e.target; if (t.dataset && t.dataset.f) toggle(t.dataset.f, t.dataset.v); else if (t.id && t.id.startsWith("only-")) refresh(); });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button.tag, button.af"); if (t) { toggle(t.dataset.f, t.dataset.v); }
+  });
+  let qt; $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { const v = e.target.value.trim(); q = v ? v.split(/\s+/).map((t) => /[\u0900-\u097F]/.test(t) ? dfold(t) : fold(t)) : []; refresh(); }, 180); });
+  $("more").addEventListener("click", () => { shown += 40; renderResults(); });
+  $("clear").addEventListener("click", () => { for (const s of Object.values(F)) s.clear(); for (const id of ["only-used", "only-named", "only-en"]) $(id).checked = false; $("q").value = ""; q = []; refresh(); });
+
+  async function load() {
+    const man = await (await fetch("data/manifest.json")).json();
+    LABELS = man.labels;
+    const files = man.corpora; let done = 0; const total = files.reduce((a, c) => a + c.count, 0);
+    const order = files.slice().sort((a, b) => (a.key.startsWith("RV-03") ? -1 : 0) - (b.key.startsWith("RV-03") ? -1 : 0));
+    for (const c of order) {
+      const data = await (await fetch("data/" + c.file)).json();
+      shared[c.file] = data.shared || {};
+      const coll = c.key.split("-")[0];
+      for (const r of data.rows) recs.push({ r, coll, file: c.file });
+      done += c.count;
+      $("bar").style.width = (100 * done / total).toFixed(1) + "%";
+      $("stats").innerHTML = `<span><b>${recs.length.toLocaleString()}</b> of ${total.toLocaleString()} mantras loaded</span>`;
+      refresh(false);
+    }
+    const used = recs.filter((x) => x.r[12]).length;
+    const named = recs.filter((x) => x.r[1]).length;
+    $("stats").innerHTML = `<span><b>${recs.length.toLocaleString()}</b> mantras</span><span><b>${used.toLocaleString()}</b> with a recorded use</span><span><b>${named.toLocaleString()}</b> in named sūktas</span><span><b>${files.length}</b> data files</span>`;
+    $("bar").parentElement.hidden = true;
+  }
+  load().catch((err) => { $("results").innerHTML = `<div class="empty">The index data could not be loaded (${esc(err.message)}). Reload the page to try again.</div>`; });
+})();
+</script>

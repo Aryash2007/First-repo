@@ -103,9 +103,9 @@ def main():
             mv = VERSELINE.match(l)
             v = ocr_int(mv.group(1)) if mv else None
             nxt = len(cur["verses"]) + 1
-            prev_blank = (i == 0 or not L[i - 1].strip())
+            prev_blank = (i == 0 or not L[i - 1].strip() or re.search(r"[.)\]J;]\s*$", L[i - 1].strip()) is not None)
             if v == nxt and prev_blank and not re.match(
-                    r"(Ppp|Prat|Kau|Vait|RV|MS|TS|VS|The|This|That|See|Cf|For |With|In |Found|Used)\b", mv.group(2)):
+                    r"(Ppp\.|Prat\.|Kau[cgsçq9]|Vait\.|RV\.|MS\.|TS\.|VS\.|See |Cf\.|Found |Used |Translated|Discussed|The comm|The verse|The hymn|This verse|The Anukr|Our text|The mss|The pada)", mv.group(2)):
                 if mode == "verse" and verse_buf:
                     cur["verses"][str(len(cur["verses"]))] = " ".join(verse_buf)
                 verse_buf = [mv.group(2).strip()]

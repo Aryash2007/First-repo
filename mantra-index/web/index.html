@@ -103,6 +103,10 @@ section.about .cols { display: grid; grid-template-columns: repeat(auto-fit, min
 section.about h3 { font-family: var(--font-head); font-size: .95rem; margin: 0 0 4px; }
 section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .quick { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .quick .qk { font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line, #ccc);
+    background: transparent; color: inherit; cursor: pointer; }
+  .quick .qk:hover { border-color: currentColor; }
 </style>
 
 <div class="wrap">
@@ -146,6 +150,22 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
       <div class="searchbox">
         <label for="q">Search</label>
         <input type="search" id="q" placeholder="गायत्री, tryambakam, fever, RV 3.62…" autocomplete="off">
+        <div class="quick" aria-label="Famous mantras">
+          <button type="button" class="qk" data-q="gayatri savitri">Gāyatrī</button>
+          <button type="button" class="qk" data-q="mahamrtyunjaya">Mahāmṛtyuñjaya</button>
+          <button type="button" class="qk" data-q="purusa sukta">Puruṣa-sūkta</button>
+          <button type="button" class="qk" data-q="sri sukta">Śrī-sūkta</button>
+          <button type="button" class="qk" data-q="satarudriya">Śatarudrīya</button>
+          <button type="button" class="qk" data-q="pancaksara">Pañcākṣara</button>
+          <button type="button" class="qk" data-q="visnu sahasranama">Viṣṇu-sahasranāma</button>
+          <button type="button" class="qk" data-q="lalita sahasranama">Lalitā-sahasranāma</button>
+          <button type="button" class="qk" data-q="devi mahatmya">Devī-māhātmya</button>
+          <button type="button" class="qk" data-q="aditya hrdaya">Āditya-hṛdaya</button>
+          <button type="button" class="qk" data-q="gajendra">Gajendra-stuti</button>
+          <button type="button" class="qk" data-q="narayana kavaca">Nārāyaṇa-kavaca</button>
+          <button type="button" class="qk" data-q="graha">Navagraha</button>
+          <button type="button" class="qk" data-q="kavaca">All kavacas</button>
+        </div>
       </div>
       <details class="facet" open id="f-grp"><summary>Text group</summary><div class="opts"></div></details>
       <details class="facet" id="f-coll"><summary>Book / collection</summary><div class="opts"></div></details>
@@ -259,6 +279,11 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   }
   function renderResults() {
     current = recs.filter((x) => matches(x));
+    if (q && q.length) {
+      const rank = (x) => { const n = fold(x.r[1] || ""); let s = 0; for (const t of q) if (!n.includes(t)) { s = 1; break; }
+        return s * 4 + ({ A: 0, B: 1, C: 2, D: 3 }[x.r[9]] || 3) * 0 + (x.r[12] ? 0 : 1); };
+      current = current.map((x, i) => [rank(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((y) => y[2]);
+    }
     $("count").textContent = current.length.toLocaleString();
     const box = $("results");
     box.innerHTML = current.length ? current.slice(0, shown).map(card).join("") : `<div class="empty">No mantra matches these filters. Remove a filter or shorten the search.</div>`;
@@ -282,6 +307,9 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   });
   let qt; $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { const v = e.target.value.trim(); q = v ? v.split(/\s+/).map((t) => /[\u0900-\u097F]/.test(t) ? dfold(t) : fold(t)) : []; refresh(); }, 180); });
   $("more").addEventListener("click", () => { shown += 40; renderResults(); });
+  document.querySelectorAll("button.qk").forEach((b) => b.addEventListener("click", () => {
+    $("q").value = b.dataset.q; $("q").dispatchEvent(new Event("input"));
+  }));
   $("clear").addEventListener("click", () => { for (const s of Object.values(F)) s.clear(); for (const id of ["only-used", "only-named", "only-en", "only-count", "only-formula"]) $(id).checked = false; $("q").value = ""; q = []; refresh(); });
 
   async function load() {

@@ -173,6 +173,13 @@ def build_gita(EN):
                              "ya imaṃ paramaṃ guhyaṃ madbhakteṣv abhidhāsyati … adhyeṣyate ca ya imaṃ dharmyaṃ saṃvādam āvayoḥ "
                              "jñānayajñena tenāham iṣṭaḥ syām … śraddhāvān anasūyaś ca śṛṇuyād api yo naraḥ so 'pi muktaḥ",
                              gkey="BhG", books=[33]))
+        r["uses"].append(use("Padma Purāṇa, Uttarakhaṇḍa 175–192 (Gītā-māhātmya)", "study,stotra", "svadhyaya,kamya",
+                             "liberation,expiation,protection,longevity,heaven", "B",
+                             "The Gītā-māhātmya of the Padma Purāṇa tells a story for each of the eighteen chapters: reciting or "
+                             "hearing even one chapter frees beings from ghosthood, animal births, hells and curses; the "
+                             "glory of the Gītā is 'sin-destroying, holy, purifying, life-giving, heaven-giving, auspicious'.",
+                             "ityevaṃ gītāmāhātmyaṃ kathitaṃ pāpanāśanam / puṇyaṃ pavitramāyuṣyaṃ svargyaṃ svastyayanaṃ mahat",
+                             gkey="BhG:padma", books=[35]))
         rows.append(r)
     NYASA = {"2.11": "bīja (seed)", "18.66": "śakti and kīlaka (power and lock)", "2.23": "aṅguṣṭha / tarjanī nyāsa (thumbs, index fingers)",
              "2.24": "madhyamā / anāmikā nyāsa (middle, ring fingers)", "11.5": "kaniṣṭhikā / karatala nyāsa (little fingers, palms)"}

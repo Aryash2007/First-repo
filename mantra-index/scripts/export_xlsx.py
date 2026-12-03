@@ -21,6 +21,9 @@ COLS = ["Ref", "Name / hymn", "Devanagari", "English", "English source", "Deity"
 TIER = {"A": "A - declared supreme", "B": "B - fruit stated", "C": "C - prescribed use", "D": "D - no use found"}
 
 
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE as ILLEGAL  # noqa: E402
+
+
 def main():
     rows = [json.loads(l) for l in open(os.path.join(DATA, "mantras.jsonl"), encoding="utf-8")]
     wb = Workbook(write_only=True)
@@ -61,9 +64,10 @@ def main():
         for r in recs:
             uses = " || ".join(f"{u.get('source','')}: {u.get('en','')}" for u in r["uses"][:25])
             claim = " || ".join(f"{c['source']}: {c['en']}" for c in r["strength_claims"][:3])
-            ws.append([r["id"], r["name"] or r["hymn_title"], r["devanagari"], r["english"], r["english_src"], r["deity"],
-                       r["rishi"], r["metre"], "; ".join(r["how"]), "; ".join(r["when"]), "; ".join(r["purpose"]),
-                       TIER[r["strength_tier"]], claim[:3000], len(r["uses"]), uses[:30000], r["text_src"]])
+            row = [r["id"], r["name"] or r["hymn_title"], r["devanagari"], r["english"], r["english_src"], r["deity"],
+                   r["rishi"], r["metre"], "; ".join(r["how"]), "; ".join(r["when"]), "; ".join(r["purpose"]),
+                   TIER[r["strength_tier"]], claim[:3000], len(r["uses"]), uses[:30000], r["text_src"]]
+            ws.append([ILLEGAL.sub("", x) if isinstance(x, str) else x for x in row])
     wb.save(os.path.join(DATA, "mantras.xlsx"))
     with open(os.path.join(DATA, "mantras.jsonl"), "rb") as fi, gzip.open(os.path.join(DATA, "mantras.jsonl.gz"), "wb") as fo:
         shutil.copyfileobj(fi, fo)

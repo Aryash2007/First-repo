@@ -34,8 +34,12 @@ SPEAKER = re.compile(r"^\S+(?:\s\S+)?\s+uvāca\s*$")
 COLO = re.compile(r"^(?::ś\s*)?(?:iti|ity|atha)\s.*(?:dhyāy|sargaḥ|paṭalaḥ)", re.I)
 
 
+NOTE_LINE = re.compile(r"^\s*:n\b|^\s*\d+\s.*?(?:\b(?:ka|kha|ga|gha|ṅa|ca|cha|ja|jha|ña|ṭa|ṭha|ḍa)\.\.|cihnitapustaka)")
+
+
 def clean(s):
     s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"\(\d+\)|:p\s*\d+\s*/?", "", s)
     s = s.replace("&nbsp;", " ").replace("$", " ").replace("&", " ").replace("%", " ")
     return re.sub(r"\s+", " ", s).strip(" /|")
 
@@ -72,6 +76,8 @@ def parse_file(path):
                 out.append({"ref": ref, "text": txt, "speaker": speaker, "title": title})
             continue
         plain = re.sub(r"<[^>]+>", "", line).strip()
+        if NOTE_LINE.search(plain) and not TRAIL.search(plain):
+            continue
         m = TRAIL.search(plain)
         if m:
             started = True
@@ -88,6 +94,8 @@ def parse_file(path):
             continue
         if not started:
             continue
+        if NOTE_LINE.search(plain):
+            continue  # editorial variant-reading notes (Agni Purāṇa)
         c = clean(plain)
         if not c or c.startswith("http"):
             continue

@@ -174,7 +174,7 @@
    "book": "Rigveda Samhita",
    "count": 1754,
    "file": "RV-10.json",
-   "with_use": 1190
+   "with_use": 1189
   },
   {
    "key": "RVKh",
@@ -314,14 +314,14 @@
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 453,
    "file": "AV-19.json",
-   "with_use": 391
+   "with_use": 390
   },
   {
    "key": "AV-20",
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 958,
    "file": "AV-20.json",
-   "with_use": 217
+   "with_use": 216
   },
   {
    "key": "VS",
@@ -522,9 +522,9 @@
   {
    "key": "SivP",
    "book": "Śiva Purāṇa (Vidyeśvara & Vāyavīya saṃhitās)",
-   "count": 1183,
+   "count": 1609,
    "file": "SivP.json",
-   "with_use": 1183
+   "with_use": 1609
   },
   {
    "key": "BhP",
@@ -550,9 +550,9 @@
   {
    "key": "AgniP",
    "book": "Agni Purāṇa",
-   "count": 588,
+   "count": 572,
    "file": "AgniP.json",
-   "with_use": 588
+   "with_use": 572
   },
   {
    "key": "LiP",
@@ -606,9 +606,30 @@
   {
    "key": "BVP",
    "book": "Brahmavaivarta Purāṇa",
-   "count": 2384,
+   "count": 2500,
    "file": "BVP.json",
-   "with_use": 2384
+   "with_use": 2500
+  },
+  {
+   "key": "PadmaP",
+   "book": "Padma Purāṇa",
+   "count": 1553,
+   "file": "PadmaP.json",
+   "with_use": 1553
+  },
+  {
+   "key": "BhavP",
+   "book": "Bhaviṣya Purāṇa",
+   "count": 323,
+   "file": "BhavP.json",
+   "with_use": 323
+  },
+  {
+   "key": "VarP",
+   "book": "Varāha Purāṇa",
+   "count": 405,
+   "file": "VarP.json",
+   "with_use": 405
   },
   {
    "key": "KamikaA",

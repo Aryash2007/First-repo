@@ -44,6 +44,28 @@ def ws_verses(text):
         deva = " । ".join(txt_lines) + " ॥"
         out.append({"v": str(int(re.split(r"[./]", mm.group(2))[-1].translate(DIG))), "deva": deva, "text": deva_to_iast(" / ".join(txt_lines)),
                     "speaker": speaker})
+    if len(out) < 3:
+        # fallback: verse number written straight after the text at the end of a line ('…वर्द्धनाः१।', '…विभुः २।')
+        out, buf, speaker = [], [], ""
+        for line in body.split("\n"):
+            l = line.strip()
+            if not l:
+                continue
+            if re.fullmatch(r"\S+\s*(?:\S+\s*)?उवाच\s*[।॥]?", l):
+                speaker = deva_to_iast(l.strip(" ।॥"))
+                continue
+            m = re.search(r"\s*([०-९]{1,3})\s*[।॥]*\s*$", l)
+            if m:
+                buf.append(l[:m.start()].strip(" ।॥"))
+                txt_lines = [x for x in buf if x]
+                buf = []
+                if txt_lines:
+                    out.append({"v": str(int(m.group(1).translate(DIG))), "deva": " । ".join(txt_lines) + " ॥",
+                                "text": deva_to_iast(" / ".join(txt_lines)), "speaker": speaker})
+            else:
+                buf.append(l.strip(" ।॥"))
+                if len(buf) > 4:
+                    buf = buf[-4:]
     return out
 
 

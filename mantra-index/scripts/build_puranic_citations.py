@@ -65,7 +65,10 @@ def main():
             prev = [u for u in out[mid] if u["cites"] == [f"MatsP {ref}"]]
             for u in prev:
                 out[mid].remove(u)
-            out[mid].append({"source": t["source"], "source_books": [49], "how": codes.expand(t["how"], codes.H),
+            bmap = {"Matsya": 49, "Śiva": 37, "Agni": 41, "Garuḍa": 50, "Viṣṇu": 36, "Bhāgavata": 38, "Liṅga": 44, "Nārada": 39,
+                    "Brahmāṇḍa": 51, "Kūrma": 48, "Skanda": 46, "Padma": 35, "Brahmavaivarta": 43, "Mārkaṇḍeya": 40}
+            sb = [b for k, b in bmap.items() if t["source"].startswith(k)][:1] or [49]
+            out[mid].append({"source": t["source"], "source_books": sb, "how": codes.expand(t["how"], codes.H),
                              "when": codes.expand(t["when"], codes.W), "purpose": codes.expand(t["purpose"], codes.P),
                              "en": f"For {t['for']}: " + t["use_en"], "sa": t["pratika"], "cites": [t["source"]],
                              "tier": t["tier"], "scope": "verse", "matched": "table"})

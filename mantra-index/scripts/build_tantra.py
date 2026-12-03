@@ -148,6 +148,10 @@ def main():
         for a in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
             if a["id"] in byid:
                 byid[a["id"]]["english"], byid[a["id"]]["english_src"] = a["english"], a.get("src") or "compiler's translation"
+    import align_en
+    print("Avalon English attached:", align_en.attach(
+        allrows, "MNT", os.path.join(DATA, "work/mnt_avalon.json"),
+        "Arthur Avalon, Tantra of the Great Liberation (1913), public domain — OCR text; verse boundaries approximate"))
     for r in allrows:
         r.pop("_annlen", None)
     write_jsonl(os.path.join(DATA, "work/tantra_full.jsonl"), allrows)

@@ -370,6 +370,19 @@ def annotations(rows):
             r["uses"].insert(0, dict(u))
 
 
+def pargiter_english(rows):
+    """Mārkaṇḍeya Purāṇa: F. E. Pargiter's translation (1904, public domain; parse_pargiter.py), aligned to the
+    Sanskrit verses by shared names and terms (align_en.py); OCR symbols removed."""
+    import align_en
+    n = align_en.attach(rows, "MarkP", os.path.join(DATA, "work/markp_pargiter.json"),
+                        "F. E. Pargiter, The Mārkaṇḍeya Purāṇa (1904), public domain — OCR text; verse boundaries approximate")
+    for r in rows:
+        if r["id"].startswith("MarkP ") and r.get("english_src", "").startswith("F. E. Pargiter"):
+            t = re.sub(r"[\^*†‡§|\\{}<>~_]", "", r["english"])
+            r["english"] = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s+", " ", t)).strip()
+    return n
+
+
 def english_table(rows):
     p = os.path.join(REPO, "notes/purana_english.tsv")
     if not os.path.exists(p):
@@ -422,6 +435,12 @@ def main():
     except ImportError:
         pass
     english_table(allrows)
+    print("Pargiter English attached:", pargiter_english(allrows))
+    import align_en
+    print("SBH Matsya English attached:", align_en.attach(
+        allrows, "MatsP", os.path.join(DATA, "work/matsya_sbh.json"),
+        "The Matsya Purāṇam, tr. by a Taluqdar of Oudh (Sacred Books of the Hindus, 1916–17), public domain — OCR text; "
+        "paragraph-level, verse boundaries approximate"))
     for r in allrows:
         r.pop("_annlen", None)
     write_jsonl(os.path.join(DATA, "work/purana_full.jsonl"), allrows)

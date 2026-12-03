@@ -116,3 +116,12 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   (Tripathi ed. OCR, ocr_inline_verses with ordinals to 66; repeated verse numbers kept with '~n' suffix); compendia use
   mantra-rule threshold 2. Not available: Raurava (OCR garbage), Prapañcasāra (commentary-dominated scans),
   Mantramuktāvalī (manuscript images), Kṛṣṇānanda's Tantrasāra (scan yields ~60 verses).
+- Release 7: Prapañcasāra (Vani Vilas 1910, wg1074/5 OCR; ocr_root_verses with ORDN_EXT, maxch=36) — 1,073 root verses.
+- Release 8: Raurava vol. 1 (DLI scan 2015.495924; tantra_texts.raurava): chapters fitted as the heaviest non-decreasing
+  sequence of running heads / '[n पटलः]' headings / colophons per pāda; footnote zones skipped per page; runs of ≥ 12
+  unnumbered lines dropped (quoted parallels); verse numbers anchored on printed numbers (७→५, ९↔१ OCR confusions
+  corrected) — 1,039 verses. Kṛṣṇānanda's Tantrasāra (Chowkhamba 1938 fasc. 1–9, archive.org aulj_…;
+  tantra_texts.tantrasara): paricchedas 1–2, 1,088 prose/verse units, sections from 'atha …' headings. Compendia:
+  mantra-rule passages extended over neighbouring verses with ≥ 1 mantra feature. Tantric class now taken from the
+  longest non-nyāsa formula. Annotations: Raurava K1–K4, V10; Tantrasāra Bhuvaneśvarī, Śūlinī, Gaṇapati (2).
+  Still unavailable: Mantramuktāvalī (manuscript images only).

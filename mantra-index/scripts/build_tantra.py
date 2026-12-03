@@ -48,7 +48,7 @@ SATKARMA = [(r"śānti|śāntik", "śānti (pacification)"), (r"vaśy|vaśīkar"
             (r"māraṇ|mārayet", "māraṇa (killing)"), (r"puṣṭi|pauṣṭik", "puṣṭi (prosperity)")]
 
 
-COMPENDIA = {"MMD", "SarT", "MKaum", "PurasA", "MMarn", "RudY", "TantraR"}  # texts made almost entirely of mantra rules
+COMPENDIA = {"PrapS", "MMD", "SarT", "MKaum", "PurasA", "MMarn", "RudY", "TantraR", "TSara"}  # texts made almost entirely of mantra rules
 
 
 def mscore(t):
@@ -63,7 +63,22 @@ def mantra_rule_rows(key, bno, bname, src, verses, taken):
     """Verses carrying mantra-rule content (not already in a hymn/annotated block), grouped into passages."""
     rows, st = [], Counter()
     thr = 2 if key in COMPENDIA else 3
-    sel = [i for i, v in enumerate(verses) if v["ref"] not in taken and mscore(v["text"]) >= thr]
+    sc = [mscore(v["text"]) for v in verses]
+    sel = [i for i, v in enumerate(verses) if v["ref"] not in taken and sc[i] >= thr]
+    if key in COMPENDIA:
+        # a compendium's mantra rite runs on through its dhyāna / worship verses: extend each passage over neighbouring
+        # verses of the same chapter that carry at least one mantra feature
+        seeds, ext = set(sel), set(sel)
+        changed = True
+        while changed:
+            changed = False
+            for i in sorted(ext):
+                for j in (i - 2, i - 1, i + 1, i + 2):
+                    if 0 <= j < len(verses) and j not in ext and verses[j]["ref"] not in taken and sc[j] >= 1 \
+                            and verses[j]["ch"] == verses[i]["ch"]:
+                        ext.add(j)
+                        changed = True
+        sel = sorted(ext)
     groups, cur = [], []
     for i in sel:
         if cur and (i - cur[-1] > 2 or verses[i]["ch"] != verses[cur[-1]]["ch"]):
@@ -110,9 +125,10 @@ def main():
     allrows, tot = [], Counter()
     for key, bno, bname, verses in tantra_texts.load_all():
         src = "GRETIL (CC BY-NC-SA)" if key in ("VBT", "VaikhMP") else (
+            "archive.org scan (OCR of the Chowkhamba 1938 edition, prose and verse; may contain OCR errors)" if key == "TSara" else (
             "Muktabodha e-text via Sanskrit Wikisource (CC BY-NC)" if key == "MNT" else (
-                "archive.org scan (OCR of printed edition; root verses only; may contain OCR errors)" if key in ("SarT", "MMD", "RudY", "AjitaA", "KaranaA")
-                else "Sanskrit Wikisource (CC BY-SA)"))
+                "archive.org scan (OCR of printed edition; root verses only; may contain OCR errors)" if key in ("SarT", "MMD", "RudY", "AjitaA", "KaranaA", "PrapS", "RauA")
+                else "Sanskrit Wikisource (CC BY-SA)")))
         if key == "VaikhMP":
             rows = vaikhanasa_rows(key, bno, bname, verses)
             st = Counter({"mantra": len(rows)})

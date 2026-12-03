@@ -166,7 +166,7 @@ ORDN = ["प्रथम", "द्वितीय", "तृतीय", "चत�
 HINDI = re.compile(r"(?:^|\s)(?:है|हैं|होता|होती|होते|करना|करें|करे|करके|के|की|का|में|से|और|यह|इस|उस|भी|लिए|चाहिए|हो|गया|गये|जाता|वाला|अर्थात्‌?)(?=\s|$|।)")
 
 
-def ocr_root_verses(paths, title, unit="पटल"):
+def ocr_root_verses(paths, title, unit="पटल", maxch=999):
     """Root verses from an OCR'd printed edition with commentary/translation: a verse-metre line pair whose second line
     ends '॥ n ॥', with no Hindi function words and no commentary tell-tales. Chapter from the running headers
     '<ordinal> पटलः' (fuzzy-matched against the ordinals, as OCR garbles them)."""
@@ -182,7 +182,7 @@ def ocr_root_verses(paths, title, unit="पटल"):
             if mh and "समाप्त" not in lines[i]:
                 w = mh.group(1).rstrip("ः:")
                 c = difflib.get_close_matches(w, ords, n=1, cutoff=0.6)
-                if c:
+                if c and ords.index(c[0]) + 1 <= maxch:
                     ch = ords.index(c[0]) + 1
                 continue
             m = re.search(r"॥\s*([०-९]{1,3})\s*॥\s*$", lines[i])
@@ -394,3 +394,338 @@ def rudrayamala():
 
 
 _replace("RudY", ("RudY", 64, "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)", rudrayamala))
+
+
+def prapancasara():
+    """Prapañcasāra (Works of Śaṅkarācārya vols 19–20, Vani Vilas 1910; OCR). Paṭala ordinals up to 36."""
+    import glob
+    global ORDN
+    saved = ORDN
+    try:
+        ORDN = ORDN_EXT
+        fs = sorted(glob.glob(os.path.join(CORPUS, "ia/tantra2/wg107[45]/*.txt")))
+        return ocr_root_verses(fs, "Prapañcasāra", maxch=36)
+    finally:
+        ORDN = saved
+
+
+_replace("PrapS", ("PrapS", 70, "Prapañcasāra Tantra (OCR of the 1910 Vani Vilas edition; may contain OCR errors)", prapancasara))
+
+
+RAURAVA_TITLES = {  # from the edition's contents and the chapter colophons (IFP vol. 1, ed. N. R. Bhatt, 1961)
+    "V1": "Upodghāta", "V2": "Śivatattvāni", "V3": "Tantrāvatāra", "V4": "Adhvavidhi", "V5": "Mudrālakṣaṇa",
+    "V6": "Pañcabrahmakalāvidhi", "V7": "Dhāraṇāvidhi", "V9": "Ātmasaṅkrānti", "V10": "Mantrārthavarṇana",
+    "K1": "Mantroddhāravidhi", "K2": "Kalānyāsavidhi", "K3": "Śivapañcākṣaravidhi", "K4": "Japavidhi",
+    "K5": "Śaucavidhi", "K6": "Ācamanavidhi", "K7": "Snānavidhi", "K8": "Bhasmasnānavidhi", "K9": "Arcanāṅgavidhi",
+    "K10": "Śivārcanāvidhi", "K24": "Navādhikasahasrakalaśasnapanavidhi", "K25": "Pavitrāropaṇavidhi",
+    "K26": "Kṛttikādīpāropaṇavidhi", "SP": "Saurapūjāvidhi (appendix)",
+}
+
+
+def raurava():
+    """Rauravāgama vol. 1 (IFP 1961; DLI scan, OCR): Vidyāpāda 1–4, Kriyāpāda 1–26, Rauravasūtrasaṃgraha
+    Vidyāpāda 4 (42–52)–10, Saurapūjā appendix. Verses are printed one śloka per line.  Chapters: every running head
+    ('<pāda> <ordinal> पटलः <page>'), chapter-start heading ('[<ordinal> पटलः]') and colophon ('… <ordinal> पटलः')
+    is evidence; OCR garbles ordinals, so within each pāda the heaviest non-decreasing sequence of evidence is kept
+    and each verse takes the chapter of the last kept evidence before it."""
+    import difflib
+    import glob
+    fs = glob.glob(os.path.join(CORPUS, "ia/raurava/in.ernet.dli.2015.495924/*.txt"))
+    if not fs:
+        return []
+    L = [l.strip() for l in open(fs[0], encoding="utf-8", errors="replace").read().split("\n")]
+    ords = ORDN_EXT[:30]
+    alias = {"तुरीय": 4}
+
+    def ordinal(w):
+        w = re.sub(r"[^\u0900-\u097f]", "", w).rstrip("ःः:")
+        if w in alias:
+            return alias[w]
+        c = difflib.get_close_matches(w, ords + list(alias), n=1, cutoff=0.5)
+        return (alias.get(c[0]) or ords.index(c[0]) + 1) if c else None
+
+    # 1. sections (pāda) and chapter evidence
+    sec, secs, ev = None, [], []
+    end = len(L)
+    for i, l in enumerate(L):
+        if i < 840 or not l:
+            continue
+        if re.search(r"सो?ौ?रपूज.विधिपटल", l):
+            end = i
+            break
+        if re.search(r"इति\s*\S*श्रीमद्रौरवतन्\S*\s*वि\S*पादः", l):
+            secs.append((i, "SP"))
+            continue
+        mp = re.match(r"^[\[\|]?\s*(वि\S{0,4}|क्रि\S{0,4})पाद\S{0,2}ः\s*[\]\|।]*\s*$", l)
+        if mp:
+            secs.append((i, "K" if mp.group(1).startswith("क्रि") else "V"))
+            continue
+        mh = re.match(r"^(\S*पा?दे?|\S*पदे?)\s+(\S+?)\s*पट\S*", l) if re.match(r"^(वि|क्रि|विध)", l) else None
+        mb = re.match(r"^[\[\|]\s*(\S+?)\s*पट\S*", l) or re.match(r"^(\S+?ः)\s*पट?लः\s*[\]\|।.]*\s*$", l)
+        mc = re.search(r"(\S+?)\s*पटल\S*\s*[\]\|।]*\s*$", l) if re.match(r"^\S{0,4}\s?इति", l) else None
+        if mh or mb:
+            o = ordinal((mh or mb).group(2 if mh else 1))
+            if o:
+                ev.append((i, o, 1 if mh else 3))
+        elif mc:
+            o = ordinal(re.sub(r"^.*?(?:न[ा।]ं?म[ाे]?|नमि)(?=\S{3})", "", mc.group(1)))
+            if o:
+                ev.append((i, o + 1, 3))
+    secs.sort()
+    chap_at = []  # (line, chapter label) breakpoints
+    for k, (s0, pd) in enumerate(secs):
+        s1 = secs[k + 1][0] if k + 1 < len(secs) else end
+        if pd == "SP":
+            chap_at.append((s0, "SP"))
+            continue
+        e = [x for x in ev if s0 <= x[0] < s1]
+        start = 4 if pd == "V" and k > 0 else 1
+        e = [x for x in e if x[1] >= start]
+        best = [x[2] for x in e]
+        prev = [-1] * len(e)
+        for j in range(len(e)):
+            for q in range(j):
+                if e[q][1] <= e[j][1] <= e[q][1] + 4 and best[q] + e[j][2] > best[j]:
+                    best[j], prev[j] = best[q] + e[j][2], q
+        chap_at.append((s0, f"{pd}{start}"))
+        if e:
+            j = max(range(len(e)), key=lambda t: best[t])
+            keep = []
+            while j >= 0:
+                keep.append(e[j])
+                j = prev[j]
+            for i, o, _ in sorted(keep):
+                chap_at.append((i, f"{pd}{o}"))
+    chap_at.sort()
+
+    # 2. verse lines
+    noise = re.compile(r"[°'\"*`^‘’“”{}()<>~+=_$%&#@!?;:,.\[\]/\\A-Za-z0-9€‰¢£©¶§]")
+    rows, pend, ci, notes = [], None, 0, False
+    for i in range(840, end):
+        l = L[i]
+        while ci + 1 < len(chap_at) and chap_at[ci + 1][0] <= i:
+            ci += 1
+        ch = chap_at[ci][1] if chap_at else "V1"
+        # page layout: root text, then footnotes (variant readings, parallel passages quoted from other Āgamas);
+        # a page head (even pages '<n> रौरवागमः', odd pages '<pāda> <ordinal> पटलः <n>') or a heading starts root text
+        if (len(l) < 26 and "वागम" in l) or re.match(r"^(वि|क्रि|विध)\S*\s+\S+\s*पट", l) or re.match(r"^[\[\|]", l):
+            notes = False
+        elif len(re.findall(r"[A-Za-z]", l)) > 3 or "--" in l or re.match(r"^[0-9०-९]{1,2}\s*\S*\s.*[;:]", l):
+            notes = True
+        if notes:
+            pend = None
+            continue
+        mr = re.match(r"^\[\s*([०-९]{1,3})\s*-\s*[०-९]{1,3}\s*\S*\]", l)
+        if mr:
+            rows.append((ch, None, None, int(mr.group(1).translate(DIG))))  # '[42–52 ślokas]': numbering resumes
+            continue
+        if not l or "पटल" in l or "--" in l or "सूत्रसंग्रह" in l or re.match(r"^\S{0,4}इति", l) \
+                or len(re.findall(r"[A-Za-z]", l)) > 3:
+            pend = None
+            continue
+        tail = re.search(r"(॥|।|\|)\s*([०-९]{1,3})?\s*(?:[॥।|]\s*)?$", l)
+        if not tail:
+            pend = None
+            continue
+        n = int(tail.group(2).translate(DIG)) if tail.group(2) else None
+        body = noise.sub("", l[:tail.start()])
+        body = re.sub(r"(?<=\S)[०-९]+|[०-९]+(?=\S)", "", body)
+        body = re.sub(r"\s+", " ", body).strip(" ।|")
+        dev = sum(1 for c in body if "\u0900" <= c <= "\u097f")
+        if not body or dev < 0.85 * len(body.replace(" ", "")):
+            pend = None
+            continue
+        toks = body.split()
+        if re.search(r"[\u093e-\u094c]{2}|\s\S?ऽ", body) or sum(len(t) <= 2 for t in toks) > 0.4 * len(toks):
+            pend = None  # OCR debris (doubled vowel signs, strings of fragments)
+            continue
+        parts = re.split(r"\s*[।|]\s*", body)
+        if len(parts) == 2 and all(12 <= len(x) <= 85 for x in parts) and (tail.group(1) == "॥" or n is not None):
+            rows.append((ch, parts[0], parts[1], n))
+            pend = None
+        elif len(parts) == 1 and 12 <= len(body) <= 85:
+            if tail.group(1) in "।|" and n is None:
+                pend = body
+            elif pend:
+                rows.append((ch, pend, body, n))
+                pend = None
+        else:
+            pend = None
+
+    # 3. numbering: per chapter, the printed verse numbers that form the longest plausible increasing run are anchors;
+    #    lines between two anchors take the numbers between them (surplus lines — OCR'd notes — get a '~k' suffix)
+    out, seen = [], set()
+    groups, order = {}, []
+    start = {}
+    for c, a, b, n in rows:
+        if a is None:
+            start[c] = n - 1
+            groups.setdefault(c + "@", [])
+            order.append(c + "@")
+            continue
+        g = c + "@" if c + "@" in groups and c in start else c
+        if g not in groups:
+            groups[g] = []
+            order.append(g)
+        groups[g].append((a, b, n))
+    def variants(n):
+        d = str(n)
+        out_ = {n}
+        for i_ in range(len(d)):
+            for x, y in (("5", "7"), ("7", "5"), ("9", "1"), ("1", "9")):
+                if d[i_] == x:
+                    out_.add(int(d[:i_] + y + d[i_ + 1:]))
+            if len(d) == 3:
+                out_.add(int(d[:i_] + d[i_ + 1:]))
+        return out_
+
+    for g in order:
+        rs, c = groups[g], g.rstrip("@")
+        base = start.get(c, 0) if g.endswith("@") else 0
+        # long unnumbered runs are quoted parallels / lists, not root verses (the edition numbers every verse)
+        keep_, run = [True] * len(rs), []
+        for k, r in enumerate(rs + [("", "", 0)]):
+            if r[2] is None:
+                run.append(k)
+                continue
+            if len(run) >= 12:
+                for k0 in run:
+                    keep_[k0] = False
+            run = []
+        rs = [r for r, ok in zip(rs, keep_) if ok]
+        # OCR digit confusions (७→५, १↔९, a stray third digit): take the variant that fits the running sequence
+        la, since = base, 0
+        for k, (a, b, n) in enumerate(rs):
+            since += 1
+            if n is None:
+                continue
+            exp = la + since
+            cands = [x for x in variants(n) if la < x <= exp + 8]
+            if cands:
+                n2 = min(cands, key=lambda x: (abs(x - exp), x != n))
+                rs[k] = (a, b, n2)
+                la, since = n2, 0
+        idx = [k for k, r in enumerate(rs) if r[2] is not None and r[2] > base]
+        best, prev = {}, {}
+        for q, k in enumerate(idx):
+            n = rs[k][2]
+            best[k], prev[k] = (1 if n - base <= k + 6 else 0), None
+            for k0 in idx[:q]:
+                n0 = rs[k0][2]
+                if n0 < n <= n0 + (k - k0) + 8 and best[k0] + 1 > best[k]:
+                    best[k], prev[k] = best[k0] + 1, k0
+        anchors = []
+        if idx:
+            k = max(idx, key=lambda t: (best[t], -t))
+            while k is not None:
+                anchors.append(k)
+                k = prev[k]
+        anchors = sorted(anchors)
+        nums = [None] * len(rs)
+        pts = [(-1, base)] + [(k, rs[k][2]) for k in anchors]
+        for (k0, v0), (k1, v1) in zip(pts, pts[1:] + [(len(rs), None)]):
+            for t, k in enumerate(range(k0 + 1, k1)):
+                v = v0 + 1 + t
+                nums[k] = (v, 1) if v1 is None or v < v1 else (v1 - 1 if v1 - 1 > v0 else v0, t - (v1 - v0 - 1) + 2)
+            if k1 < len(rs):
+                nums[k1] = (v1, 1)
+        for (a, b, _), (v, dup) in zip(rs, nums):
+            ref = f"{c}.{v}" + (f"~{dup}" if dup > 1 else "")
+            while ref in seen:
+                dup += 1
+                ref = f"{c}.{v}~{dup}"
+            seen.add(ref)
+            t = RAURAVA_TITLES.get(c, "")
+            if c == "SP":
+                title = f"Rauravāgama, {t}"
+            else:
+                title = f"Rauravāgama, {'Vidyāpāda' if c[0] == 'V' else 'Kriyāpāda'} paṭala {c[1:]}" + (f": {t}" if t else "")
+            out.append({"ref": ref, "ch": c, "v": str(v), "text": deva_to_iast(f"{a} / {b}"), "deva": f"{a} । {b} ॥",
+                        "speaker": "", "title": title, "colophon": "", "ocr": True})
+    return out
+
+
+_replace("RauA", ("RauA", 55, "Rauravāgama, vol. 1 (OCR of the IFP edition, ed. N. R. Bhatt, 1961; may contain OCR errors)", raurava))
+
+
+def tantrasara():
+    """Tantrasāra of Kṛṣṇānanda Āgamavāgīśa (Chowkhamba Sanskrit Series 491, fasc. 1–9, 1938; OCR).  A digest: prose
+    rules with mantras given inline, and verses quoted from its sources ('tathā ca …-tantre'), whose printed numbers
+    restart with each quotation.  Units: each verse ('… ॥ n ॥') and each prose sentence group (≤ 350 characters);
+    numbered in sequence within the pariccheda (from the running heads); sections from the 'atha …' headings."""
+    import difflib
+    import glob
+    fs = glob.glob(os.path.join(CORPUS, "ia/tantrasara/aulj_*/*.txt"))
+    if not fs:
+        return []
+    L = open(fs[0], encoding="utf-8", errors="replace").read().split("\n")
+    pords = ["प्रथम", "द्वितीय", "तृतीय", "चतुर्थ"]
+    fix = {"vāraniyabhaḥ": "vāraniyamaḥ (weekdays)", "tithinirṇaya āgamapnakalpadume": "tithinirṇayaḥ (lunar days)",
+           "nakṣatraniṇuṃyaḥ": "nakṣatranirṇayaḥ (asterisms)", "mālāyāṃ niyama": "mālāyāṃ niyamaḥ (rules of the rosary)",
+           "bhūvalipiḥ": "bhūtalipiḥ", "kūhmaicakrapū": "kūrmacakram", "kalāvatīdīkṣāprayogaḥ": "kalāvatī-dīkṣā-prayogaḥ",
+           "svalpasavetobhadraḥ": "svalpa-sarvatobhadraḥ", "saṃdhyāprayogaḥ": "sandhyā-prayogaḥ",
+           "bhucaneśvarīmantrāḥ": "bhuvaneśvarī-mantrāḥ", "tripuṭāmannāī": "tripuṭā-mantrāḥ", "nityā mattrāḥ": "nityā-mantrāḥ",
+           "śūlinīmantrāḥ": "śūlinī-mantrāḥ", "gaṇeśamantrā": "gaṇeśa-mantrāḥ"}
+    ch, sec, k = 1, "", 0
+    out, buf = [], []
+
+    def flush(force=False):
+        nonlocal buf, k
+        text = re.sub(r"\s+", " ", " ".join(buf)).strip(" ।|-")
+        buf = []
+        if sum(1 for c in text if "ऀ" <= c <= "ॿ") < 15:
+            return
+        k += 1
+        deva = text if text.endswith("॥") else text + " ।"
+        sx = fix.get(sec, sec)
+        out.append({"ref": f"{ch}.{k}", "ch": str(ch), "v": str(k), "text": deva_to_iast(text.replace("॥", "/").replace("।", "/")),
+                    "deva": deva, "speaker": "", "title": f"Tantrasāra, pariccheda {ch}" + (f": {sx}" if sx else ""),
+                    "colophon": "", "ocr": True})
+
+    for raw in L[168:]:
+        l = raw.strip()
+        if not l or "Public Domain" in l or "Digitized" in l or "Gangotri" in l:
+            continue
+        mh = re.match(r"^[\W\d]*(\S{3,9}?)परिच्छेद\S*\s*[।|!)?]*\s*[\d०-९]*", l)
+        if mh and len(l) < 45:
+            c = difflib.get_close_matches(re.sub(r"[^ऀ-ॿ]", "", mh.group(1)), pords, n=1, cutoff=0.5)
+            if c and ch <= pords.index(c[0]) + 1 <= ch + 1:
+                if pords.index(c[0]) + 1 > ch:
+                    flush()
+                    ch, k = pords.index(c[0]) + 1, 0
+            continue
+        # drop tokens that are Latin (Devanagari misread by the OCR) and stray symbols
+        toks = [t for t in l.split() if not re.search(r"[A-Za-z]", t)]
+        l = re.sub(r"[|]", "।", " ".join(toks))
+        l = re.sub(r"[\\/\[\]{}<>~^*_=+#@$%&'\"`“”‘’()!?;:]", "", l)
+        l = re.sub(r"^[\s।\-—]+", "", l).strip()
+        if sum(1 for c in l if "ऀ" <= c <= "ॿ") < 4:
+            continue
+        mt = re.match(r"^अथ\s+(.{3,45}?)[\s\-—–।:]*$", l)
+        if mt and "॥" not in l and len(l) < 55 and not re.search(r"व[क्चद]्?[षय]्?य|प्रवक्ष", l) \
+                and re.search(r"(?:ः|:|!|ा)\s*[-—–]*\s*[।|]?\s*$|[-—–]{1,2}\s*[।|]?\s*$|ः\s*[-—–]", raw.strip()):
+            flush()
+            sec = deva_to_iast(re.sub(r"[-—–].*$", "", mt.group(1))).strip(" -").replace("\u200c", "").replace("\u200d", "")
+            continue
+        mv = re.match(r"^अथ\s+(?:व[क्चद]्?[षय]्?ये|प्रवक्ष्यामि)\s+(.{3,40}?)\s*[।]?\s*$", l)
+        if mv and "मन्त्र" in l:
+            flush()
+            sec = deva_to_iast(mv.group(1)).strip(" -").replace("\u200c", "").replace("\u200d", "")
+        buf.append(l)
+        if re.search(r"॥\s*[०-९\d]{0,3}\s*॥?\s*$", l):
+            flush()
+        elif sum(len(x) for x in buf) > 350:
+            text = " ".join(buf)
+            cut = text.rfind("।", 0, 350)
+            if cut > 80:
+                buf = [text[:cut + 1]]
+                rest = text[cut + 1:]
+                flush()
+                buf = [rest] if rest.strip() else []
+            else:
+                flush()
+    flush()
+    return out
+
+
+_replace("TSara", ("TSara", 75, "Tantrasāra of Kṛṣṇānanda Āgamavāgīśa (OCR of the Chowkhamba 1938 edition, fasc. 1–9: paricchedas 1–2; may contain OCR errors)", tantrasara))

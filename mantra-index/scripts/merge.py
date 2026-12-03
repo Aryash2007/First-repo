@@ -39,6 +39,7 @@ def named_patterns():
 
 MANTRA_RX = re.compile(r"((?:oṃ|om|hrīṃ|śrīṃ|klīṃ|aiṃ|krīṃ|hūṃ|glauṃ)\b.{0,400}?\b(?:namaḥ|nama|svāhā|phaṭ|hūṃ phaṭ|vauṣaṭ|vaṣaṭ|svadhā))(?:\s|$|/|\||iti|।)")
 VOWELS = re.compile(r"ai|au|[aāiīuūṛṝḷeo]")
+NYASA_RX = re.compile(r"bhyāṃ|hṛdayāya|śirase|śikhāyai|kavacāya|netra\S*āya|netrābhyāṃ|astrāya|karatala|ṛṣaye|chandase|devatāyai|bījāya|kīlakāya")
 
 
 def tantric_class(r):
@@ -47,10 +48,12 @@ def tantric_class(r):
     t = (r.get("iast") or "").replace("-", "").lower()
     if not t:
         return ""
-    m = MANTRA_RX.search(t)
-    if not m:
+    # the mantra itself, not the nyāsa formulas around it (finger / limb / ṛṣyādi placements)
+    cands = [m.group(1).strip() for m in MANTRA_RX.finditer(t)]
+    cands = [f for f in cands if not NYASA_RX.search(f)]
+    if not cands:
         return ""
-    f = m.group(1).strip()
+    f = max(cands, key=len)
     end = f.split()[-1]
     g = {"phaṭ": "masculine (ends in hūṃ phaṭ / phaṭ)", "hūṃ": "masculine (ends in hūṃ)", "svāhā": "feminine (ends in svāhā)",
          "namaḥ": "neuter (ends in namaḥ)", "nama": "neuter (ends in namaḥ)"}.get(end, "")

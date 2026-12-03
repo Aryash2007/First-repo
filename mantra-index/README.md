@@ -21,12 +21,12 @@ that its sources do not say; where a record carries only the compiler's summary 
 
 | | |
 |---|---|
-| Records (mantra verses / formulas / hymn verses) | ≈ 60,000 |
-| Records with at least one recorded use | ≈ 54,000 |
-| Uses recorded (with source quotation) | ≈ 88,000 |
-| Strength tiers | A ≈ 6,100 · B ≈ 15,000 · C ≈ 33,300 · D ≈ 5,200 |
+| Records (mantra verses / formulas / hymn verses) | ≈ 67,400 |
+| Records with at least one recorded use | ≈ 62,300 |
+| Uses recorded (with source quotation) | ≈ 96,000 |
+| Strength tiers | A ≈ 6,400 · B ≈ 17,600 · C ≈ 38,300 · D ≈ 5,200 |
 | Explicit mantra formulas with tantric class | ≈ 800 |
-| Records with a prescribed japa / homa count | ≈ 3,900 |
+| Records with a prescribed japa / homa count | ≈ 5,100 |
 | Records with English translation | ≈ 19,900 |
 
 ## How to read a record
@@ -73,9 +73,13 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
   Lalitā-sahasranāma, Pañcākṣara chapters …). Vedic mantras prescribed in the Purāṇas (e.g. Matsya 93: the nine
   planets) are attached to the Vedic records.
 * **Āgamas, Tantras, compendia** (52–75): every verse scanned for mantra-rule content (seer / metre / deity, nyāsa,
-  dhyāna, japa counts, homa, the six rites); standard bīja code-words in mantroddhāra are reported as hints
-  (`scripts/bija.py`); hand annotations for central mantras (Mahānirvāṇa's Brahma-mantra and Ādyā-kālī mantra,
-  Kulārṇava's puraścaraṇa chapter, the 112 dhāraṇās of the Vijñāna-bhairava …).
+  dhyāna, japa counts, homa, the six rites); in the mantra compendia (Prapañcasāra, Śāradātilaka, Mantra-mahodadhi,
+  Tantrasāra …) a passage of mantra rules is extended over the neighbouring verses of the same rite (its meditation,
+  worship and fruit). Standard bīja code-words in mantroddhāra are reported as hints (`scripts/bija.py`); hand
+  annotations for central mantras (Mahānirvāṇa's Brahma-mantra and Ādyā-kālī mantra, Kulārṇava's puraścaraṇa chapter,
+  the 112 dhāraṇās of the Vijñāna-bhairava, the Raurava's mantroddhāra and Vyomavyāpin exposition, the Tantrasāra's
+  Bhuvaneśvarī, Śūlinī and Gaṇapati mantras …). The tantric class is given for the mantra itself, not for the nyāsa
+  formulas around it.
 * **Bloomfield's Vedic Concordance** (76): used to verify coverage and to list, for each Vedic verse, the other texts
   that contain or cite it.
 
@@ -92,9 +96,11 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
 | 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291 | scanned verse by verse from Sanskrit Wikisource |
 | 46 Skanda | GRETIL (Adhy. 1–31, Revākhaṇḍa) + all khaṇḍas from Sanskrit Wikisource (1,730 chapter pages), scanned verse by verse |
 | 52 Kāmika, 56–63, 65–66 | scanned (Wikisource / GRETIL / Muktabodha) |
-| 53 Kāraṇa, 54 Ajita, 64 Rudrayāmala (Uttaratantra), 71 Śāradātilaka, 72 Mantra-mahodadhi | from OCR of printed editions (Rudrayāmala: R. P. Tripathi's edition, 58 of 66 paṭalas; Mantra-mahodadhi: 24 of 25 taraṅgas) — verses with mantra content kept; OCR errors possible |
+| 53 Kāraṇa, 54 Ajita, 64 Rudrayāmala (Uttaratantra), 70 Prapañcasāra, 71 Śāradātilaka, 72 Mantra-mahodadhi | from OCR of printed editions (Rudrayāmala: R. P. Tripathi's edition, 58 of 66 paṭalas; Prapañcasāra: 1910 Vani Vilas edition, 27 of 36 paṭalas; Mantra-mahodadhi: 24 of 25 taraṅgas) — verses with mantra content kept; OCR errors possible |
+| 55 Raurava | vol. 1 of the IFP edition (N. R. Bhatt, 1961; OCR): Vidyāpāda 1–10 (with the Rauravasūtrasaṃgraha), Kriyāpāda 1–26, Saurapūjā appendix — 1,039 root verses; footnote quotations from other Āgamas excluded; verse numbers follow the printed numbers where the OCR kept them |
+| 75 Tantrasāra (Kṛṣṇānanda) | Chowkhamba 1938 edition, fascicles 1–9 (OCR): paricchedas 1–2 (guru and disciple, times, rosary, dīkṣā, daily rite; mantras of Bhuvaneśvarī, Tripurā, the Nityās, Śūlinī, Vāgīśvarī, Gaṇapati, Śrī …), prose and quoted verse in 1,088 units; the later paricchedas are not in this scan |
 | 73 Mantra-mahārṇava | only the part available on Wikisource |
-| 55 Raurava, 70 Prapañcasāra, 74 Mantramuktāvalī, 75 Tantrasāra (Kṛṣṇānanda) | no usable digital text found — Raurava's scan OCR is unreadable, the Prapañcasāra scans are commentary-dominated, the Mantramuktāvalī exists only as manuscript images, the Tantrasāra scan yields almost no verses; not indexed |
+| 74 Mantramuktāvalī | no usable digital text found — it exists online only as manuscript images; not indexed |
 | 69 Bṛhaddevatā | used for deity / legend notes on the Ṛgveda verses it cites |
 | 76 Bloomfield | coverage check: RV 96.9 %, AV 88 %, VS 94.5 % of index records found in the concordance |
 
@@ -103,8 +109,8 @@ Supplementary (outside the 76 books, used because they are mantra compendia): Pu
 ## Sources and licences
 
 Texts: VedaWeb (Cologne; CC BY-NC-SA), GRETIL (Göttingen; CC BY-NC-SA where stated), Sanskrit Wikisource (CC BY-SA),
-Muktabodha e-text of the Mahānirvāṇa (CC BY-NC), archive.org scans (Śāradātilaka, Ajita, Kāraṇa, Bloomfield, Whitney,
-Besant). TITUS (Frankfurt) was read for references only and is not republished. English: Griffith, Whitney, Besant
+Muktabodha e-text of the Mahānirvāṇa (CC BY-NC), archive.org scans (Śāradātilaka, Ajita, Kāraṇa, Raurava, Prapañcasāra,
+Mantra-mahodadhi, Rudrayāmala, Tantrasāra, Bloomfield, Whitney, Besant). TITUS (Frankfurt) was read for references only and is not republished. English: Griffith, Whitney, Besant
 (public domain), otherwise the compiler's translation or summary, marked as such. The compiled dataset is released
 under CC BY-NC-SA 4.0.
 
@@ -130,4 +136,6 @@ Hand-made tables live in `notes/` (rite tables, annotations of famous passages, 
 * Automatic detection in the Purāṇas and Tantras finds hymns and mantra-rule passages by their wording; its use texts
   are generated from the explicit fruit-statements and may be terse. Hand-checked passages are marked "annotated".
 * Bīja code-word hints name standard equivalents only; full mantroddhāra decoding is not attempted.
-* OCR-derived texts (Śāradātilaka, Ajita, Kāraṇa, Bloomfield) can contain misread letters and numbers.
+* OCR-derived texts (Śāradātilaka, Ajita, Kāraṇa, Raurava, Prapañcasāra, Mantra-mahodadhi, Rudrayāmala, Tantrasāra,
+  Bloomfield) can contain misread letters and numbers; where printed verse numbers were lost, references are counted
+  in sequence and may be off by a few verses (a '~2' suffix marks a second unit under the same number).

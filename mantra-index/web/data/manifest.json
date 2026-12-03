@@ -697,9 +697,9 @@
   {
    "key": "TantraR",
    "book": "Tantrarāja Tantra (root verses from the edition with the Manoramā commentary)",
-   "count": 659,
+   "count": 1728,
    "file": "TantraR.json",
-   "with_use": 659
+   "with_use": 1728
   },
   {
    "key": "TripR",
@@ -718,23 +718,23 @@
   {
    "key": "SarT",
    "book": "Śāradātilaka of Lakṣmaṇa Deśika (root verses from OCR of a printed edition; may contain OCR errors)",
-   "count": 580,
+   "count": 1255,
    "file": "SarT.json",
-   "with_use": 580
+   "with_use": 1255
   },
   {
    "key": "PurasA",
    "book": "Puraścaryārṇava (supplementary mantra compendium, outside the 76-book list)",
-   "count": 1784,
+   "count": 3526,
    "file": "PurasA.json",
-   "with_use": 1784
+   "with_use": 3526
   },
   {
    "key": "MKaum",
    "book": "Mantrakaumudī (supplementary mantra compendium, outside the 76-book list)",
-   "count": 651,
+   "count": 1264,
    "file": "MKaum.json",
-   "with_use": 651
+   "with_use": 1264
   },
   {
    "key": "AjitaA",
@@ -753,16 +753,37 @@
   {
    "key": "MMD",
    "book": "Mantra-mahodadhi of Mahīdhara (root verses from OCR of a printed edition; may contain OCR errors)",
-   "count": 867,
+   "count": 1668,
    "file": "MMD.json",
-   "with_use": 867
+   "with_use": 1668
   },
   {
    "key": "RudY",
    "book": "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)",
-   "count": 1246,
+   "count": 3083,
    "file": "RudY.json",
-   "with_use": 1246
+   "with_use": 3083
+  },
+  {
+   "key": "PrapS",
+   "book": "Prapañcasāra Tantra (OCR of the 1910 Vani Vilas edition; may contain OCR errors)",
+   "count": 267,
+   "file": "PrapS.json",
+   "with_use": 267
+  },
+  {
+   "key": "RauA",
+   "book": "Rauravāgama, vol. 1 (OCR of the IFP edition, ed. N. R. Bhatt, 1961; may contain OCR errors)",
+   "count": 109,
+   "file": "RauA.json",
+   "with_use": 109
+  },
+  {
+   "key": "TSara",
+   "book": "Tantrasāra of Kṛṣṇānanda Āgamavāgīśa (OCR of the Chowkhamba 1938 edition, fasc. 1–9: paricchedas 1–2; may contain OCR errors)",
+   "count": 750,
+   "file": "TSara.json",
+   "with_use": 750
   }
  ]
 }

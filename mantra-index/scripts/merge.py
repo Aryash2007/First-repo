@@ -53,6 +53,10 @@ def search_key(r):
 
 def main():
     sutra = json.load(open(os.path.join(DATA, "work/sutra_uses.json"), encoding="utf-8"))
+    import glob
+    for xf in sorted(glob.glob(os.path.join(DATA, "work/*_xuses.json"))):
+        for k, v in json.load(open(xf, encoding="utf-8")).items():
+            sutra.setdefault(k, []).extend(v)
     pats = named_patterns()
     out = []
     for part in PARTS:
@@ -149,7 +153,7 @@ def main():
         for r in rows:
             own, gkeys = [], []
             for u in r["uses"]:
-                gk = group_key(r["id"], u.get("scope", "verse"))
+                gk = u.get("gkey") or group_key(r["id"], u.get("scope", "verse"))
                 if gk:
                     lst = shared.setdefault(gk, [])
                     cuu = cu(u)

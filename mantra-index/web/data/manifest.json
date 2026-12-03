@@ -356,7 +356,7 @@
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
    "count": 164,
    "file": "TS-04.json",
-   "with_use": 131
+   "with_use": 137
   },
   {
    "key": "TS-05",
@@ -476,6 +476,34 @@
    "count": 28,
    "file": "TU.json",
    "with_use": 9
+  },
+  {
+   "key": "BhG",
+   "book": "Bhagavad-gītā (Mahābhārata 6.23–40)",
+   "count": 700,
+   "file": "BhG.json",
+   "with_use": 700
+  },
+  {
+   "key": "MBh",
+   "book": "Mahābhārata (Critical Edition)",
+   "count": 1373,
+   "file": "MBh.json",
+   "with_use": 1373
+  },
+  {
+   "key": "RamV",
+   "book": "Vālmīki Rāmāyaṇa",
+   "count": 31,
+   "file": "RamV.json",
+   "with_use": 31
+  },
+  {
+   "key": "Ram",
+   "book": "Vālmīki Rāmāyaṇa",
+   "count": 32,
+   "file": "Ram.json",
+   "with_use": 32
   }
  ]
 }

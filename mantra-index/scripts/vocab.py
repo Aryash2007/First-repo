@@ -79,7 +79,7 @@ HOW = {
     "Kindling / placing fire-sticks (samidh, agni-manthana)": dict(sa=[r"समिध", r"मन्थन", r"इध्म", r"अग्निं प्रणय"], ia=[r"samidh", r"manthan", r"idhm"], en=[r"fuel", r"fire[- ]sticks?", r"kindl", r"churning of fire"]),
     "Water offering (tarpaṇa, arghya)": dict(sa=[r"तर्पण", r"अर्घ्य", r"उदकाञ्जलि", r"उदकं ददा"], ia=[r"tarpaṇ", r"arghy"], en=[r"libation of water", r"water[- ]offering", r"tarpana", r"arghya"]),
     "Ritual action formula (yajus spoken while performing an act)": dict(sa=[], ia=[], en=[]),
-    "Recitation of praise (stotra / pāṭha)": dict(sa=[r"स्तोत्र", r"स्तव", r"पाठ", r"पठे", r"पठन"], ia=[r"stotr", r"stav", r"pāṭh", r"paṭh"], en=[r"hymn of praise", r"stotra", r"recit(e|ation) of (this|the) (hymn|praise)", r"read(s|ing)? (this|the)"]),
+    "Recitation of praise (stotra / pāṭha)": dict(sa=[r"स्तोत्रं पठे", r"स्तवं", r"स्तवराज", r"पाठ", r"पठे", r"पठन"], ia=[r"stotr", r"stav", r"pāṭh", r"paṭh"], en=[r"hymn of praise", r"stotra", r"recit(e|ation) of (this|the) (hymn|praise)", r"read(s|ing)? (this|the)"]),
     "Protective recitation (kavaca, rakṣā)": dict(sa=[r"कवच", r"रक्षाबन्ध"], ia=[r"kavac"], en=[r"kavacha", r"armour", r"protective"]),
     "Placing on the body (nyāsa)": dict(sa=[r"न्यास", r"न्यसे"], ia=[r"nyās", r"nyase"], en=[r"nyasa", r"placing (it )?on the (limbs|body)"]),
     "Meditation / visualisation (dhyāna, upāsanā)": dict(sa=[r"ध्यान", r"ध्याये", r"उपासीत", r"उपासना", r"चिन्तये"], ia=[r"dhyān", r"dhyāye", r"upāsīt", r"upāsan"], en=[r"meditat", r"contemplat", r"visuali"]),

@@ -56,5 +56,21 @@ STRENGTH (only what texts claim — never my opinion):
 - [ ] Phase 6 Bloomfield cross-check
 - [ ] Phase 7 strength tiers + web page + xlsx
 
+## Key data sources found (beyond the plan)
+- VedaWeb (Cologne) Rigveda: Eichler Devanagari + Aufrecht + Griffith aligned per verse, CC BY-NC-SA → /home/user/vedawebproject/vedaweb-data
+- Sanskrit Wikisource: RV (seer, per-verse deity & metre, Sāyaṇa bhāṣya with viniyoga), AV (same, Sāyaṇa quoting Kauśika),
+  Śukla YV (Devanagari with adhyāya rite headings), Taittirīya Saṃhitā (anuvāka rite headings). Crawled to corpus/wikisource_sa/{rv,vedas2}
+- Whitney AV (archive.org OCR) parsed → data/work/av_whitney.jsonl (534/588 hymns: purpose title, anukr, Kauśika notes)
+- Griffith AV on en.wikisource is incomplete (many 404) → corpus/wikisource_en/av_griffith
+- GRETIL bundle has: SV, RV-Khila, Kauśika, Ṛgvidhāna, Āśv/Śāṅkh GS+ŚS, KB, ŚāṅkhĀ, GB, PB, Upaniṣads, Āp GS, Vaikh mantrapraśna,
+  Vijñānabhairava, most Purāṇas, Rāmāyaṇa, MBh, Gītā (tei/transformations/plaintext). TITUS has VS/TS/AB/TB/TA/KātyŚS/PārGS/GobhGS/KhādGS/BaudhGS+ŚS/ĀpŚS.
+
+## Pipeline (scripts/)
+mlib.py (fetch, transliteration iast_to_deva, ia_fulltext) · vocab.py (categories) · codes.py (short codes) · ritual_terms.py (gists)
+build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + Ṛgvidhāna) · parse_whitney.py · ws_parse.py · crawl_ws.py · rvfind.py
+
 ## Log
 - 2026-12-02: setup, source survey, decisions above.
+- 2026-12-03: RV base (10,552 verses) done; Ṛgvidhāna fully read → notes/rgvidhana_annotations.tsv (267 rows, tiers A50/B169/C48);
+  RV merge with Sāyaṇa viniyoga working (re-run build_rv_full.py when rv crawl finishes).
+  NEXT: AV build (GRETIL + Wikisource Sāyaṇa/Kauśika + Whitney + Griffith), RV-Khila records (Śrī Sūkta etc.), VS, TS, SV.

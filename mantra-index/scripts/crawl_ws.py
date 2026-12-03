@@ -28,7 +28,7 @@ def get(title, dest):
                 title = m.group(1).strip()
                 continue
             return p, title
-        time.sleep(30 * (attempt + 1))
+        return None, title   # fetch() already retried transient errors; 404/403 are final
     return None, title
 
 

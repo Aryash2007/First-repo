@@ -111,56 +111,56 @@
    "book": "Rigveda Samhita",
    "count": 2006,
    "file": "RV-01.json",
-   "with_use": 1686
+   "with_use": 1690
   },
   {
    "key": "RV-02",
    "book": "Rigveda Samhita",
    "count": 429,
    "file": "RV-02.json",
-   "with_use": 336
+   "with_use": 337
   },
   {
    "key": "RV-03",
    "book": "Rigveda Samhita",
    "count": 617,
    "file": "RV-03.json",
-   "with_use": 551
+   "with_use": 552
   },
   {
    "key": "RV-04",
    "book": "Rigveda Samhita",
    "count": 589,
    "file": "RV-04.json",
-   "with_use": 452
+   "with_use": 453
   },
   {
    "key": "RV-05",
    "book": "Rigveda Samhita",
    "count": 727,
    "file": "RV-05.json",
-   "with_use": 493
+   "with_use": 494
   },
   {
    "key": "RV-06",
    "book": "Rigveda Samhita",
    "count": 765,
    "file": "RV-06.json",
-   "with_use": 628
+   "with_use": 629
   },
   {
    "key": "RV-07",
    "book": "Rigveda Samhita",
    "count": 841,
    "file": "RV-07.json",
-   "with_use": 652
+   "with_use": 654
   },
   {
    "key": "RV-08",
    "book": "Rigveda Samhita",
    "count": 1716,
    "file": "RV-08.json",
-   "with_use": 1366
+   "with_use": 1369
   },
   {
    "key": "RV-09",
@@ -174,14 +174,14 @@
    "book": "Rigveda Samhita",
    "count": 1754,
    "file": "RV-10.json",
-   "with_use": 1174
+   "with_use": 1182
   },
   {
    "key": "RVKh",
    "book": "Rigveda Samhita — Khila (appendix)",
    "count": 571,
    "file": "RVKh.json",
-   "with_use": 154
+   "with_use": 164
   },
   {
    "key": "AV-01",
@@ -314,14 +314,14 @@
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 453,
    "file": "AV-19.json",
-   "with_use": 388
+   "with_use": 391
   },
   {
    "key": "AV-20",
    "book": "Atharvaveda Samhita (Śaunaka)",
    "count": 958,
    "file": "AV-20.json",
-   "with_use": 211
+   "with_use": 217
   },
   {
    "key": "VS",
@@ -349,14 +349,14 @@
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
    "count": 110,
    "file": "TS-03.json",
-   "with_use": 96
+   "with_use": 97
   },
   {
    "key": "TS-04",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
    "count": 164,
    "file": "TS-04.json",
-   "with_use": 137
+   "with_use": 139
   },
   {
    "key": "TS-05",
@@ -504,6 +504,111 @@
    "count": 32,
    "file": "Ram.json",
    "with_use": 32
+  },
+  {
+   "key": "BrahmaP",
+   "book": "Brahma Purāṇa",
+   "count": 756,
+   "file": "BrahmaP.json",
+   "with_use": 756
+  },
+  {
+   "key": "ViP",
+   "book": "Viṣṇu Purāṇa (Critical Edition)",
+   "count": 357,
+   "file": "ViP.json",
+   "with_use": 357
+  },
+  {
+   "key": "SivP",
+   "book": "Śiva Purāṇa (Vidyeśvara & Vāyavīya saṃhitās)",
+   "count": 624,
+   "file": "SivP.json",
+   "with_use": 624
+  },
+  {
+   "key": "BhP",
+   "book": "Bhāgavata Purāṇa",
+   "count": 786,
+   "file": "BhP.json",
+   "with_use": 786
+  },
+  {
+   "key": "NarP",
+   "book": "Nārada Purāṇa",
+   "count": 3129,
+   "file": "NarP.json",
+   "with_use": 3129
+  },
+  {
+   "key": "MarkP",
+   "book": "Mārkaṇḍeya Purāṇa (incl. Devī-māhātmya)",
+   "count": 596,
+   "file": "MarkP.json",
+   "with_use": 596
+  },
+  {
+   "key": "AgniP",
+   "book": "Agni Purāṇa",
+   "count": 588,
+   "file": "AgniP.json",
+   "with_use": 588
+  },
+  {
+   "key": "LiP",
+   "book": "Liṅga Purāṇa",
+   "count": 1290,
+   "file": "LiP.json",
+   "with_use": 1290
+  },
+  {
+   "key": "SkP",
+   "book": "Skanda Purāṇa (Adhy. 1–31 & Revākhaṇḍa)",
+   "count": 560,
+   "file": "SkP.json",
+   "with_use": 560
+  },
+  {
+   "key": "VamP",
+   "book": "Vāmana Purāṇa",
+   "count": 350,
+   "file": "VamP.json",
+   "with_use": 350
+  },
+  {
+   "key": "KurmP",
+   "book": "Kūrma Purāṇa",
+   "count": 289,
+   "file": "KurmP.json",
+   "with_use": 289
+  },
+  {
+   "key": "MatsP",
+   "book": "Matsya Purāṇa (Adhy. 1–176)",
+   "count": 348,
+   "file": "MatsP.json",
+   "with_use": 348
+  },
+  {
+   "key": "GarP",
+   "book": "Garuḍa Purāṇa",
+   "count": 1006,
+   "file": "GarP.json",
+   "with_use": 1006
+  },
+  {
+   "key": "BndP",
+   "book": "Brahmāṇḍa Purāṇa",
+   "count": 762,
+   "file": "BndP.json",
+   "with_use": 762
+  },
+  {
+   "key": "BVP",
+   "book": "Brahmavaivarta Purāṇa",
+   "count": 440,
+   "file": "BVP.json",
+   "with_use": 440
   }
  ]
 }

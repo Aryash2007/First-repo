@@ -1,0 +1,375 @@
+"""Purāṇas (books 34–51) -> data/work/purana_full.jsonl
+
+Every verse of every available Purāṇa text is scanned for
+  (1) explicit mantras — 'oṃ … namaḥ / svāhā / phaṭ …', bīja syllables, dative + namaḥ/svāhā formulas;
+  (2) hymns — runs of salutation verses (namaḥ / namas te / namo 'stu / vande …);
+  (3) name-litanies (sahasranāma, aṣṭottaraśata, nāmāṣṭaka …), kavacas / pañjaras, chapters titled stotra / stava / stuti;
+and the phalaśruti verses that follow them.  Each hit becomes a record (one per verse) with uses read from the
+Purāṇa's own fruit statements (phala.py: English phrase + categories + japa counts + strength tier).
+Hand annotations (notes/purana_annotations.tsv) name the famous passages and add uses / translations.
+Root text: GRETIL (CC BY-NC-SA) plus Sanskrit Wikisource (CC BY-SA) for Purāṇas GRETIL lacks."""
+import csv
+import json
+import os
+import re
+import sys
+from collections import Counter, OrderedDict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mlib import DATA, REPO, iast_to_deva, write_jsonl  # noqa: E402
+from vocab import classify  # noqa: E402
+import codes  # noqa: E402
+import phala  # noqa: E402
+import purana_parse as pp  # noqa: E402
+
+NAMAS = re.compile(r"\bnama[ḥs]\b|\bnamo\b|\bnamas\w*|namāmi|praṇamāmi|praṇato 'smi|\bvande\b|vandāmahe|namāmy|namaskurmaḥ|namasyāmi|"
+                   r"namo 'stu|namo namaḥ|\bjaya\b|prapadye|prapadyām|śaraṇaṃ (?:vraj|gat|prapad|bhav)|\bīḍe\b|\bīmahe\b|dhīmahi|"
+                   r"\bbhaje\b|bhajāmy|bhajāmahe|stumaḥ|stuvīm|stavīm|stuvanti|gṛṇanti|praṇum|praṇatāḥ sma|natāḥ sma|nato 'smi|"
+                   r"\bnamat|ārādhay|prasīda|pāhi\b|rakṣa\b|trāhi|pātu\b|avatu\b")
+BIJA = re.compile(r"\b(?:hrīṃ|hrīm|śrīṃ|śrīm|klīṃ|klīm|aiṃ|aim|hūṃ|hūm|hrāṃ|hrūṃ|hraiṃ|hrauṃ|hraḥ|phaṭ|krīṃ|strīṃ|glauṃ|gaṃ|kṣrauṃ|"
+                  r"blūṃ|sauḥ|vauṣaṭ|kṣmrauṃ|dūṃ|duṃ|hsauḥ|aiṃ|ṭhaḥ|ṭhaṭha|hum|kroṃ|āṃ|ūṃ|bhrūṃ|jūṃ)\b")
+OM = re.compile(r"(?:^|[\s/])(?:oṃ|om|ॐ)(?:\s|$)")
+FORMULA = re.compile(r"(?:āya|aye|āyai|yai|ebhyaḥ|ābhyaḥ|āyaiḥ)\s+(?:namaḥ|svāhā|vauṣaṭ|vaṣaṭ|svadhā)\b")
+NAMELIST = re.compile(r"nāmasahasr|sahasranām|nāmnāṃ sahasr|nāmnām sahasr|aṣṭottaraśat|nāmāṣṭaśat|nāmnām aṣṭaśat|nāmnāṃ śat|śatanām|nāmāṣṭak|dvādaśanām|nāmāṣṭottar|ṣoḍaśanām|nāmāni (?:vakṣyāmi|śṛṇu)")
+KAVACA = re.compile(r"kavac|pañjar|vajrapañjar")
+STOTRAW = re.compile(r"stotr|stav|stuti|stuv|aṣṭak|hṛday|gītā|mantr|vidyā|japy")
+DEITIES = [
+    ("Viṣṇu", r"viṣṇ|hari|nārāyaṇ|vāsudev|keśav|govind|mādhav|janārdan|acyut|puruṣottam|hṛṣīkeś|padmanābh|dāmodar|trivikram|vaikuṇṭh|cakrapāṇ"),
+    ("Kṛṣṇa", r"kṛṣṇ|gopāl|nandanandan|yaśodā|vrajeś|rādhikā|rādh"), ("Rāma", r"\brām(?:a|āya|aḥ|eṇa)\b|raghunāth|rāghav|daśarath|sītāpat"),
+    ("Nṛsiṃha", r"nṛsiṃh|narasiṃh|nārasiṃh"), ("Śiva", r"śiv|śaṅkar|śaṃkar|rudr|maheś|mahādev|har(?:a|āya)\b|īśān|tryamba|nīlakaṇṭh|pinākin|śūlin|paśupat|umāpat|bhav(?:a|āya)\b|śarv|kapardin|gaṅgādhar|candraśekhar"),
+    ("Devī", r"dev(?:i|ī|yai)\b|durg|caṇḍ|ambik|bhavān|pārvat|gaur|kālik|kāli\b|mahāmāy|lalit|tripur|kātyāyan|jagadamb|jagaddhātr|śaktiḥ|umā\b|ume\b"),
+    ("Lakṣmī", r"lakṣm|kamal(?:ā|e)\b|padmālay|śrīdev|indir|haripriy"), ("Sarasvatī", r"sarasvat|vāgdev|bhārat(?:ī|i)\b|vāgīśvar|śāradā"),
+    ("Gaṇeśa", r"gaṇeś|gaṇapat|vināyak|gajānan|vighneś|lambodar|heramb|ekadant|gaṇādhip"), ("Sūrya", r"sūry|āditya|bhāskar|\brav(?:i|e|aye)\b|savit|divākar|mārtaṇḍ|dinakar|bhānu|vivasvat|aruṇ|tapan"),
+    ("Agni", r"\bagn(?:e|aye|iḥ)\b|hutāśan|vahn|pāvak|jātaved|vaiśvānar"), ("Skanda", r"skand|kumār(?:a|āya)\b|guh(?:a|āya)\b|kārttikey|ṣaṇmukh|senān"),
+    ("Brahmā", r"brahm(?:an|ā|aṇe)\b|pitāmah|caturmukh|hiraṇyagarbh|virañc|kamalāsan"), ("Gaṅgā", r"gaṅg|jāhnav|bhāgīrath"),
+    ("Hanumān", r"hanum|āñjaney|mārut(?:e|i)\b|vāyuputr|pavanasut"), ("Garuḍa", r"garuḍ|vainatey|suparṇ|tārkṣy"),
+    ("Navagraha", r"navagrah|grahāḥ|śan(?:aiścar|ai)|rāhu|ketu|aṅgārak|bṛhaspat|budh(?:a|āya)\b"), ("Tulasī", r"tulas"),
+    ("Yamunā", r"yamun|kālind"), ("Pitṛs", r"pitṛ|pitar|pitṝ"), ("Yama", r"\byam(?:a|āya)\b|dharmarāj|vaivasvat"),
+]
+SRC = "GRETIL (CC BY-NC-SA)"
+
+
+def deity_of(text):
+    c = Counter()
+    for name, rx in DEITIES:
+        c[name] = len(re.findall(rx, text))
+    best = [n for n, k in c.most_common(2) if k >= 2]
+    return " / ".join(best[:1]) if best else ""
+
+
+def is_mantra(t):
+    t = t.replace("-", "")
+    return bool((OM.search(t) and re.search(r"namaḥ|nama iti|namo nama|svāhā|svāheti|phaṭ|hūṃ|vauṣaṭ|vaṣaṭ|svadhā|hrīṃ|śrīṃ|klīṃ", t))
+                or len(BIJA.findall(t)) >= 2 or (BIJA.search(t) and FORMULA.search(t)) or len(FORMULA.findall(t)) >= 2)
+
+
+def title_name(colophon):
+    if not colophon:
+        return ""
+    m = re.search(r"(\S+?)\s*(?:nāma|nāmā)\s+\S+\s*'?\s*(?:dhyāy|adhyāy)", colophon)
+    if m:
+        return m.group(1)
+    m = re.search(r"(\S+(?:stotra|stava|stuti|kavaca|nāma\w*|sahasranāma)\w*)", colophon)
+    return m.group(1) if m else ""
+
+
+SECOND = re.compile(r"\b(?:tvam|tvaṃ|tvām|tvāṃ|tvayā|tvayi|tava|te|tvatt?\w*|bhavān|bhavataḥ|bhavantam|bhavantaṃ|tubhyam|tubhyaṃ|yuvām|yuvāṃ|vām)\b")
+RELCOR = re.compile(r"\b(?:yasya|yasmin|yena|yataḥ|yasmāt|yo|yaḥ|yā|yad|yat|yatra)\b.*\b(?:tam|taṃ|tasmai|tasya|tat|taṃ|sa|tām|tāṃ|tasyai)\b")
+FIRST = re.compile(r"\b(?:vayam|vayaṃ|aham|ahaṃ|asmi|smaḥ|naḥ|no|me|mama|asmān|asmākam|mām|māṃ)\b")
+VOC = re.compile(r"bhagava[nṃ]|prabho\b|deveśa|jagannātha|jagatpate|jagadīśa|\bhare\b|viṣṇo\b|keśava\b|govinda\b|mādhava\b|acyuta\b|janārdana\b|"
+                 r"hṛṣīkeśa\b|jagadguro|parameśvara\b|maheśvara\b|śambho|mahādeva\b|\bdevi\b|mātar\b|mātaḥ|\bambe\b|\bśive\b|bhavāni\b|caṇḍike|"
+                 r"\bdurge\b|viśvātman|viśveśa|sureśa|lokanātha|sarveśa|devadeva\b|bhāno\b|vibho\b|puruṣottama\b|adhokṣaja\b|nārāyaṇa\b|parameśa|"
+                 r"jagadvandya|jagadyone|jagadātman|lokeśa|dayānidhe|kṛpānidhe|maheśāni|parameśvari|jagadambike|surottama|tridaśeśvara|tvaṃ hi|tvam eva|tvameva")
+NARR = re.compile(r"uvāca|abravīt|jagāma|āsīt|babhūva|cakāra|dadarśa|\btataḥ\b|\btadā\b|ityuktv|ity uktv|evamukt|evam ukt|ājagām|prayayau|samāgamya|śrutvā")
+
+
+def hymn_score(t):
+    t = t.replace("-", "")
+    s = 2.0 * bool(NAMAS.search(t)) + 1.0 * bool(SECOND.search(t) or VOC.search(t)) + 0.6 * bool(RELCOR.search(t)) \
+        + 0.4 * bool(FIRST.search(t)) + 0.6 * bool(VOC.search(t))
+    return s - 1.6 * bool(NARR.search(t))
+
+
+def blocks_for_chapter(vs, title):
+    n = len(vs)
+    txt = [v["text"] for v in vs]
+    namas = [len(NAMAS.findall(t)) > 0 for t in txt]
+    blocks = []
+    # (0) density windows (hymns that address the deity without a salutation in every verse)
+    sc = [hymn_score(t) for t in txt]
+    avg = [sum(sc[max(0, k - 2): k + 3]) / len(sc[max(0, k - 2): k + 3]) for k in range(n)]
+    k = 0
+    while k < n:
+        if avg[k] >= 0.9:
+            j = k
+            while j + 1 < n and avg[j + 1] >= 0.9:
+                j += 1
+            a, b = k, j
+            while a < b and sc[a] <= 0.4:
+                a += 1
+            while b > a and sc[b] <= 0.4:
+                b -= 1
+            pr = sum(namas[a:b + 1])
+            if b - a + 1 >= 4 and pr >= 2 and pr / (b - a + 1) >= 0.2:
+                blocks.append([a, b, "hymn"])
+            k = j + 1
+        else:
+            k += 1
+    # (a) salutation runs
+    i = 0
+    while i < n:
+        if namas[i]:
+            j, last, cnt = i, i, 0
+            while j < n and j - last <= 3:
+                if namas[j]:
+                    last, cnt = j, cnt + 1
+                j += 1
+            if cnt >= 4 or (cnt >= 3 and STOTRAW.search(title or "")):
+                blocks.append([i, last, "hymn"])
+            i = last + 1
+        else:
+            i += 1
+    # (b) name litanies
+    tl = title or ""
+    ann = next((k for k, t in enumerate(txt) if NAMELIST.search(t)), None)
+    if NAMELIST.search(tl) or ann is not None:
+        blocks.append([ann if ann is not None else 0, n - 1, "names"])
+    # (c) kavaca / pañjara
+    kv = [k for k, t in enumerate(txt) if KAVACA.search(t)]
+    if KAVACA.search(tl) or len(kv) >= 3:
+        blocks.append([kv[0] if kv and not KAVACA.search(tl) else 0, n - 1, "kavaca"])
+    # (d) chapter titled as a stotra with no block found
+    if not blocks and re.search(r"stotr|stav|stuti|aṣṭak", tl):
+        blocks.append([0, n - 1, "hymn"])
+    # phala extension
+    for b in blocks:
+        j, last = b[1] + 1, b[1]
+        while j < n and j - last <= 3 and j - b[1] <= 25:
+            if phala.is_phala(txt[j]):
+                last = j
+            j += 1
+        b[1] = last
+    # merge overlaps
+    blocks.sort()
+    merged = []
+    for b in blocks:
+        if merged and b[0] <= merged[-1][1] + 1:
+            merged[-1][1] = max(merged[-1][1], b[1])
+            if b[2] != "hymn":
+                merged[-1][2] = b[2]
+        else:
+            merged.append(list(b))
+    return merged
+
+
+MVIDHI = re.compile(r"puraścaraṇ|daśāṃś|lakṣa\w* jap|jap\w* lakṣ|ayutaṃ jap|mantroddhār|ṛṣiś chand|ṛṣiśchand|bījaṃ śakti|aṅganyās|ṣaḍaṅg|mantrarāj|mantraṃ vakṣy|mantro 'yaṃ|ity ayaṃ mantr|vahnijāyā|vahnivallabh|māyābīj|tārādy|praṇavādy|dhyānam ucyate|dhyāyet")
+KIND_EN = {"mantravidhi": "Mantra-śāstra rules (mantra, seer/metre/deity, nyāsa, dhyāna, japa count, homa)", "hymn": "Hymn of praise", "names": "Litany of names (nāmāvalī / sahasranāma)", "kavaca": "Protective armour-hymn (kavaca)",
+           "mantra": "Mantra"}
+
+
+def use_from(phala_texts, kind, deity, speaker, src_ref, book_no, gkey=None, ctx=""):
+    joined = " ".join(phala_texts)
+    pr = phala.read(joined)
+    how = [codes.H["japa"], codes.H["nyasa"], codes.H["dhyana"]] if kind == "mantravidhi" else (
+        [codes.H["stotra"]] if kind != "mantra" else [codes.H["japa"]])
+    if kind == "kavaca":
+        how.append(codes.H["kavaca"])
+    if re.search(r"jap", joined + ctx):
+        how.append(codes.H["japa"])
+    if re.search(r"juhuy|hom|hut", joined + ctx):
+        how.append(codes.H["homa"])
+    if re.search(r"pūj|arcay|arcan", joined + ctx):
+        how.append(codes.H["puja"])
+    if re.search(r"nyas|nyāsa", joined + ctx):
+        how.append(codes.H["nyasa"])
+    if re.search(r"dhyāy|dhyān", joined + ctx):
+        how.append(codes.H["dhyana"])
+    cl = classify(joined, "ia") if joined else {"purpose": [], "when": [], "how": []}
+    purpose = list(dict.fromkeys(pr["purpose"] + cl["purpose"])) or [codes.P["worship"]]
+    when = list(dict.fromkeys(pr["when"] + cl["when"])) or [codes.W["kamya"]]
+    tier = "A" if pr["strong"] and phala_texts else ("B" if pr["en"] else "C")
+    who = f" spoken by {speaker.replace(' uvāca', '')}" if speaker else ""
+    to = f" to {deity}" if deity else ""
+    en = f"{KIND_EN[kind]}{to}{who}."
+    if pr["en"]:
+        en += " Fruit stated: " + "; ".join(pr["en"]) + "."
+    if pr["when_en"]:
+        en += " When: " + "; ".join(pr["when_en"]) + "."
+    if pr["counts"]:
+        en += " Count prescribed: " + "; ".join(pr["counts"]) + "."
+    u = {"source": src_ref, "source_books": [book_no], "how": list(dict.fromkeys(how)), "when": when, "purpose": purpose,
+         "en": en, "sa": " … ".join(t[:160] for t in phala_texts[:3]), "cites": [], "tier": tier,
+         "scope": "passage" if gkey else "verse", "counts": pr["counts"]}
+    if gkey:
+        u["gkey"] = gkey
+    return u
+
+
+def load_ann():
+    p = os.path.join(REPO, "notes/purana_annotations.tsv")
+    if not os.path.exists(p):
+        return []
+    return list(csv.DictReader(open(p, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+ANN = None
+
+
+def build_one(key, verses, bno, bname, src):
+    global ANN
+    if ANN is None:
+        ANN = load_ann()
+    rows, stats = [], Counter()
+    chapters = OrderedDict()
+    for v in verses:
+        chapters.setdefault(v["ch"], []).append(v)
+    in_block = set()
+    pos = {v["ref"]: i for i, v in enumerate(verses)}
+    byref = {}
+    # (0) hand-located famous passages
+    for a in [a for a in ANN if a["key"] == key]:
+        if a["from"] not in pos or (a["to"] or a["from"]) not in pos:
+            if not (a["from"].startswith("LSN") and not any(v["ref"].startswith("LSN") for v in verses[:1])):
+                print("  annotation range not found:", key, a["from"], a["to"])
+            continue
+        seg = verses[pos[a["from"]]: pos[a["to"] or a["from"]] + 1]
+        if not seg:
+            continue
+        gkey = f"ANN:{key}:{a['from']}"
+        ua = {"source": f"{bname} {a['source']}", "source_books": [bno], "how": codes.expand(a["how"], codes.H),
+              "when": codes.expand(a["when"], codes.W), "purpose": codes.expand(a["purpose"], codes.P), "en": a["use_en"],
+              "sa": "", "cites": [], "tier": a["tier"], "scope": "passage", "gkey": gkey}
+        if a.get("phala_from") and a["phala_from"] in pos:
+            pseg = verses[pos[a["phala_from"]]: pos[a.get("phala_to") or a["phala_from"]] + 1]
+        else:
+            pseg = seg
+        ph = [v["text"] for v in pseg if phala.is_phala(v["text"])]
+        ua["sa"] = " … ".join(t[:160] for t in ph[:3])
+        uses = [ua]
+        if ph:
+            ux = use_from(ph, "names" if "sahasra" in a["name"].lower() else "hymn", a["deity"], "", f"{bname} {pseg[0]['ref']}–{pseg[-1]['ref']} (phalaśruti, read automatically)", bno, gkey=gkey + ":auto")
+            uses.append(ux)
+        for v in seg:
+            if v["ref"] in byref:  # nested annotation: smaller range names the verse, uses accumulate
+                r = byref[v["ref"]]
+                if len(seg) < r.get("_annlen", 10 ** 6):
+                    r["name"] = r["hymn"] = r["hymn_title"] = a["name"]
+                    r["deity"] = a["deity"] or r["deity"]
+                    r["_annlen"] = len(seg)
+                r["uses"] = [dict(u) for u in uses] + r["uses"]
+                continue
+            in_block.add(v["ref"])
+            r = mkrow(key, v, bno, bname, src, a["name"], a["deity"], "annotated", [dict(u) for u in uses])
+            r["_annlen"] = len(seg)
+            byref[v["ref"]] = r
+            rows.append(r)
+        stats["annotated"] += 1
+    for ch, vs in chapters.items():
+        colo = next((v.get("colophon") for v in reversed(vs) if v.get("colophon")), "")
+        tname = title_name(colo)
+        for b0, b1, kind in blocks_for_chapter(vs, colo):
+            seg = [v for v in vs[b0:b1 + 1] if v["ref"] not in in_block]
+            if len(seg) < 2:
+                continue
+            nm = sum(1 for v in seg if MVIDHI.search(v["text"].replace("-", "")))
+            if "mantr" in (tname or "") or nm >= max(3, len(seg) // 15):
+                kind = "mantravidhi"
+            alltext = " ".join(v["text"] for v in seg)
+            deity = deity_of(alltext)
+            speaker = next((v["speaker"] for v in seg if v.get("speaker")), "")
+            ph = [v["text"] for v in seg if phala.is_phala(v["text"])]
+            ref0, ref1 = seg[0]["ref"], seg[-1]["ref"]
+            gkey = f"PUR:{key}:{ref0}"
+            name = (tname + " — " if tname and STOTRAW.search(tname + kind) else "") + \
+                   f"{KIND_EN[kind].split(' (')[0]}{' to ' + deity if deity else ''} ({key} {ref0}–{ref1.split('.')[-1]})"
+            u = use_from(ph, kind, deity, speaker, f"{bname} {ref0}–{ref1}", bno, gkey=gkey, ctx=alltext[:4000])
+            for v in seg:
+                in_block.add(v["ref"])
+                rows.append(mkrow(key, v, bno, bname, src, name, deity, kind, [dict(u)]))
+            stats[kind] += 1
+    # explicit mantras outside blocks
+    allv = verses
+    for i, v in enumerate(allv):
+        if v["ref"] in in_block or not is_mantra(v["text"]):
+            continue
+        ctx = allv[max(0, i - 4): i + 6]
+        ph = [c["text"] for c in ctx if phala.is_phala(c["text"]) and c is not v]
+        deity = deity_of(" ".join(c["text"] for c in ctx))
+        u = use_from(ph, "mantra", deity, v.get("speaker", ""), f"{bname} {v['ref']} (with context {ctx[0]['ref']}–{ctx[-1]['ref']})",
+                     bno, ctx=" ".join(c["text"] for c in ctx))
+        rows.append(mkrow(key, v, bno, bname, src, f"Mantra{' to ' + deity if deity else ''} ({key} {v['ref']})", deity, "mantra", [u]))
+        stats["mantra"] += 1
+    return rows, stats
+
+
+def mkrow(key, v, bno, bname, src, name, deity, kind, uses):
+    iast = v["text"]
+    return {"id": f"{key} {v['ref']}", "book_no": bno, "book": bname, "group": "Purāṇa", "loc": v["ref"], "hymn": name,
+            "hymn_title": name, "name": name, "kind": kind, "devanagari": iast_to_deva(iast.replace(" / ", " । ")) + " ॥",
+            "iast": iast, "english": "", "english_src": "", "deity": deity, "speaker": v.get("speaker", ""),
+            "text_src": src, "uses": uses}
+
+
+def annotations(rows):
+    p = os.path.join(REPO, "notes/purana_annotations.tsv")
+    if not os.path.exists(p):
+        return
+    byid = {r["id"]: r for r in rows}
+    order = [r["id"] for r in rows]
+    pos = {rid: i for i, rid in enumerate(order)}
+    for a in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
+        a0, a1 = a["from"], a.get("to") or a["from"]
+        if a0 not in pos or a1 not in pos:
+            print("annotation range not found:", a0, a1)
+            continue
+        ids = order[pos[a0]: pos[a1] + 1]
+        gkey = f"ANN:{a0}"
+        u = {"source": a["source"], "source_books": [byid[a0]["book_no"]], "how": codes.expand(a["how"], codes.H),
+             "when": codes.expand(a["when"], codes.W), "purpose": codes.expand(a["purpose"], codes.P), "en": a["use_en"],
+             "sa": "", "cites": [], "tier": a["tier"], "scope": "passage", "gkey": gkey}
+        for rid in ids:
+            r = byid[rid]
+            if a.get("name"):
+                r["name"] = r["hymn_title"] = a["name"]
+            if a.get("deity"):
+                r["deity"] = a["deity"]
+            r["uses"].insert(0, dict(u))
+
+
+def english_table(rows):
+    p = os.path.join(REPO, "notes/purana_english.tsv")
+    if not os.path.exists(p):
+        return
+    byid = {r["id"]: r for r in rows}
+    for a in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
+        if a["id"] in byid:
+            byid[a["id"]]["english"], byid[a["id"]]["english_src"] = a["english"], a.get("src") or "compiler's translation"
+
+
+def main():
+    allrows, tot = [], Counter()
+    for key, (bno, bname, files) in pp.GRETIL_PURANAS.items():
+        verses = pp.load(key)
+        rows, st = build_one(key, verses, bno, bname, SRC)
+        print(f"{key:7s} verses {len(verses):6d} -> records {len(rows):5d} {dict(st)}", flush=True)
+        allrows += rows
+        tot.update(st)
+    # extra Purāṇas from Sanskrit Wikisource (if crawled)
+    try:
+        import purana_ws
+        for key, bno, bname, verses in purana_ws.load_all():
+            rows, st = build_one(key, verses, bno, bname, "Sanskrit Wikisource (CC BY-SA)")
+            print(f"{key:7s} verses {len(verses):6d} -> records {len(rows):5d} {dict(st)} [Wikisource]", flush=True)
+            allrows += rows
+            tot.update(st)
+    except ImportError:
+        pass
+    english_table(allrows)
+    for r in allrows:
+        r.pop("_annlen", None)
+    write_jsonl(os.path.join(DATA, "work/purana_full.jsonl"), allrows)
+    print("total records", len(allrows), dict(tot), "tiers", dict(Counter(min((u["tier"] for u in r["uses"]), default="D") for r in allrows)))
+
+
+if __name__ == "__main__":
+    main()

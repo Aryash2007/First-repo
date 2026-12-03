@@ -79,6 +79,8 @@ def main():
         for k, v in json.load(open(xf, encoding="utf-8")).items():
             sutra.setdefault(k, []).extend(v)
     pats = named_patterns()
+    bpath = os.path.join(DATA, "work/bloomfield_xref.json")
+    bloom = json.load(open(bpath, encoding="utf-8")) if os.path.exists(bpath) else {}
     out = []
     for part in PARTS:
         p = os.path.join(DATA, "work", part + ".jsonl")
@@ -133,6 +135,7 @@ def main():
                     if c not in cnts:
                         cnts.append(c)
             rec["japa_counts"] = cnts
+            rec["concordance"] = bloom.get(r["id"], [])[:40]
             out.append(rec)
     # ---------- write full jsonl
     with open(os.path.join(DATA, "mantras.jsonl"), "w", encoding="utf-8") as f:
@@ -140,7 +143,7 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     # ---------- CSV
     cols = ["id", "book_no", "book", "loc", "name", "hymn_title", "devanagari", "english", "deity", "rishi", "metre",
-            "how", "when", "purpose", "strength_tier", "strength_claim", "japa_counts", "tantric_class", "sources", "english_src", "text_src"]
+            "how", "when", "purpose", "strength_tier", "strength_claim", "japa_counts", "tantric_class", "concordance_bloomfield", "sources", "english_src", "text_src"]
     with open(os.path.join(DATA, "mantras.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -148,7 +151,7 @@ def main():
             w.writerow([r["id"], r["book_no"], r["book"], r["loc"], r["name"], r["hymn_title"], r["devanagari"], r["english"],
                         r["deity"], r["rishi"], r["metre"], " | ".join(r["how"]), " | ".join(r["when"]), " | ".join(r["purpose"]),
                         r["strength_tier"], " || ".join(f"{c['source']}: {c['en']}" for c in r["strength_claims"][:3]),
-                        "; ".join(r["japa_counts"]), r["tantric_class"],
+                        "; ".join(r["japa_counts"]), r["tantric_class"], "; ".join(r["concordance"]),
                         " | ".join(sorted({u['source'] for u in r['uses']}))[:3000], r["english_src"], r["text_src"]])
     # ---------- web data (compact, per corpus)
     wd = os.path.join(REPO, "web", "data")
@@ -200,6 +203,7 @@ def main():
                 [LAB["purpose"][x] for x in r["purpose"] if x in LAB["purpose"]],
                 r["strength_tier"], own[:15], gkeys, len(r["uses"]), r["english_src"], r["book_no"],
                 search_key(r), r["group"], r["tantric_class"], "; ".join(r["japa_counts"][:4]),
+                "; ".join(r["concordance"][:20]),
             ])
         fn = f"{corp}.json"
         json.dump({"rows": compact, "shared": shared}, open(os.path.join(wd, fn), "w", encoding="utf-8"),

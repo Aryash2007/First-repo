@@ -1,0 +1,110 @@
+# Viniyoga Mantra Index
+
+An index of the mantras in 76 Hindu scriptures — the four Vedas and their ritual literature, the principal Upaniṣads,
+the two epics, the eighteen Purāṇas and the Āgamas, Tantras and mantra compendia. Each mantra is classified by
+
+1. **How** it is used (oblation, muttered repetition, praise-recitation, nyāsa, kavaca, chant …),
+2. **When** it is used (daily rites, saṃskāras, Śrauta sacrifices, festivals, battle, illness, kāmya rites …),
+3. **Purpose** (worship, health, long life, progeny, wealth, protection, victory, expiation, liberation …),
+4. **Strength as the texts claim it** — tier A/B/C/D, quoted with its source — plus any japa / homa count the
+   text prescribes and, for explicit formulas, the tantric gender class.
+
+Every use is quoted with its source passage (Sanskrit) and an English summary. Nothing is asserted about a mantra
+that its sources do not say; where a record carries only the compiler's summary of a passage, this is marked.
+
+* **Web explorer**: `web/index.html` + `web/data/*.json` (published as a private claude.ai artifact).
+* **Spreadsheet**: `data/mantras.xlsx` (one sheet per collection), `data/mantras.csv` (all records).
+* **Full data**: `data/mantras.jsonl.gz` (one JSON record per mantra with all uses and quotations).
+* **Coverage check**: `data/bloomfield_coverage.json`.
+
+## Numbers (current build)
+
+| | |
+|---|---|
+| Records (mantra verses / formulas / hymn verses) | ≈ 44,000 |
+| Records with at least one recorded use | ≈ 39,000 |
+| Uses recorded (with source quotation) | ≈ 69,000 |
+| Strength tiers | A ≈ 5,400 · B ≈ 8,700 · C ≈ 24,900 · D ≈ 5,200 |
+| Explicit mantra formulas with tantric class | ≈ 700 |
+| Records with a prescribed japa / homa count | ≈ 2,600 |
+
+## Strength tiers (claims made by the texts, not measurements)
+
+* **A** — the source calls the mantra supreme, unfailing, the essence of the Veda, equal to a horse sacrifice, etc.
+* **B** — the source states an explicit fruit (phalaśruti: "whoever recites this … obtains …").
+* **C** — prescribed in a rite without a claim of power.
+* **D** — no use or claim found in the books searched (or only a descriptive note).
+
+Japa counts ("one lakh repetitions", "homa of one-tenth", "108 times" …) are read from the text and shown separately.
+**Tantric class**: for explicit formulas the ending is classified as stated in Śāradātilaka 2.58–59 — *hūṃ phaṭ* →
+masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable count.
+
+## Method
+
+* **Vedic Saṃhitās** (books 1–4): every verse. Uses from Sāyaṇa's viniyoga notes, the Ṛgvidhāna, Sāmavidhāna,
+  Ārṣeya-kalpa notes, and — by matching the opening words (pratīka) with which ritual texts quote mantras — the Gṛhya
+  and Śrauta Sūtras and Brāhmaṇas (books 5–10, 24–31, 67–68), with hand-made rite tables (`notes/sutra_rites_*.tsv`).
+* **Upaniṣads** (11–23): every unit; hand annotations for the mantras with traditional uses; self-stated fruits.
+* **Epics** (32–33): the whole Bhagavad-gītā; 22 named stotras and mantras of the Mahābhārata and Rāmāyaṇa
+  (Viṣṇu- and Śiva-sahasranāma, Āditya-hṛdaya, Arjuna's Durgā-stotra, Śamī and Āstīka mantras, Balā–Atibalā …)
+  located by scanning every line for phalaśruti, with the epic's own statement of fruit.
+* **Purāṇas** (34–51): every verse scanned. Detected: hymns (salutation density + address to the deity),
+  name-litanies, kavacas, mantra-rule chapters and explicit mantras; their phalaśruti is read into categories
+  (`scripts/phala.py`). 42 famous passages were located by hand (Devī-māhātmya, Gajendra-stuti, Nārāyaṇa-kavaca,
+  Lalitā-sahasranāma, Pañcākṣara chapters …). Vedic mantras prescribed in the Purāṇas (e.g. Matsya 93: the nine
+  planets) are attached to the Vedic records.
+* **Āgamas, Tantras, compendia** (52–75): every verse scanned for mantra-rule content (seer / metre / deity, nyāsa,
+  dhyāna, japa counts, homa, the six rites); standard bīja code-words in mantroddhāra are reported as hints
+  (`scripts/bija.py`); hand annotations for central mantras (Mahānirvāṇa's Brahma-mantra and Ādyā-kālī mantra,
+  Kulārṇava's puraścaraṇa chapter, the 112 dhāraṇās of the Vijñāna-bhairava …).
+* **Bloomfield's Vedic Concordance** (76): used to verify coverage and to list, for each Vedic verse, the other texts
+  that contain or cite it.
+
+## Status by book
+
+| Books | Status |
+|---|---|
+| 1–4 Vedic Saṃhitās | complete (RV 10,552 · AV 5,839 · VS 1,962 · TS 1,317 units · SV 1,870) |
+| 5–10 Brāhmaṇas / Āraṇyakas | used as sources of uses (citations of mantras), not indexed as mantras |
+| 11–23 Upaniṣads | complete text; uses for the units that have them |
+| 24–31 Kalpa-sūtras | used as sources of uses (≈ 10,000 citations) |
+| 32–33 Rāmāyaṇa, Mahābhārata | Gītā complete; named stotras / mantras; uses for Vedic mantras |
+| 34, 36–41, 43–44, 46–51 Purāṇas | scanned verse by verse (GRETIL; Brahmavaivarta, Śiva saṃhitās, Lalitā-sahasranāma from Wikisource) |
+| 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291, rest of Skanda | being downloaded from Sanskrit Wikisource; added in the next build |
+| 52 Kāmika, 56–63, 65–66 | scanned (Wikisource / GRETIL / Muktabodha) |
+| 53 Kāraṇa, 54 Ajita, 71 Śāradātilaka | from OCR of printed editions — only verses with mantra content kept; OCR errors possible |
+| 73 Mantra-mahārṇava | only the part available on Wikisource |
+| 55 Raurava, 64 Rudrayāmala, 70 Prapañcasāra, 72 Mantra-mahodadhi, 74 Mantramuktāvalī, 75 Tantrasāra | no usable digital text found (scans are commentary-heavy or unreadable by OCR); not indexed |
+| 69 Bṛhaddevatā | used for deity / legend notes on the Ṛgveda verses it cites |
+| 76 Bloomfield | coverage check: RV 96.9 %, AV 88 %, VS 94.5 % of index records found in the concordance |
+
+Supplementary (outside the 76 books, used because they are mantra compendia): Puraścaryārṇava, Mantrakaumudī.
+
+## Sources and licences
+
+Texts: VedaWeb (Cologne; CC BY-NC-SA), GRETIL (Göttingen; CC BY-NC-SA where stated), Sanskrit Wikisource (CC BY-SA),
+Muktabodha e-text of the Mahānirvāṇa (CC BY-NC), archive.org scans (Śāradātilaka, Ajita, Kāraṇa, Bloomfield, Whitney,
+Besant). TITUS (Frankfurt) was read for references only and is not republished. English: Griffith, Whitney, Besant
+(public domain), otherwise the compiler's translation or summary, marked as such. The compiled dataset is released
+under CC BY-NC-SA 4.0.
+
+## Rebuilding
+
+The corpus is downloaded to a scratch directory by the crawl scripts (`scripts/crawl_*.py`, `mlib.fetch`), then:
+
+```
+build_rv.py → build_rv_full.py → build_av.py → build_yv.py → build_sv.py → build_rvkh.py → build_upanisad.py
+→ build_sutra_uses.py → parse_besant.py → build_epic.py → build_purana.py → build_puranic_citations.py
+→ build_tantra.py → build_brhaddevata.py → build_bloomfield.py → merge.py → export_xlsx.py
+```
+
+Hand-made tables live in `notes/` (rite tables, annotations of famous passages, translations).
+
+## Known limitations
+
+* English translation is aligned for the Ṛgveda, much of the Atharvaveda, the Sāmaveda (via the Ṛgveda), the Gītā and
+  the annotated passages; elsewhere the Sanskrit and the English summary of the use are given.
+* Automatic detection in the Purāṇas and Tantras finds hymns and mantra-rule passages by their wording; its use texts
+  are generated from the explicit fruit-statements and may be terse. Hand-checked passages are marked "annotated".
+* Bīja code-word hints name standard equivalents only; full mantroddhāra decoding is not attempted.
+* OCR-derived texts (Śāradātilaka, Ajita, Kāraṇa, Bloomfield) can contain misread letters and numbers.

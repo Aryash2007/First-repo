@@ -252,6 +252,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
       <div class="meta">${r[4] ? `<span>Deity: <span class="deva-inline">${esc(r[4])}</span></span>` : ""}${r[5] ? `<span>Seer: <span class="deva-inline">${esc(r[5])}</span></span>` : ""}<span>${esc(COLL[rec.coll] || rec.coll)}</span></div>
       ${r[17] ? `<div class="meta"><span>Tantric class: ${esc(r[17])}</span></div>` : ""}
       ${r[18] ? `<div class="meta"><span>Count prescribed: ${esc(r[18])}</span></div>` : ""}
+      ${r[19] ? `<details class="uses"><summary>Also found in (Bloomfield, Vedic Concordance 1906)</summary><div class="use"><span>${esc(r[19])}</span></div></details>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${r[12] ? `<details class="uses"><summary>${r[12]} recorded use${r[12] > 1 ? "s" : ""} with sources</summary>${uses}</details>` : ""}
     </article>`;

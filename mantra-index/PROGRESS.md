@@ -83,3 +83,18 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   NEXT: Epics (Rāmāyaṇa: Āditya-hṛdaya etc.; MBh: Gītā, Viṣṇu-sahasranāma, other stotras), 18 Purāṇas (stotras, kavacas,
   sahasranāmas, bīja/mūla mantras, phalaśruti → strength), then Āgamas/Tantras/compendia (mantroddhāra), Bloomfield.
   Known gaps: English for ~50% AV, most VS/TS; Upaniṣad English only for annotated units.
+- 2026-12-03 (session 3): Epics (build_epic.py: Gītā 700 + 22 MBh/Rām passages, Besant PD English (parse_besant.py),
+  compiler translations notes/epic_english.tsv, verse uses notes/epic_verse_uses.tsv, Vedic xuses).
+  Purāṇas: purana_parse.py (all GRETIL ref styles), build_purana.py (hymn/name-litany/kavaca/mantra-rule/explicit-mantra
+  detection + phala.py fruit reader; 42 hand-located passages notes/purana_annotations.tsv), purana_ws.py (Wikisource:
+  Lalitā-sahasranāma, Brahmavaivarta, Śiva saṃhitās 2–6, …), build_puranic_citations.py (Vedic pratīkas in Purāṇas +
+  notes/purana_vedic_uses.tsv navagraha table). Tantras: tantra_texts.py + build_tantra.py (Kulārṇava, Mahānirvāṇa,
+  VBT, Vaikhānasa MP, Lakṣmī T, Jayākhya, Sātvata, Ahirbudhnya, Kāmika, Tantrarāja, Tripurārahasya, Śāradātilaka OCR,
+  Ajita/Kāraṇa OCR, Puraścaryārṇava + Mantrakaumudī supplementary), bija.py hints, notes/tantra_annotations.tsv.
+  Bṛhaddevatā notes (build_brhaddevata.py), Bloomfield cross-check (build_bloomfield.py; data/bloomfield_coverage.json).
+  merge.py: *_xuses.json, passage gkeys, Śāradātilaka 2.58–59 gender class, japa counts, concordance xrefs.
+  Web release 3 published (text-group facet, count/formula filters). README.md written.
+  Pipeline: … build_upanisad → build_sutra_uses → parse_besant → build_epic → build_purana → build_puranic_citations
+  → build_tantra → build_brhaddevata → build_bloomfield → merge → export_xlsx.
+  NEXT: integrate Wikisource Padma / Bhaviṣya / Varāha / Matsya 177+ / Skanda when crawled (crawl_puranas*.sh);
+  more hand annotations for famous Purāṇa / Tantra mantras; English for more stotras.

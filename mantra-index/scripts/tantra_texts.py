@@ -290,3 +290,54 @@ _replace("PurasA", ("PurasA", 0, "Puraścaryārṇava (supplementary mantra comp
                     lambda: generic_page("t_puras", "Puraścaryārṇava")))
 _replace("MKaum", ("MKaum", 0, "Mantrakaumudī (supplementary mantra compendium, outside the 76-book list)",
                    lambda: generic_page("t_mkaumudi", "Mantrakaumudī")))
+
+
+def ocr_inline_verses(path, title, minlen=25):
+    """OCR of critical editions that print verses as running text with inline numbers ('… ।११८ ।', '… ॥ १२ ॥').
+    Lines with Latin script or Hindi function words are dropped; chapters from '<ordinal> पटलः' headings."""
+    import difflib
+    if not os.path.exists(path):
+        return []
+    out, seen, ch = [], set(), 1
+    buf = []
+    for line in open(path, encoding="utf-8", errors="replace"):
+        s = line.strip()
+        if not s:
+            continue
+        mh = re.match(r"^[\^\s]*(?:अथ\s*)?(\S{2,12}?)ः?\s*पटल[ःः:]", s)
+        if mh and "समाप्त" not in s:
+            c = difflib.get_close_matches(mh.group(1).rstrip("ः:"), ORDN, n=1, cutoff=0.6)
+            if c:
+                ch = ORDN.index(c[0]) + 1
+                buf = []
+            continue
+        if re.search(r"[A-Za-z]{3}", s) or HINDI.search(s) or len(re.findall(r"[ऀ-ॿ]", s)) < 0.6 * len(s.replace(" ", "")):
+            continue
+        buf.append(s)
+        joined = " ".join(buf)
+        parts = re.split(r"[।॥|]\s*([०-९]{1,3})\s*[।॥|]?", joined)
+        if len(parts) < 3:
+            continue
+        for i in range(0, len(parts) - 2, 2):
+            txt, num = parts[i].strip(" ।॥|'\"“”"), parts[i + 1]
+            n = int(num.translate(DIG))
+            if len(txt) < minlen or n > 400:
+                continue
+            txt = re.split(r"[।॥]", txt)
+            txt = " । ".join(x.strip() for x in txt[-2:] if x.strip())
+            ref = f"{ch}.{n}"
+            if ref in seen:
+                continue
+            seen.add(ref)
+            out.append({"ref": ref, "ch": str(ch), "v": str(n), "text": deva_to_iast(txt.replace(" । ", " / ")), "deva": txt + " ॥",
+                        "speaker": "", "title": f"{title}, paṭala {ch}", "colophon": "", "ocr": True})
+        buf = [parts[-1]] if parts[-1].strip() else []
+    out.sort(key=lambda v: (int(v["ch"]), int(v["v"])))
+    return out
+
+
+_AG = os.path.join(CORPUS, "ia/agama")
+_replace("AjitaA", ("AjitaA", 54, "Ajita Āgama, vol. I (OCR of the IFP critical edition; mantra-rule verses only; may contain OCR errors)",
+                    lambda: ocr_inline_verses(os.path.join(_AG, "AjitagamaVolIN.R.Bhatt/Ajitagama Vol I - N.R. Bhatt_djvu.txt"), "Ajita Āgama")))
+_replace("KaranaA", ("KaranaA", 53, "Kāraṇa Āgama (OCR of a printed edition; mantra-rule verses only; may contain OCR errors)",
+                     lambda: ocr_inline_verses(os.path.join(_AG, "juje-karanagama-ed.-ram-chandra-pandey/Karanagama - Ed. Ram Chandra Pandey_djvu.txt"), "Kāraṇa Āgama")))

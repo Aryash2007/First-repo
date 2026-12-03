@@ -1,0 +1,30 @@
+{
+ "entries": {
+  "entries_with_samhita_ref": 53394,
+  "mapped": 46082,
+  "index_records_found_in_concordance": 17625
+ },
+ "per_samhita": {
+  "RV": {
+   "index_records": 10552,
+   "found_in_concordance": 10220,
+   "with_other_occurrences": 6616
+  },
+  "AV": {
+   "index_records": 5839,
+   "found_in_concordance": 5139,
+   "with_other_occurrences": 3305
+  },
+  "VS": {
+   "index_records": 1962,
+   "found_in_concordance": 1855,
+   "with_other_occurrences": 1808
+  },
+  "TS": {
+   "index_records": 664,
+   "found_in_concordance": 411,
+   "with_other_occurrences": 401
+  }
+ },
+ "note": "Matched through Sa\u1e43hit\u0101 references in the OCR of Bloomfield 1906; misread numbers lower the match rate."
+}

@@ -237,7 +237,9 @@ def build_one(key, verses, bno, bname, src):
     for v in verses:
         chapters.setdefault(v["ch"], []).append(v)
     in_block = set()
-    pos = {v["ref"]: i for i, v in enumerate(verses)}
+    pos = {}
+    for i, v in enumerate(verses):
+        pos.setdefault(v["ref"], i)  # first occurrence (numbering can restart inside a chapter)
     byref = {}
     # (0) hand-located famous passages
     def resolve(ref):
@@ -254,7 +256,11 @@ def build_one(key, verses, bno, bname, src):
             if any(v["ch"] == a["from"].rpartition(".")[0] for v in verses):
                 print("  annotation range not found:", key, a["from"], a["to"])
             continue
-        seg = verses[pos[a["from"]]: pos[a["to"] or a["from"]] + 1]
+        i0 = pos[a["from"]]
+        ch_to, _, n_to = (a["to"] or a["from"]).rpartition(".")
+        ends = [i for i, v in enumerate(verses) if i >= i0 and v["ch"] == ch_to and v["v"].isdigit() and n_to.isdigit()
+                and int(v["v"]) <= int(n_to)]
+        seg = verses[i0: (ends[-1] if ends else pos[a["to"] or a["from"]]) + 1]
         if not seg:
             continue
         gkey = f"ANN:{key}:{a['from']}"

@@ -139,7 +139,7 @@
    "book": "Rigveda Samhita",
    "count": 727,
    "file": "RV-05.json",
-   "with_use": 499
+   "with_use": 500
   },
   {
    "key": "RV-06",
@@ -160,7 +160,7 @@
    "book": "Rigveda Samhita",
    "count": 1716,
    "file": "RV-08.json",
-   "with_use": 1371
+   "with_use": 1372
   },
   {
    "key": "RV-09",
@@ -529,9 +529,9 @@
   {
    "key": "BhP",
    "book": "Bhāgavata Purāṇa",
-   "count": 786,
+   "count": 838,
    "file": "BhP.json",
-   "with_use": 786
+   "with_use": 838
   },
   {
    "key": "NarP",
@@ -564,9 +564,9 @@
   {
    "key": "SkP",
    "book": "Skanda Purāṇa (Adhy. 1–31 & Revākhaṇḍa)",
-   "count": 1503,
+   "count": 3754,
    "file": "SkP.json",
-   "with_use": 1503
+   "with_use": 3754
   },
   {
    "key": "VamP",

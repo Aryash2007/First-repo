@@ -21,13 +21,31 @@ that its sources do not say; where a record carries only the compiler's summary 
 
 | | |
 |---|---|
-| Records (mantra verses / formulas / hymn verses) | ≈ 53,000 |
-| Records with at least one recorded use | ≈ 48,000 |
-| Uses recorded (with source quotation) | ≈ 81,000 |
-| Strength tiers | A ≈ 6,100 · B ≈ 13,500 · C ≈ 28,000 · D ≈ 5,200 |
+| Records (mantra verses / formulas / hymn verses) | ≈ 55,000 |
+| Records with at least one recorded use | ≈ 50,000 |
+| Uses recorded (with source quotation) | ≈ 84,000 |
+| Strength tiers | A ≈ 6,000 · B ≈ 14,600 · C ≈ 29,300 · D ≈ 5,200 |
 | Explicit mantra formulas with tantric class | ≈ 800 |
 | Records with a prescribed japa / homa count | ≈ 3,500 |
-| Records with English translation | ≈ 19,100 |
+| Records with English translation | ≈ 19,900 |
+
+## How to read a record
+
+Each card on the web page (and each row of the spreadsheet) is one mantra unit — a Vedic verse or formula, a hymn
+verse, a name-litany verse, or a mantra-rule verse — identified by its book and reference (e.g. `RV 7.59.12`,
+`BhP 8.3.2`, `MNT 3.12`).
+
+* **Name** — the named mantra or the passage it belongs to (e.g. "Mahāmṛtyuñjaya (Tryambaka) mantra",
+  "Gajendra-stuti"). Automatically detected passages are named "Hymn of praise to …", "Litany of names to …",
+  "Mantra rules for …", with the chapter title from the text's own colophon where available.
+* **Devanagari** — the text; **English** — a published public-domain translation (source shown) or the compiler's.
+* **Strength claimed** — the highest tier among the uses (A–D, see above).
+* **Tags** — how / when / purpose, aggregated over all recorded uses.
+* **Recorded uses** — each with its source reference, an English summary, the tier, and the Sanskrit passage it rests
+  on. "Applies to the whole hymn/passage" marks uses prescribed for the hymn or passage as a unit.
+* **Count prescribed** — japa / homa counts stated in the text (e.g. "one lakh repetitions", "homa of one-tenth").
+* **Tantric class** — for explicit formulas: the formula, its syllable count and gender class (Śāradātilaka 2.58–59).
+* **Also found in (Bloomfield)** — for Vedic verses, the other texts that contain or cite the line.
 
 ## Strength tiers (claims made by the texts, not measurements)
 
@@ -70,9 +88,9 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
 | 11–23 Upaniṣads | complete text; uses for the units that have them |
 | 24–31 Kalpa-sūtras | used as sources of uses (≈ 10,000 citations) |
 | 32–33 Rāmāyaṇa, Mahābhārata | Gītā complete; named stotras / mantras; uses for Vedic mantras |
-| 34, 36–41, 43–44, 46–51 Purāṇas | scanned verse by verse (GRETIL; Brahmavaivarta, Śiva saṃhitās, Lalitā-sahasranāma from Wikisource) |
+| 34, 36–41, 43–44, 47–51 Purāṇas | scanned verse by verse (GRETIL; Brahmavaivarta, Śiva saṃhitās, Lalitā-sahasranāma from Wikisource) |
 | 35 Padma, 42 Bhaviṣya, 45 Varāha, Matsya 177–291 | scanned verse by verse from Sanskrit Wikisource |
-| 46 Skanda (khaṇḍas beyond GRETIL) | partly downloaded from Sanskrit Wikisource; completed in later builds |
+| 46 Skanda | GRETIL (Adhy. 1–31, Revākhaṇḍa) + all khaṇḍas from Sanskrit Wikisource (1,730 chapter pages), scanned verse by verse |
 | 52 Kāmika, 56–63, 65–66 | scanned (Wikisource / GRETIL / Muktabodha) |
 | 53 Kāraṇa, 54 Ajita, 71 Śāradātilaka | from OCR of printed editions — only verses with mantra content kept; OCR errors possible |
 | 73 Mantra-mahārṇava | only the part available on Wikisource |
@@ -95,17 +113,20 @@ under CC BY-NC-SA 4.0.
 The corpus is downloaded to a scratch directory by the crawl scripts (`scripts/crawl_*.py`, `mlib.fetch`), then:
 
 ```
-build_rv.py → build_rv_full.py → build_av.py → build_yv.py → build_sv.py → build_rvkh.py → build_upanisad.py
-→ build_sutra_uses.py → parse_besant.py → build_epic.py → build_purana.py → build_puranic_citations.py
-→ build_tantra.py → build_brhaddevata.py → build_bloomfield.py → merge.py → export_xlsx.py
+build_rv.py → build_rv_full.py → parse_whitney.py → build_av.py → parse_griffith_vs.py → parse_keith_ts.py → build_yv.py
+→ build_sv.py → build_rvkh.py → parse_muller.py → build_upanisad.py → build_sutra_uses.py → parse_besant.py → build_epic.py
+→ build_purana.py → build_puranic_citations.py → build_tantra.py → build_brhaddevata.py → build_bloomfield.py
+→ merge.py → export_xlsx.py
 ```
 
 Hand-made tables live in `notes/` (rite tables, annotations of famous passages, translations).
 
 ## Known limitations
 
-* English translation is aligned for the Ṛgveda, much of the Atharvaveda, the Sāmaveda (via the Ṛgveda), the Gītā and
-  the annotated passages; elsewhere the Sanskrit and the English summary of the use are given.
+* English translation is aligned for the Ṛgveda (Griffith), most of the Atharvaveda (Whitney / Griffith), the Sāmaveda
+  (via the Ṛgveda), the Vājasaneyi (Griffith), the Taittirīya Saṃhitā (Keith, per anuvāka), most of the principal
+  Upaniṣads (Müller), the Gītā (Besant) and the hand-annotated passages; Purāṇa and Tantra verses mostly carry only the
+  English summary of their use, as no public-domain English is numbered verse by verse.
 * Automatic detection in the Purāṇas and Tantras finds hymns and mantra-rule passages by their wording; its use texts
   are generated from the explicit fruit-statements and may be terse. Hand-checked passages are marked "annotated".
 * Bīja code-word hints name standard equivalents only; full mantroddhāra decoding is not attempted.

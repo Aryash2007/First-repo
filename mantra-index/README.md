@@ -44,7 +44,10 @@ verse, a name-litany verse, or a mantra-rule verse — identified by its book an
 * **Recorded uses** — each with its source reference, an English summary, the tier, and the Sanskrit passage it rests
   on. "Applies to the whole hymn/passage" marks uses prescribed for the hymn or passage as a unit.
 * **Count prescribed** — japa / homa counts stated in the text (e.g. "one lakh repetitions", "homa of one-tenth").
-* **Tantric class** — for explicit formulas: the formula, its syllable count and gender class (Śāradātilaka 2.58–59).
+* **Tantric class** — for explicit formulas: the formula, its syllable count and gender class (Śāradātilaka 2.58–59),
+  with a **word-by-word meaning** (praṇava, seed-syllables with the deity each is assigned to, closing words such as
+  namaḥ / svāhā / phaṭ, names in the dative) from a fixed lexicon (`scripts/gloss.py`); words outside it are left as
+  they are.
 * **Also found in (Bloomfield)** — for Vedic verses, the other texts that contain or cite the line.
 
 ## Strength tiers (claims made by the texts, not measurements)
@@ -131,8 +134,14 @@ Hand-made tables live in `notes/` (rite tables, annotations of famous passages, 
 
 * English translation is aligned for the Ṛgveda (Griffith), most of the Atharvaveda (Whitney / Griffith), the Sāmaveda
   (via the Ṛgveda), the Vājasaneyi (Griffith), the Taittirīya Saṃhitā (Keith, per anuvāka), most of the principal
-  Upaniṣads (Müller), the Gītā (Besant) and the hand-annotated passages; Purāṇa and Tantra verses mostly carry only the
-  English summary of their use, as no public-domain English is numbered verse by verse.
+  Upaniṣads (Müller), the Gītā (Besant), the Mārkaṇḍeya Purāṇa incl. the Devī-māhātmya (Pargiter 1904), the Matsya
+  Purāṇa (Sacred Books of the Hindus, 1916–17), the Mahānirvāṇa Tantra (Avalon 1913) and the hand-annotated passages.
+  These old translations number verses a little differently from the Sanskrit editions used here, so they are aligned
+  chapter by chapter by the Sanskrit names and terms both share (`scripts/align_en.py`); only small, supported offsets
+  are kept, the source line names the translator's verse when it differs, and boundaries between neighbouring verses
+  are approximate. Their text is OCR and may contain misread letters. Other Purāṇa and Tantra verses carry the English
+  summary of their use; no numbered public-domain English was found for them (Dutt's Garuḍa and Wilson's Viṣṇu are
+  unnumbered prose).
 * Automatic detection in the Purāṇas and Tantras finds hymns and mantra-rule passages by their wording; its use texts
   are generated from the explicit fruit-statements and may be terse. Hand-checked passages are marked "annotated".
 * Bīja code-word hints name standard equivalents only; full mantroddhāra decoding is not attempted.

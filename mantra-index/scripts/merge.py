@@ -8,6 +8,7 @@ from collections import Counter, OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mlib import DATA, REPO, read_jsonl  # noqa: E402
+import gloss  # noqa: E402
 from vocab import ALL_LABELS  # noqa: E402
 
 PARTS = ["rv_full", "rvkh_full", "av_full", "vs_full", "ts_full", "sv_full", "upanisad_full", "epic_full", "purana_full",
@@ -42,18 +43,23 @@ VOWELS = re.compile(r"ai|au|[aāiīuūṛṝḷeo]")
 NYASA_RX = re.compile(r"bhyāṃ|hṛdayāya|śirase|śikhāyai|kavacāya|netra\S*āya|netrābhyāṃ|astrāya|karatala|ṛṣaye|chandase|devatāyai|bījāya|kīlakāya")
 
 
-def tantric_class(r):
-    """Gender class of an explicit mantra formula by its ending, as stated in Śāradātilaka 2.58–59
-    (hūṃ phaṭ → masculine, svāhā → feminine, namaḥ → neuter), plus its syllable count."""
+def main_formula(r):
+    """The explicit mantra formula of a record — the longest one that is not a nyāsa formula (finger / limb / ṛṣyādi
+    placements) — or ''."""
     t = (r.get("iast") or "").replace("-", "").lower()
     if not t:
         return ""
-    # the mantra itself, not the nyāsa formulas around it (finger / limb / ṛṣyādi placements)
     cands = [m.group(1).strip() for m in MANTRA_RX.finditer(t)]
     cands = [f for f in cands if not NYASA_RX.search(f)]
-    if not cands:
+    return max(cands, key=len) if cands else ""
+
+
+def tantric_class(r):
+    """Gender class of an explicit mantra formula by its ending, as stated in Śāradātilaka 2.58–59
+    (hūṃ phaṭ → masculine, svāhā → feminine, namaḥ → neuter), plus its syllable count."""
+    f = main_formula(r)
+    if not f:
         return ""
-    f = max(cands, key=len)
     end = f.split()[-1]
     g = {"phaṭ": "masculine (ends in hūṃ phaṭ / phaṭ)", "hūṃ": "masculine (ends in hūṃ)", "svāhā": "feminine (ends in svāhā)",
          "namaḥ": "neuter (ends in namaḥ)", "nama": "neuter (ends in namaḥ)"}.get(end, "")
@@ -132,6 +138,7 @@ def main():
             rec["uses"] = U
             rec["text_src"] = r.get("text_src", "")
             rec["tantric_class"] = tantric_class(r) if r.get("group") in ("Purāṇa", "Āgama / Tantra", "Itihāsa") or r.get("kind") else ""
+            rec["formula_meaning"] = gloss.gloss(main_formula(r)) if rec["tantric_class"] else ""
             cnts = []
             for u in U:
                 for c in u.get("counts", []) or []:
@@ -146,7 +153,7 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     # ---------- CSV
     cols = ["id", "book_no", "book", "loc", "name", "hymn_title", "devanagari", "english", "deity", "rishi", "metre",
-            "how", "when", "purpose", "strength_tier", "strength_claim", "japa_counts", "tantric_class", "concordance_bloomfield", "sources", "english_src", "text_src"]
+            "how", "when", "purpose", "strength_tier", "strength_claim", "japa_counts", "tantric_class", "formula_meaning", "concordance_bloomfield", "sources", "english_src", "text_src"]
     with open(os.path.join(DATA, "mantras.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -154,7 +161,7 @@ def main():
             w.writerow([r["id"], r["book_no"], r["book"], r["loc"], r["name"], r["hymn_title"], r["devanagari"], r["english"],
                         r["deity"], r["rishi"], r["metre"], " | ".join(r["how"]), " | ".join(r["when"]), " | ".join(r["purpose"]),
                         r["strength_tier"], " || ".join(f"{c['source']}: {c['en']}" for c in r["strength_claims"][:3]),
-                        "; ".join(r["japa_counts"]), r["tantric_class"], "; ".join(r["concordance"]),
+                        "; ".join(r["japa_counts"]), r["tantric_class"], r["formula_meaning"], "; ".join(r["concordance"]),
                         " | ".join(sorted({u['source'] for u in r['uses']}))[:3000], r["english_src"], r["text_src"]])
     # ---------- web data (compact, per corpus)
     wd = os.path.join(REPO, "web", "data")
@@ -205,7 +212,9 @@ def main():
                 [LAB["when"][x] for x in r["when"] if x in LAB["when"]],
                 [LAB["purpose"][x] for x in r["purpose"] if x in LAB["purpose"]],
                 r["strength_tier"], own[:15], gkeys, len(r["uses"]), r["english_src"], r["book_no"],
-                search_key(r), r["group"], r["tantric_class"], "; ".join(r["japa_counts"][:4]),
+                search_key(r), r["group"],
+                r["tantric_class"] + (("\nWord by word: " + r["formula_meaning"]) if r["formula_meaning"] else ""),
+                "; ".join(r["japa_counts"][:4]),
                 "; ".join(r["concordance"][:20]),
             ])
         fn = f"{corp}.json"

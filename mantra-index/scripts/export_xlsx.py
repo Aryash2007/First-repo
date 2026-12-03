@@ -17,7 +17,8 @@ COLL = OrderedDict([("RV", "Rigveda"), ("RVKh", "Rigveda Khila"), ("AV", "Atharv
                     ("PU", "Puranas"), ("TA", "Agamas-Tantras")])
 COLS = ["Ref", "Name / hymn", "Devanagari", "English", "English source", "Deity", "Seer (rishi)", "Metre",
         "How it is used", "When / occasion", "Purpose", "Strength tier", "Strength claim (quoted from source)",
-        "Number of recorded uses", "Uses (source: description)", "Text source"]
+        "Number of recorded uses", "Uses (source: description)", "Count prescribed (japa / homa)", "Tantric class",
+        "Formula word by word", "Text source"]
 TIER = {"A": "A - declared supreme", "B": "B - fruit stated", "C": "C - prescribed use", "D": "D - no use found"}
 
 
@@ -66,7 +67,8 @@ def main():
             claim = " || ".join(f"{c['source']}: {c['en']}" for c in r["strength_claims"][:3])
             row = [r["id"], r["name"] or r["hymn_title"], r["devanagari"], r["english"], r["english_src"], r["deity"],
                    r["rishi"], r["metre"], "; ".join(r["how"]), "; ".join(r["when"]), "; ".join(r["purpose"]),
-                   TIER[r["strength_tier"]], claim[:3000], len(r["uses"]), uses[:30000], r["text_src"]]
+                   TIER[r["strength_tier"]], claim[:3000], len(r["uses"]), uses[:30000], "; ".join(r.get("japa_counts") or []),
+                   r.get("tantric_class", ""), r.get("formula_meaning", ""), r["text_src"]]
             ws.append([ILLEGAL.sub("", x) if isinstance(x, str) else x for x in row])
     wb.save(os.path.join(DATA, "mantras.xlsx"))
     with open(os.path.join(DATA, "mantras.jsonl"), "rb") as fi, gzip.open(os.path.join(DATA, "mantras.jsonl.gz"), "wb") as fo:

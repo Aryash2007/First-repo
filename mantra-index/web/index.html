@@ -139,7 +139,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
         <div>
           <h3>Sources</h3>
           <p>Texts: VedaWeb (Cologne), Sanskrit Wikisource, GRETIL, Muktabodha (Mahānirvāṇa), archive.org scans (Śāradātilaka, OCR, marked). Translations: Griffith, Whitney, Besant (Gītā) — public domain; compiler's translation where marked. Uses: Sāyaṇa, the Ṛgvidhāna and Sāmavidhāna, Gṛhya and Śrauta Sūtras, Brāhmaṇas, and the phalaśruti of the epics, Purāṇas and Tantras. TITUS (Frankfurt) was read for references only.</p>
-          <p>Covers the Vedic Saṃhitās, the thirteen principal Upaniṣads, the Mahābhārata (with the Gītā) and Rāmāyaṇa, the Purāṇas, and the Āgamas, Tantras and compendia that are available in digital form. In the Purāṇas and Tantras every verse was scanned; hymns, name-litanies, kavacas, mantra-rule passages and explicit mantras are listed with the fruit their own text states. "Count prescribed" quotes japa / homa numbers given in the text. "Tantric class" applies Śāradātilaka 2.58–59 to explicit formulas: ending in hūṃ phaṭ is masculine, svāhā feminine, namaḥ neuter.</p>
+          <p>Covers the Vedic Saṃhitās, the thirteen principal Upaniṣads, the Mahābhārata (with the Gītā) and Rāmāyaṇa, the Purāṇas, and the Āgamas, Tantras and compendia that are available in digital form. In the Purāṇas and Tantras every verse was scanned; hymns, name-litanies, kavacas, mantra-rule passages and explicit mantras are listed with the fruit their own text states. "Count prescribed" quotes japa / homa numbers given in the text. "Tantric class" applies Śāradātilaka 2.58–59 to explicit formulas: ending in hūṃ phaṭ is masculine, svāhā feminine, namaḥ neuter. Such formulas also get a word-by-word meaning (the praṇava, seed-syllables with the deity each is assigned to, closing words, names in the dative) from a fixed lexicon; words outside it are left unglossed. Purāṇa and Tantra verses carry public-domain English where a numbered translation exists (Pargiter's Mārkaṇḍeya, the SBH Matsya, Avalon's Mahānirvāṇa), aligned to the Sanskrit by shared names and terms.</p>
         </div>
       </div>
     </details>
@@ -270,7 +270,8 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
       <div class="deva" lang="sa">${esc(r[2])}</div>
       ${en}
       <div class="meta">${r[4] ? `<span>Deity: <span class="deva-inline">${esc(r[4])}</span></span>` : ""}${r[5] ? `<span>Seer: <span class="deva-inline">${esc(r[5])}</span></span>` : ""}<span>${esc(COLL[rec.coll] || rec.coll)}</span></div>
-      ${r[17] ? `<div class="meta"><span>Tantric class: ${esc(r[17])}</span></div>` : ""}
+      ${r[17] ? `<div class="meta"><span>Tantric class: ${esc(r[17].split("\n")[0])}</span></div>` : ""}
+      ${r[17] && r[17].includes("\n") ? `<div class="meta"><span>${esc(r[17].split("\n")[1])}</span></div>` : ""}
       ${r[18] ? `<div class="meta"><span>Count prescribed: ${esc(r[18])}</span></div>` : ""}
       ${r[19] ? `<details class="uses"><summary>Also found in (Bloomfield, Vedic Concordance 1906)</summary><div class="use"><span>${esc(r[19])}</span></div></details>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}

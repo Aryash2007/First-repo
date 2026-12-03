@@ -57,6 +57,14 @@ def deity_of(text):
     return " / ".join(best[:1]) if best else ""
 
 
+def deity_in_title(title):
+    t = (title or "").lower()
+    for name, rx in DEITIES:
+        if re.search(rx, t):
+            return name
+    return ""
+
+
 def is_mantra(t):
     t = t.replace("-", "")
     return bool((OM.search(t) and re.search(r"namaḥ|nama iti|namo nama|svāhā|svāheti|phaṭ|hūṃ|vauṣaṭ|vaṣaṭ|svadhā|hrīṃ|śrīṃ|klīṃ", t))
@@ -291,7 +299,7 @@ def build_one(key, verses, bno, bname, src):
             if GROUP["name"] != "Purāṇa" and kind in ("kavaca", "names", "mantravidhi") and not re.search(r"kavac|nām|stotr|stav", tname or ""):
                 continue  # in Tantras 'kavaca' is usually the aṅga-nyāsa limb; mantra rules are picked verse by verse instead
             alltext = " ".join(v["text"] for v in seg)
-            deity = deity_of(alltext)
+            deity = deity_in_title(tname) or deity_of(alltext)
             speaker = next((v["speaker"] for v in seg if v.get("speaker")), "")
             ph = [v["text"] for v in seg if phala.is_phala(v["text"])]
             ref0, ref1 = seg[0]["ref"], seg[-1]["ref"]
@@ -366,11 +374,31 @@ def english_table(rows):
             byid[a["id"]]["english"], byid[a["id"]]["english_src"] = a["english"], a.get("src") or "compiler's translation"
 
 
+def mantra_chapters_pass(key, verses, bno, bname, src, rows):
+    """Verse-level mantra-rule records (as for the Tantras) in chapters dense with mantra rules (≥15 % of verses)."""
+    import build_tantra as bt
+    taken = {r["loc"] for r in rows}
+    bych = OrderedDict()
+    for v in verses:
+        bych.setdefault(v["ch"], []).append(v)
+    dense = []
+    for ch, vs in bych.items():
+        k = sum(1 for v in vs if bt.mscore(v["text"]) >= 3)
+        if len(vs) >= 8 and k >= max(3, 0.15 * len(vs)):
+            dense += vs
+    if not dense:
+        return [], Counter()
+    return bt.mantra_rule_rows(key, bno, bname, src, dense, taken)
+
+
 def main():
     allrows, tot = [], Counter()
     for key, (bno, bname, files) in pp.GRETIL_PURANAS.items():
         verses = pp.load(key)
         rows, st = build_one(key, verses, bno, bname, SRC)
+        mr, st2 = mantra_chapters_pass(key, verses, bno, bname, SRC, rows)
+        rows += mr
+        st.update(st2)
         print(f"{key:7s} verses {len(verses):6d} -> records {len(rows):5d} {dict(st)}", flush=True)
         allrows += rows
         tot.update(st)
@@ -379,6 +407,9 @@ def main():
         import purana_ws
         for key, bno, bname, verses in purana_ws.load_all():
             rows, st = build_one(key, verses, bno, bname, "Sanskrit Wikisource (CC BY-SA)")
+            mr, st2 = mantra_chapters_pass(key, verses, bno, bname, "Sanskrit Wikisource (CC BY-SA)", rows)
+            rows += mr
+            st.update(st2)
             print(f"{key:7s} verses {len(verses):6d} -> records {len(rows):5d} {dict(st)} [Wikisource]", flush=True)
             allrows += rows
             tot.update(st)

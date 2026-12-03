@@ -244,7 +244,7 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
     const sh = shared[rec.file] || {};
     let uses = (r[10] || []).map(useHTML).join("");
     for (const g of groups) uses += (sh[g] || []).map(useHTML).join("");
-    const en = r[3] ? `<div class="en">${esc(r[3])} <span class="src">— ${esc(r[13] || "")}</span></div>` : `<div class="en src">English translation not yet aligned for this verse.</div>`;
+    const en = r[3] ? `<div class="en">${esc(r[3])} <span class="src">— ${esc(r[13] || "")}</span></div>` : `<div class="en src">No verse-by-verse English for this text yet — the English summary of each use is given below.</div>`;
     return `<article class="card">
       <div class="head"><span class="ref">${esc(r[0])}</span>${r[1] ? `<span class="name">${esc(r[1])}</span>` : ""}<span class="tier ${r[9]}" title="${esc(TIERS[r[9]])}">${esc(TIERS[r[9]])}</span></div>
       <div class="deva" lang="sa">${esc(r[2])}</div>

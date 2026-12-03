@@ -98,3 +98,11 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   → build_tantra → build_brhaddevata → build_bloomfield → merge → export_xlsx.
   NEXT: integrate Wikisource Padma / Bhaviṣya / Varāha / Matsya 177+ / Skanda when crawled (crawl_puranas*.sh);
   more hand annotations for famous Purāṇa / Tantra mantras; English for more stotras.
+- 2026-12-03 (session 3, later): Wikisource Purāṇas integrated as they arrive (purana_ws.load_set: '॥ n ॥', dotted
+  numbers, Padma-style 'text१।' fallback, colophons → chapter titles). Padma (708 pages) done; Bhaviṣya, Matsya 177+ being
+  crawled by /tmp/.../scratchpad/crawl_puranas3.sh (log crawl_puranas3.log); Skanda still to crawl
+  (TREE_FILTER="स्कन्दपुराण" python3 crawl_ws_tree.py p_skanda "स्कन्दपुराणम्" — background jobs die after 2 h; rerun resumes from cache).
+  build_purana.py: deity from chapter title, verse-level mantra-rule pass for mantra-dense chapters, Agni ':n' notes
+  stripped. Mantras CSV now shipped gzipped (data/mantras.csv.gz; plain CSV git-ignored).
+  After crawls: build_purana → build_puranic_citations → merge → export_xlsx → republish artifact (list files first:
+  Artifact action=list scope=files, then publish with all web/data files) → commit.

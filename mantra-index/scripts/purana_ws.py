@@ -99,10 +99,20 @@ def load_set(dirname, keep):
             continue
         seen.add(ch)
         sec = title.split("/", 1)[1] if "/" in title else title
+        page = []
         for v in ws_verses(t):
+            m = re.search(r"(iti\s*śrī\S*.*?(?:dhyāy|'dhyāy)\S*)", v["text"])
+            if m:  # chapter colophon ('iti śrī… X nāma … 'dhyāyaḥ'): keep as the chapter's title
+                if page:
+                    page[-1]["colophon"] = m.group(1)
+                body = v["text"][:m.start()].strip(" /")
+                if len(body) < 20:
+                    continue
+                v = {**v, "text": body}
             ref = f"{ch}.{v['v']}"
-            verses.append({"ref": ref, "ch": ch, "v": v["v"], "text": v["text"], "deva": v["deva"], "speaker": v["speaker"],
-                           "title": sec, "colophon": ""})
+            page.append({"ref": ref, "ch": ch, "v": v["v"], "text": v["text"], "deva": v["deva"], "speaker": v["speaker"],
+                         "title": sec, "colophon": ""})
+        verses += page
     return verses
 
 

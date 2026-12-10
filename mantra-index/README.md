@@ -21,14 +21,14 @@ that its sources do not say; where a record carries only the compiler's summary 
 
 | | |
 |---|---|
-| Records (mantra verses / formulas / hymn verses) | ≈ 67,400 |
-| Records with at least one recorded use | ≈ 62,300 |
-| Uses recorded (with source quotation) | ≈ 96,000 |
-| Strength tiers | A ≈ 6,400 · B ≈ 17,600 · C ≈ 38,300 · D ≈ 5,200 |
-| Explicit mantra formulas with tantric class | ≈ 820 |
+| Records (mantra verses / formulas / hymn verses) | ≈ 66,700 |
+| Records with at least one recorded use | ≈ 61,700 |
+| Uses recorded (with source quotation and an English line) | ≈ 95,100 |
+| Strength tiers | A ≈ 6,400 · B ≈ 17,500 · C ≈ 37,800 · D ≈ 5,100 |
+| Explicit mantra formulas with tantric class | ≈ 810 |
 | Records with a prescribed japa / homa count | ≈ 5,100 |
-| Records with English translation | ≈ 21,000 (Purāṇa ≈ 890, incl. the whole Devī-māhātmya; Tantra ≈ 250) |
-| Explicit formulas with a word-by-word meaning | ≈ 690 |
+| Records with English translation | ≈ 20,600 (Purāṇa ≈ 1,100, incl. the whole Devī-māhātmya and Lalitā-sahasranāma; Tantra ≈ 250) |
+| Explicit formulas with a word-by-word meaning | ≈ 680 |
 
 ## How to read a record
 
@@ -91,7 +91,7 @@ masculine, *svāhā* → feminine, *namaḥ* → neuter — with the syllable co
 
 | Books | Status |
 |---|---|
-| 1–4 Vedic Saṃhitās | complete (RV 10,552 · AV 5,839 · VS 1,962 · TS 1,317 units · SV 1,870) |
+| 1–4 Vedic Saṃhitās | complete (RV 10,552 · AV 5,839 · VS 1,962 · TS 650 units — kaṇḍikās where the source marks them, otherwise anuvākas · SV 1,870) |
 | 5–10 Brāhmaṇas / Āraṇyakas | used as sources of uses (citations of mantras), not indexed as mantras |
 | 11–23 Upaniṣads | complete text; uses for the units that have them |
 | 24–31 Kalpa-sūtras | used as sources of uses (≈ 10,000 citations) |
@@ -146,6 +146,10 @@ Hand-made tables live in `notes/` (rite tables, annotations of famous passages, 
 * Automatic detection in the Purāṇas and Tantras finds hymns and mantra-rule passages by their wording; its use texts
   are generated from the explicit fruit-statements and may be terse. Hand-checked passages are marked "annotated".
 * Bīja code-word hints name standard equivalents only; full mantroddhāra decoding is not attempted.
+* Every record has a unique reference. Where a source repeats a verse number for a different verse, the later one is
+  marked '~2'; exact duplicates in the sources (the Taittirīya pages carry the text twice) are dropped. OCR'd footnote
+  apparatus and index pages are filtered out, and the separators, chapter headers and line markers of the GRETIL files
+  are removed from the verse texts.
 * OCR-derived texts (Śāradātilaka, Ajita, Kāraṇa, Raurava, Prapañcasāra, Mantra-mahodadhi, Rudrayāmala, Tantrasāra,
   Bloomfield) can contain misread letters and numbers; where printed verse numbers were lost, references are counted
   in sequence and may be off by a few verses (a '~2' suffix marks a second unit under the same number).

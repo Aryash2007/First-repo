@@ -82,6 +82,111 @@ def search_key(r):
     return re.sub(r"[^a-z' ]+", " ", s).strip()[:600]
 
 
+JUNK_IAST = [
+    (re.compile(r"_{5,}"), " "),
+    (re.compile(r"\biti śrī[^/]{0,240}?(?:'?dh?yāyaḥ|adhyāyaḥ)"), " "),   # colophon of the previous chapter
+    (re.compile(r"\S*tamo ?'?dh?yāyaḥ ?-+ ?\d+"), " "),                   # chapter header 'ekāśītitamo 'dhyāyaḥ- 81'
+    (re.compile(r"[/.]*\s?\b[A-Za-z]{2,8}_\d+\.\s?\d+[a-z]{0,2}\b"), " "),  # GRETIL line marker 'MarkP_86. 6', 'BrP_33.22a'
+    (re.compile(r"\{\s*([^{}]{2,60}?)\s*:?\s*\}"), r"\1 /"),                 # speaker '{gautama uvāca: }'
+    (re.compile(r"\(?\bp\.\s?\d{1,4}\)"), " "),                              # page reference 'p. 361)'
+]
+JUNK_DEVA = [
+    (re.compile(r"_{5,}"), " "),
+    (re.compile(r"इति श्री[^/।॥]{0,240}?ध्यायः"), " "),
+    (re.compile(r"\S*तमो ?ऽ?ध्यायः ?-+ ?[०-९\d]+"), " "),
+    (re.compile(r"[/.]*\s?\b[A-Za-z]{2,8}_\d+\.\s?\d+[a-z]{0,2}\b"), " "),
+    (re.compile(r"\{\s*([^{}]{2,60}?)\s*:?\s*\}"), r"\1 /"),
+    (re.compile(r"\(?\bp\.\s?\d{1,4}\)"), " "),
+]
+
+
+def _tidy(t):
+    t = re.sub(r"(?:\s*/\s*){2,}", " / ", t)
+    return re.sub(r"\s+", " ", t).strip(" /")
+
+
+def clean_texts(rows, part):
+    """Remove debris of the source files from Purāṇa verse texts: separator lines, chapter headers, GRETIL line
+    markers and the previous chapter's colophon.  Where the Devanagari was generated from GRETIL's IAST it is
+    regenerated from the cleaned IAST."""
+    if part not in ("purana_full", "tantra_full"):
+        return rows
+    from mlib import iast_to_deva
+    for r in rows:
+        ia, dv = r.get("iast") or "", r.get("devanagari") or ""
+        ia2 = ia
+        for rx, rep in JUNK_IAST:
+            ia2 = rx.sub(rep, ia2)
+        ia2 = _tidy(ia2)
+        if ia2 != ia and len(ia2) >= 10:
+            r["iast"] = ia2
+            if "GRETIL" in (r.get("text_src") or ""):
+                r["devanagari"] = iast_to_deva(ia2)
+                continue
+        dv2 = dv
+        for rx, rep in JUNK_DEVA:
+            dv2 = rx.sub(rep, dv2)
+        dv2 = _tidy(dv2)
+        if dv2 != dv and len(dv2) >= 10:
+            r["devanagari"] = dv2
+    return rows
+
+
+OCR_TEXTS = ("SarT", "MMD", "RudY", "PrapS", "RauA", "TSara", "AjitaA", "KaranaA")
+
+
+def ocr_ok(r):
+    """False for OCR'd apparatus or back matter: > 5 % Latin letters / digits / symbols among the letters (variant
+    readings, footnote marks), or three or more index references ('४.१८') — the edition's half-verse index."""
+    if r["id"].split()[0] not in OCR_TEXTS:
+        return True
+    d = r.get("devanagari") or ""
+    bad = len(re.findall(r"[A-Za-z0-9\[\]{}\\:;@#$%&*+=<>|~^_]", d))
+    dev = sum(1 for ch in d if "\u0900" <= ch <= "\u097f")
+    if bad / max(1, dev + bad) > 0.05:
+        return False
+    return len(re.findall(r"[०-९]+\.[०-९]+", d)) < 3
+
+
+def unique_ids(rows, seen):
+    """One record per id: a later record with the same id and the same text is a duplicate and is dropped; a different
+    text under a used id (sources that repeat a verse number) is kept with a '~k' suffix."""
+    out = []
+    for r in rows:
+        i = r["id"]
+        key = re.sub(r"\s+", "", r.get("devanagari") or r.get("iast") or "")[:60]
+        if i in seen:
+            if key in seen[i]:
+                continue
+            k = 2
+            while f"{i}~{k}" in seen:
+                k += 1
+            seen[i].add(key)
+            r = {**r, "id": f"{i}~{k}", "loc": f"{r.get('loc', '')}~{k}"}
+            seen[r["id"]] = {key}
+        else:
+            seen[i] = {key}
+        out.append(r)
+    return out
+
+
+def use_summary(u):
+    """English line for a use that has categories and a Sanskrit quotation but no English summary."""
+    def lab(x):
+        return x
+    parts = []
+    if u.get("how"):
+        parts.append(" / ".join(lab(x) for x in u["how"]))
+    if u.get("when"):
+        parts.append("occasion: " + " / ".join(lab(x) for x in u["when"]))
+    if u.get("purpose"):
+        parts.append("purpose: " + " / ".join(lab(x) for x in u["purpose"]))
+    src = re.sub(r"\s*\(14th c\.\)", "", u.get("source") or "the source")
+    cites = ", ".join(u.get("cites") or [])
+    body = "; ".join(parts) if parts else "the use is stated in the Sanskrit passage quoted"
+    return f"{src}{(' (' + cites + ')') if cites else ''}: {body[:1].lower() + body[1:]}."
+
+
 def main():
     sutra = json.load(open(os.path.join(DATA, "work/sutra_uses.json"), encoding="utf-8"))
     import glob
@@ -101,11 +206,12 @@ def main():
             for a in csv.DictReader(open(hp, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
                 if a.get("id") and a.get("english"):
                     hand[a["id"]] = (a["english"], a.get("src") or "compiler's translation")
+    ids_seen = {}
     for part in PARTS:
         p = os.path.join(DATA, "work", part + ".jsonl")
         if not os.path.exists(p):
             continue
-        rows = list(read_jsonl(p))
+        rows = unique_ids([r for r in clean_texts(list(read_jsonl(p)), part) if ocr_ok(r)], ids_seen)
         for r in rows:
             if r["id"] in hand:
                 r["english"], r["english_src"] = hand[r["id"]]
@@ -115,10 +221,12 @@ def main():
             uses = list(r.get("uses", [])) + sutra.get(r["id"], [])
             seen, U = set(), []
             for u in uses:
-                k = (u.get("source"), u.get("en", "")[:120], u.get("scope"))
+                k = (u.get("source"), u.get("en", "")[:120], u.get("sa", "")[:120], u.get("scope"))
                 if k in seen:
                     continue
                 seen.add(k)
+                if not (u.get("en") or "").strip():
+                    u = {**u, "en": use_summary(u)}
                 U.append(u)
             agg = {d: Counter() for d in ("how", "when", "purpose")}
             for u in U:

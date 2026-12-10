@@ -281,8 +281,11 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
   function renderResults() {
     current = recs.filter((x) => matches(x));
     if (q && q.length) {
+      // name containing every term first; then a name that begins with the first term; then strength tier; then records
+      // that have uses
       const rank = (x) => { const n = fold(x.r[1] || ""); let s = 0; for (const t of q) if (!n.includes(t)) { s = 1; break; }
-        return s * 4 + ({ A: 0, B: 1, C: 2, D: 3 }[x.r[9]] || 3) * 0 + (x.r[12] ? 0 : 1); };
+        const starts = n.startsWith(q[0]) ? 0 : 1;
+        return s * 100 + starts * 20 + ({ A: 0, B: 1, C: 2, D: 3 }[x.r[9]] ?? 3) * 5 + (x.r[12] ? 0 : 1); };
       current = current.map((x, i) => [rank(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((y) => y[2]);
     }
     $("count").textContent = current.length.toLocaleString();

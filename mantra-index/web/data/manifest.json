@@ -181,7 +181,7 @@
    "book": "Rigveda Samhita — Khila (appendix)",
    "count": 571,
    "file": "RVKh.json",
-   "with_use": 168
+   "with_use": 165
   },
   {
    "key": "AV-01",
@@ -333,51 +333,51 @@
   {
    "key": "TS-01",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 312,
+   "count": 158,
    "file": "TS-01.json",
-   "with_use": 291
+   "with_use": 154
   },
   {
    "key": "TS-02",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 150,
+   "count": 71,
    "file": "TS-02.json",
-   "with_use": 132
+   "with_use": 70
   },
   {
    "key": "TS-03",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 110,
+   "count": 55,
    "file": "TS-03.json",
-   "with_use": 97
+   "with_use": 53
   },
   {
    "key": "TS-04",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 164,
+   "count": 81,
    "file": "TS-04.json",
-   "with_use": 140
+   "with_use": 81
   },
   {
    "key": "TS-05",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 237,
+   "count": 118,
    "file": "TS-05.json",
-   "with_use": 188
+   "with_use": 118
   },
   {
    "key": "TS-06",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 132,
+   "count": 63,
    "file": "TS-06.json",
-   "with_use": 131
+   "with_use": 63
   },
   {
    "key": "TS-07",
    "book": "Yajurveda — Taittirīya Saṃhitā (Kṛṣṇa)",
-   "count": 212,
+   "count": 104,
    "file": "TS-07.json",
-   "with_use": 212
+   "with_use": 104
   },
   {
    "key": "SV",
@@ -536,9 +536,9 @@
   {
    "key": "NarP",
    "book": "Nārada Purāṇa",
-   "count": 3287,
+   "count": 3277,
    "file": "NarP.json",
-   "with_use": 3287
+   "with_use": 3277
   },
   {
    "key": "MarkP",
@@ -669,9 +669,9 @@
   {
    "key": "LakT",
    "book": "Lakṣmī Tantra",
-   "count": 319,
+   "count": 318,
    "file": "LakT.json",
-   "with_use": 319
+   "with_use": 318
   },
   {
    "key": "VaikhMP",
@@ -697,9 +697,9 @@
   {
    "key": "TantraR",
    "book": "Tantrarāja Tantra (root verses from the edition with the Manoramā commentary)",
-   "count": 1728,
+   "count": 1727,
    "file": "TantraR.json",
-   "with_use": 1728
+   "with_use": 1727
   },
   {
    "key": "TripR",
@@ -718,58 +718,58 @@
   {
    "key": "SarT",
    "book": "Śāradātilaka of Lakṣmaṇa Deśika (root verses from OCR of a printed edition; may contain OCR errors)",
-   "count": 1255,
+   "count": 1253,
    "file": "SarT.json",
-   "with_use": 1255
+   "with_use": 1253
   },
   {
    "key": "PurasA",
    "book": "Puraścaryārṇava (supplementary mantra compendium, outside the 76-book list)",
-   "count": 3526,
+   "count": 3521,
    "file": "PurasA.json",
-   "with_use": 3526
+   "with_use": 3521
   },
   {
    "key": "MKaum",
    "book": "Mantrakaumudī (supplementary mantra compendium, outside the 76-book list)",
-   "count": 1264,
+   "count": 1263,
    "file": "MKaum.json",
-   "with_use": 1264
+   "with_use": 1263
   },
   {
    "key": "AjitaA",
    "book": "Ajita Āgama, vol. I (OCR of the IFP critical edition; mantra-rule verses only; may contain OCR errors)",
-   "count": 36,
+   "count": 22,
    "file": "AjitaA.json",
-   "with_use": 36
+   "with_use": 22
   },
   {
    "key": "KaranaA",
    "book": "Kāraṇa Āgama (OCR of a printed edition; mantra-rule verses only; may contain OCR errors)",
-   "count": 30,
+   "count": 28,
    "file": "KaranaA.json",
-   "with_use": 30
+   "with_use": 28
   },
   {
    "key": "MMD",
    "book": "Mantra-mahodadhi of Mahīdhara (root verses from OCR of a printed edition; may contain OCR errors)",
-   "count": 1668,
+   "count": 1661,
    "file": "MMD.json",
-   "with_use": 1668
+   "with_use": 1661
   },
   {
    "key": "RudY",
    "book": "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)",
-   "count": 3083,
+   "count": 3061,
    "file": "RudY.json",
-   "with_use": 3083
+   "with_use": 3061
   },
   {
    "key": "PrapS",
    "book": "Prapañcasāra Tantra (OCR of the 1910 Vani Vilas edition; may contain OCR errors)",
-   "count": 267,
+   "count": 266,
    "file": "PrapS.json",
-   "with_use": 267
+   "with_use": 266
   },
   {
    "key": "RauA",
@@ -781,9 +781,9 @@
   {
    "key": "TSara",
    "book": "Tantrasāra of Kṛṣṇānanda Āgamavāgīśa (OCR of the Chowkhamba 1938 edition, fasc. 1–9: paricchedas 1–2; may contain OCR errors)",
-   "count": 750,
+   "count": 737,
    "file": "TSara.json",
-   "with_use": 750
+   "with_use": 737
   }
  ]
 }

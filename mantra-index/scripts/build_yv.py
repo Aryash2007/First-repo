@@ -165,7 +165,38 @@ def ts_records():
                 if anu is not None and not re.match(r"^\d+\.\d+\s+प्रपाठक", s) and "तैत्तिरीय संहिता" not in s:
                     buf.append(s)
             flush()
-    return rows
+    return dedupe_ts(rows)
+
+
+def dedupe_ts(rows):
+    """The Wikisource pages carry the text twice (by kaṇḍikā, and again by anuvāka with cross-reference links), so
+    units recur, sometimes under the first kaṇḍikā's number.  Clean link markup and stray verse digits; keep the first
+    record of each text: a later one is dropped when its opening matches an earlier record, or when it shares an id with
+    a near-identical one; a genuinely different text under a used id gets a '~2' suffix."""
+    import difflib
+    out, seen_pref, by_id = [], set(), {}
+    for r in rows:
+        t = re.sub(r"(?:तैब्रा|तै\.?ब्रा\.?)?\s*\[https?://\S+\s*[^\]]*\]", " ", r["devanagari"])
+        t = re.sub(r"\s+", " ", t).strip()
+        mh = re.match(r"^([^\d॥]{3,120}?)\s*\b1\s+(?=\S)", t)
+        if mh:  # a section heading in front of verse '1' (the second copy): keep it as the heading, not as text
+            if not r.get("section_sa"):
+                r["section_sa"] = mh.group(1).strip(" ।")
+            t = t[mh.end():]
+        t = re.sub(r"^\s*\d+\s+", "", t).strip()
+        r["devanagari"] = t
+        k = re.sub(r"[\s।॥ꣳ॒॑-]", "", t)[:40]
+        if not k or k in seen_pref:
+            continue
+        prev = by_id.get(r["id"], [])
+        if any(difflib.SequenceMatcher(None, t[:300], q[:300]).ratio() > 0.7 for q in prev):
+            continue
+        seen_pref.add(k)
+        if prev:
+            r = {**r, "id": f"{r['id']}~{len(prev) + 1}", "loc": f"{r['loc']}~{len(prev) + 1}"}
+        by_id.setdefault(r["id"].split("~")[0], []).append(t)
+        out.append(r)
+    return out
 
 
 def main():

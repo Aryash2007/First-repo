@@ -131,6 +131,8 @@ def attach(rows, prefix, en_json, src_label, maxd=4, minq=0.8):
             local = sum(al[w][2] for w in vs[max(0, i - 3):i + 4] if w in al and al[w][1] == d and al[w][2] > 0)
             if abs(d) <= maxd and (local >= 1 or (d == 0 and zero_ok)) and len(txt) >= 20 and en_quality(txt) >= minq:
                 txt = re.sub(r"[\^*†‡§|\\{}<>~_]", "", txt)
+                txt = re.sub(r"(?<![\d.,])\b0\b(?=\s+[A-Za-z])", "O", txt)       # OCR: vocative 'O' read as zero
+                txt = re.sub(r"^[\s,;:.!?\"“”'‘’]+", "", txt)                       # stray punctuation at the start
                 r["english"] = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s+", " ", txt)).strip()
                 r["english_src"] = src_label + ("" if d == 0 else f" (translator's verse {v + d})")
                 n += 1

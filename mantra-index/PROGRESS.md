@@ -136,3 +136,11 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   Mahāmṛtyuñjaya chapter (SivP 2.2.38) and every Devī-māhātmya verse Pargiter's alignment left without English.
   gloss.py: word-by-word meaning of explicit formulas (formula_meaning field; web card; spreadsheet column).
   Spreadsheet gains count / tantric class / word-by-word columns.
+- Release 10 (quality audit): merge.py now (1) removes GRETIL debris from Purāṇa / Tantra texts (separator lines,
+  chapter headers, 'BrP_33.22a' line markers, '{speaker uvāca:}' braces, page refs, preceding colophons) and regenerates
+  GRETIL Devanagari from the cleaned IAST; (2) drops OCR apparatus / index lines (> 5 % Latin/digits/symbols, or ≥ 3
+  'n.nn' index refs); (3) makes every id unique (identical duplicates dropped, different texts '~k'); (4) writes an
+  English line for every use that lacked one (from its how/when/purpose and citation). build_yv.dedupe_ts: the TS
+  Wikisource pages carry the text twice → 650 distinct units (was 1,317 with duplicates); section headings kept.
+  Compiler's English: the whole Lalitā-sahasranāma (BndP LSN). Web: search ranks name matches, then names beginning
+  with the query, then tier. Checked in headless Chromium: no console errors.

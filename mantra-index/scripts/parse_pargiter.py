@@ -69,10 +69,32 @@ def main():
     canto_at = dict(keep)
     # 2. lines by canto; marker candidates
     canto, notes = 0, False
-    lines = {}  # canto -> [(line text, marker n or None)]
+    lines = {}  # canto -> [(line text, marker n or None, column?)]
+    # some pages were OCR'd with the margin numbers pulled out as a column of bare numbers before the text: a run of
+    # >= 3 such lines marks the start of the verse range (the first number) for the text that follows
+    col = {}
+    i = 0
+    while i < len(L):
+        run, j = [], i
+        while j < len(L) and (re.match(r"^\s*\d{1,3}\s*$", L[j]) or not L[j].strip()):
+            if L[j].strip():
+                run.append((j, int(L[j].strip())))
+            j += 1
+        if len(run) >= 3:
+            vals = [v for _, v in run]
+            ups = sum(1 for a, b in zip(vals, vals[1:]) if 0 < b - a <= 2)
+            if ups >= len(vals) * 0.6:
+                col[run[0][0]] = vals[0]
+                for jj, _ in run[1:]:
+                    col[jj] = None
+        i = max(j, i + 1)
     for i, raw in enumerate(L):
         s = raw.strip()
         if not s:
+            continue
+        if i in col and canto and not notes:
+            if col[i] is not None:
+                lines.setdefault(canto, []).append(("", col[i], True))
             continue
         if i in canto_at:
             canto = max(canto, canto_at[i])
@@ -89,7 +111,7 @@ def main():
             continue
         m = re.match(r"^([0-9lIiOoS]{1,3})\s+(.*)$", s)
         n = num(m.group(1)) if m else None
-        lines.setdefault(canto, []).append((m.group(2) if n else s, n))
+        lines.setdefault(canto, []).append((m.group(2) if n else s, n, False))
     # 2b. a canto whose heading was never read is merged into the previous one: split where the verse numbers restart
     #     (n <= 3 after n >= 10, confirmed by the next two markers rising) and give the rest to the next canto
     c = min(lines) if lines else 0
@@ -98,7 +120,7 @@ def main():
             c += 1
             continue
         ls = lines[c]
-        cand = [(k, n) for k, (_, n) in enumerate(ls) if n]
+        cand = [(k, n) for k, (_, n, _c) in enumerate(ls) if n]
         hi = 0
         for q, (k, n) in enumerate(cand):
             nxt = [x[1] for x in cand[q + 1:q + 3]]
@@ -109,31 +131,40 @@ def main():
             if n <= hi + 4:
                 hi = max(hi, n)
         c += 1
-    # 3. per canto: verse markers = longest increasing chain (a gap may not exceed the markers skipped + 4)
+    # 3. per canto: verse markers = longest increasing chain (a gap may not exceed the markers skipped + 4); a column
+    #    marker opens a range that runs to the next chained marker
     buf = {}
     for c, ls in lines.items():
-        cand = [(k, n) for k, (_, n) in enumerate(ls) if n]
-        chain = lis(cand, lambda a, b: 0 < b[1] - a[1] <= (b[0] - a[0]) + 4)
+        cand = [(k, n) for k, (_, n, _c) in enumerate(ls) if n]
+        chain = lis(cand, lambda a, b: 0 < b[1] - a[1] <= (b[0] - a[0]) + 20 if ls[a[0]][2] else
+                    0 < b[1] - a[1] <= (b[0] - a[0]) + 4)
         if chain and chain[0][1] > 12:
             chain = [x for x in chain if x[1] <= 200]
         marks = dict(chain)
+        order = [k for k, _ in chain]
         cur = None
-        for k, (t, n) in enumerate(ls):
+        for k, (t, n, iscol) in enumerate(ls):
             if k in marks:
+                if iscol:
+                    q = order.index(k)
+                    end = marks[order[q + 1]] - 1 if q + 1 < len(order) else marks[k]
+                    cur = (c, marks[k], max(marks[k], min(end, marks[k] + 25)))
+                    continue
                 rest = t
                 b = re.search(r"[.?!;:][”\"’']?\s+(?=[A-Z“\"‘'])", rest)
                 if cur and b and b.start() < len(rest) * 0.7:
                     buf.setdefault(cur, []).append(rest[:b.end()].strip())
                     rest = rest[b.end():]
-                cur = (c, marks[k])
+                cur = (c, marks[k], marks[k])
                 buf.setdefault(cur, []).append(rest)
-            elif cur:
+            elif cur and not iscol:
                 buf.setdefault(cur, []).append(t if n is None else f"{n} {t}")
     out = {}
-    for (c, n), parts in buf.items():
+    for (c, a, b), parts in sorted(buf.items(), key=lambda x: x[0][2] - x[0][1]):
         t = re.sub(r"\s+", " ", " ".join(parts))
         t = re.sub(r"-\s+(?=[a-z])", "", t).replace(" ,", ",").strip()
-        out[f"MarkP {c}.{n}"] = t[:1500]
+        for n in range(a, b + 1):
+            out.setdefault(f"MarkP {c}.{n}", ((f"[vv. {a}–{b}] " if b > a else "") + t)[:1500])
     json.dump(out, open(os.path.join(DATA, "work/markp_pargiter.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     from collections import Counter
     cc = Counter(k.split()[1].split(".")[0] for k in out)

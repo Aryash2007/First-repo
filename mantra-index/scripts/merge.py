@@ -9,6 +9,7 @@ from collections import Counter, OrderedDict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mlib import DATA, REPO, read_jsonl  # noqa: E402
 import gloss  # noqa: E402
+import align_en  # noqa: E402
 from vocab import ALL_LABELS  # noqa: E402
 
 PARTS = ["rv_full", "rvkh_full", "av_full", "vs_full", "ts_full", "sv_full", "upanisad_full", "epic_full", "purana_full",
@@ -91,11 +92,26 @@ def main():
     bpath = os.path.join(DATA, "work/bloomfield_xref.json")
     bloom = json.load(open(bpath, encoding="utf-8")) if os.path.exists(bpath) else {}
     out = []
+    # hand translations (notes/*_english.tsv) override automatic alignments, as in the builds; applied here too so a
+    # new translation needs only merge + export
+    hand = {}
+    for fn in ("epic_english.tsv", "purana_english.tsv", "tantra_english.tsv"):
+        hp = os.path.join(REPO, "notes", fn)
+        if os.path.exists(hp):
+            for a in csv.DictReader(open(hp, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
+                if a.get("id") and a.get("english"):
+                    hand[a["id"]] = (a["english"], a.get("src") or "compiler's translation")
     for part in PARTS:
         p = os.path.join(DATA, "work", part + ".jsonl")
         if not os.path.exists(p):
             continue
-        for r in read_jsonl(p):
+        rows = list(read_jsonl(p))
+        for r in rows:
+            if r["id"] in hand:
+                r["english"], r["english_src"] = hand[r["id"]]
+        if part in ("purana_full", "tantra_full"):
+            print(part, "public-domain English aligned:", align_en.attach_all(rows, os.path.join(DATA, "work")))
+        for r in rows:
             uses = list(r.get("uses", [])) + sutra.get(r["id"], [])
             seen, U = set(), []
             for u in uses:

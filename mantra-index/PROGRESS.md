@@ -125,3 +125,14 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   mantra-rule passages extended over neighbouring verses with ≥ 1 mantra feature. Tantric class now taken from the
   longest non-nyāsa formula. Annotations: Raurava K1–K4, V10; Tantrasāra Bhuvaneśvarī, Śūlinī, Gaṇapati (2).
   Still unavailable: Mantramuktāvalī (manuscript images only).
+- Release 9: English for Purāṇa / Tantra verses. parse_pargiter.py (Mārkaṇḍeya, Pargiter 1904: canto chain from OCR'd
+  roman heads, margin-number chain, number-column pages as verse ranges), parse_sbh_matsya.py (SBH Matsya 1916–17:
+  paragraph ranges '—n.' / '—a-b.', chapters from headings and 'Here ends the <ordinal> chapter'), parse_avalon.py
+  (Mahānirvāṇa, Avalon 1913: '(n)' markers, two complementary DLI scans). align_en.py aligns each chapter to the
+  Sanskrit by shared name stems (Viterbi over offsets −10…+10), keeps |d| ≤ 4 with local evidence (or d = 0 where the
+  chapter shows it), rejects OCR-garbled English (share of known words < 0.8, vocabulary built from the translations).
+  The alignment now runs in merge.py (attach_all), as do the hand tables notes/*_english.tsv, so new translations need
+  only merge + export. Compiler's translations added: Gajendra-stuti (BhP 8.3), Nārāyaṇa-kavaca (BhP 6.8),
+  Mahāmṛtyuñjaya chapter (SivP 2.2.38) and every Devī-māhātmya verse Pargiter's alignment left without English.
+  gloss.py: word-by-word meaning of explicit formulas (formula_meaning field; web card; spreadsheet column).
+  Spreadsheet gains count / tantric class / word-by-word columns.

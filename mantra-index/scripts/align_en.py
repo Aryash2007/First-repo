@@ -62,7 +62,36 @@ def align(sk, en, penalty=0.7):
     return out
 
 
-def attach(rows, prefix, en_json, src_label, maxd=4):
+VOCAB = {}
+
+
+def build_vocab(workdir):
+    """English words seen >= 3 times across the translations in data/work (OCR misreads are almost always unique)."""
+    import collections
+    import json
+    import os
+    freq = collections.Counter()
+    for fn in ("markp_pargiter.json", "matsya_sbh.json", "mnt_avalon.json", "upanisad_muller.json", "bhg_besant.json",
+               "vs_griffith.json", "ts_keith.json"):
+        p = os.path.join(workdir, fn)
+        if os.path.exists(p):
+            d = json.load(open(p, encoding="utf-8"))
+            for v in (d.values() if isinstance(d, dict) else []):
+                if isinstance(v, str):
+                    freq.update(re.findall(r"\b[a-z]{3,}\b", v))
+    VOCAB.clear()
+    VOCAB.update({w: c for w, c in freq.items() if c >= 3})
+
+
+def en_quality(t):
+    """Share of lower-case words (3+ letters) that are known English words; 1.0 when no vocabulary is loaded."""
+    toks = re.findall(r"\b[a-z]{3,}\b", t)
+    if not VOCAB or not toks:
+        return 1.0
+    return sum(w in VOCAB for w in toks) / len(toks)
+
+
+def attach(rows, prefix, en_json, src_label, maxd=4, minq=0.8):
     """Fill 'english' of rows whose id starts with prefix (and that have none) from en_json {"<prefix> c.v": text},
     aligned per chapter by align(); only offsets |d| <= maxd with some shared-stem evidence within ±3 verses."""
     import collections
@@ -92,14 +121,40 @@ def attach(rows, prefix, en_json, src_label, maxd=4):
                 uniq.append((v, t))
         al = align(uniq, en.get(c, {}))
         vs = [v for v, _ in uniq]
+        # offset 0 (the same verse number) is accepted wherever the chapter shows offset 0 with evidence somewhere
+        zero_ok = any(x[1] == 0 and x[2] > 0 for x in al.values())
         for v, t, r in lst:
             if v not in al or r.get("english"):
                 continue
             txt, d, sc = al[v]
             i = vs.index(v)
             local = sum(al[w][2] for w in vs[max(0, i - 3):i + 4] if w in al and al[w][1] == d and al[w][2] > 0)
-            if abs(d) <= maxd and local >= 1 and len(txt) >= 20:
-                r["english"] = txt
+            if abs(d) <= maxd and (local >= 1 or (d == 0 and zero_ok)) and len(txt) >= 20 and en_quality(txt) >= minq:
+                txt = re.sub(r"[\^*†‡§|\\{}<>~_]", "", txt)
+                r["english"] = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s+", " ", txt)).strip()
                 r["english_src"] = src_label + ("" if d == 0 else f" (translator's verse {v + d})")
                 n += 1
     return n
+
+
+AUTO = [  # (id prefix, aligned translation in data/work, source label)
+    ("MarkP", "markp_pargiter.json",
+     "F. E. Pargiter, The Mārkaṇḍeya Purāṇa (1904), public domain — OCR text; verse boundaries approximate"),
+    ("MatsP", "matsya_sbh.json",
+     "The Matsya Purāṇam, tr. by a Taluqdar of Oudh (Sacred Books of the Hindus, 1916–17), public domain — OCR text; "
+     "paragraph-level, verse boundaries approximate"),
+    ("MNT", "mnt_avalon.json",
+     "Arthur Avalon, Tantra of the Great Liberation (1913), public domain — OCR text; verse boundaries approximate"),
+]
+AUTO_SRC = tuple(x[2].split(",")[0] for x in AUTO)
+
+
+def attach_all(rows, workdir):
+    """Re-align all automatic translations for these rows (clearing earlier automatic English first)."""
+    import os
+    if not VOCAB:
+        build_vocab(workdir)
+    for r in rows:
+        if (r.get("english_src") or "").startswith(AUTO_SRC):
+            r["english"], r["english_src"] = "", ""
+    return {p: attach(rows, p, os.path.join(workdir, f), lab) for p, f, lab in AUTO}

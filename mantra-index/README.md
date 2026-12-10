@@ -25,9 +25,10 @@ that its sources do not say; where a record carries only the compiler's summary 
 | Records with at least one recorded use | ≈ 62,300 |
 | Uses recorded (with source quotation) | ≈ 96,000 |
 | Strength tiers | A ≈ 6,400 · B ≈ 17,600 · C ≈ 38,300 · D ≈ 5,200 |
-| Explicit mantra formulas with tantric class | ≈ 800 |
+| Explicit mantra formulas with tantric class | ≈ 820 |
 | Records with a prescribed japa / homa count | ≈ 5,100 |
-| Records with English translation | ≈ 19,900 |
+| Records with English translation | ≈ 21,000 (Purāṇa ≈ 890, incl. the whole Devī-māhātmya; Tantra ≈ 250) |
+| Explicit formulas with a word-by-word meaning | ≈ 690 |
 
 ## How to read a record
 

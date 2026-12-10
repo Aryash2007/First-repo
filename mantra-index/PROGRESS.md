@@ -144,3 +144,5 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   Wikisource pages carry the text twice → 650 distinct units (was 1,317 with duplicates); section headings kept.
   Compiler's English: the whole Lalitā-sahasranāma (BndP LSN). Web: search ranks name matches, then names beginning
   with the query, then tier. Checked in headless Chromium: no console errors.
+- Release 11: compiler's English for the Mahābhārata's Viṣṇu-sahasranāma (13.135) and Śiva-sahasranāma (13.17,
+  incl. the starred passages) in notes/epic_english.tsv; 20,949 records with English.

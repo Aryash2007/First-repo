@@ -154,3 +154,8 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   Vyāsa's Śatarudrīya (MBh 7.173), the end of Dakṣa's hymn (12.274), the Gaṅgā-sahasranāma (Skanda 4.29) and three
   Purāṇa Śiva-sahasranāmas (Liṅga 1.65 and 1.98, Śiva 4.35); chapter headers after a separator line now removed too.
   22,507 records with English.
+- Release 14: compiler's English for the whole Vijñāna-bhairava (162 verses), Kulārṇava 15 (puraścaraṇa: places,
+  seats, breath-control, rosaries, the sixty defects of mantras, the ten purifications, the siddha–sādhya–susiddha–ari
+  chart, conduct during japa) and 17 (inner meanings of guru, dīkṣā, japa, nyāsa, mudrā, yantra …), and the Nārada
+  Purāṇa's mantra chapters for Viṣṇu/Varāha/Dharaṇī (1.70) and Nṛsiṃha (1.71). The corrupt spelling-out of the
+  'thousand-syllable' Nṛsiṃha mantra (1.71.162–203) is rendered as the recoverable formula words with a note.

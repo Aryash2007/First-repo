@@ -27,7 +27,7 @@ that its sources do not say; where a record carries only the compiler's summary 
 | Strength tiers | A ≈ 6,300 · B ≈ 17,000 · C ≈ 38,200 · D ≈ 5,100 |
 | Explicit mantra formulas with tantric class | ≈ 810 |
 | Records with a prescribed japa / homa count | ≈ 6,100 |
-| Records with English translation | ≈ 25,500 (Upaniṣad ≈ 1,610 — all thirteen principal Upaniṣads and the Mahānārāyaṇa, complete; Itihāsa ≈ 1,710, incl. the whole Gītā, the Viṣṇu-sahasranāma, all three Mahābhārata Śiva-sahasranāmas, Bhīṣma's hymn and Vyāsa's Śatarudrīya; Purāṇa ≈ 4,060, incl. the whole Devī-māhātmya, the Lalitā-, Gaṅgā-, Garuḍa and Padma Viṣṇu- and the Liṅga and Śiva Purāṇa Śiva-sahasranāmas, the Pañcākṣara chapters, the Matsya graha-śānti and the Nārada Purāṇa's mantra chapters (Viṣṇu, Nṛsiṃha, Hanumān, the five Prakṛtis, Kārtavīrya kavaca, Lalitā); Tantra ≈ 620, incl. the whole Vijñāna-bhairava and Kulārṇava 15 and 17) |
+| Records with English translation | ≈ 26,800 (Upaniṣad ≈ 1,610 — all thirteen principal Upaniṣads and the Mahānārāyaṇa, complete; Itihāsa ≈ 1,710, incl. the whole Gītā, the Viṣṇu-sahasranāma, all three Mahābhārata Śiva-sahasranāmas, Bhīṣma's hymn and Vyāsa's Śatarudrīya; Purāṇa ≈ 4,060, incl. the whole Devī-māhātmya, the Lalitā-, Gaṅgā-, Garuḍa and Padma Viṣṇu- and the Liṅga and Śiva Purāṇa Śiva-sahasranāmas, the Pañcākṣara chapters, the Matsya graha-śānti and the Nārada Purāṇa's mantra chapters (Viṣṇu, Nṛsiṃha, Hanumān, the five Prakṛtis, Kārtavīrya kavaca, Lalitā); Tantra ≈ 1,960, incl. the whole Śāradātilaka, the whole Vijñāna-bhairava, Kulārṇava 15 and 17, and an English summary of every Mantra-mahārṇava passage) |
 | Explicit formulas with a word-by-word meaning | ≈ 680 |
 
 ## How to read a record

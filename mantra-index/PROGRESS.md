@@ -176,3 +176,11 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   Compiler's English completes the principal Upaniṣads: Kaṭha, Aitareya, Taittirīya, Muṇḍaka, Kauṣītaki,
   Śvetāśvatara, Chāndogya and Bṛhadāraṇyaka gaps, and the whole Mahānārāyaṇa (1,609 of 1,613 Upaniṣad records).
   25,461 records with English.
+- Release 17: compiler's English for every indexed verse of the Śāradātilaka (1,248 verses, paṭalas 1–25: the
+  emanation of sound, maṇḍalas and fire-pits, initiation, the mantra defects and ten purifications, the mātṛkā and
+  script of the elements, Sarasvatī, Lakṣmī, Bhuvaneśvarī, Durgā, Tripurā, Gaṇapati, the Sun, Viṣṇu's forms,
+  Nṛsiṃha, Sudarśana, Kṛṣṇa, Śiva, Dakṣiṇāmūrti, Aghora, the Gāyatrī, the six rites and the yantras, yoga). Coded
+  mantra extractions are rendered with the decoded seed in brackets where it is clear and marked (?) where it is
+  not; harmful rites are translated as the text gives them, without endorsement. The Mantra-mahārṇava's long prose
+  passages (yakṣiṇī, apsaras, kinnarī and Kātyāyanī rites, the Dhanadā procedure) carry an English summary,
+  labelled as such. 26,796 records with English.

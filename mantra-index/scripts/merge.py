@@ -140,6 +140,37 @@ def clean_texts(rows, part):
 OCR_TEXTS = ("SarT", "MMD", "RudY", "PrapS", "RauA", "TSara", "AjitaA", "KaranaA")
 
 
+DEBRIS = [  # editorial debris of the online sources, in every collection (Devanagari and IAST alike)
+    (re.compile(r"\(?\[\s*https?:[^\]]*\](?:\s*[\d०-९\-–]+\))?"), " "),            # wiki link '[https://… label]'
+    (re.compile(r"\[\[[^\]]*\]\]"), " "),                                          # '[[ … ]]'
+    (re.compile(r"\((?:ऋ|ṛ)\.[^)]{0,80}\)"), " "),                                    # cross-reference '(ऋ. …)'
+    (re.compile(r"#+\[#+\S*"), " "),                                                  # '##[##पाठभेदः'
+    (re.compile(r"\[(?:क्:[^\]]*|k:[^\]]*|[\d०-९]+|[^\]\s]*\s[^\]]*)\]"), " "),        # footnote no., variant, heading
+    (re.compile(r"^\s*(?:द्र|dra)\.\s*(?:आर्षेयब्राह्मणम्|ārṣeyabrāhmaṇam)?\s*[\d०-९.]*\s*(?:भाष्यम्|bhāṣyam)?\s*"), ""),
+    (re.compile(r"(?:सेच्त्|sect);"), " "),
+]
+
+
+def clean_debris(r):
+    """Strip link, footnote and heading debris; give records that have only Devanagari an IAST transliteration."""
+    for f in ("devanagari", "iast"):
+        t = r.get(f) or ""
+        t2 = t
+        for rx, rep in DEBRIS:
+            t2 = rx.sub(rep, t2)
+        t2 = _tidy(t2) if t2 != t else t
+        if t2 != t and len(t2) >= 8:
+            r[f] = t2
+    if not (r.get("iast") or "").strip() and (r.get("devanagari") or "").strip():
+        r["iast"] = _d2i(r["devanagari"])
+    return r
+
+
+def _d2i(t):
+    from pratika import deva_to_iast
+    return deva_to_iast(t)
+
+
 def ocr_ok(r):
     """False for OCR'd apparatus or back matter: > 5 % Latin letters / digits / symbols among the letters (variant
     readings, footnote marks), or three or more index references ('४.१८') — the edition's half-verse index."""
@@ -205,7 +236,7 @@ def main():
     # hand translations (notes/*_english.tsv) override automatic alignments, as in the builds; applied here too so a
     # new translation needs only merge + export
     hand = {}
-    for fn in ("epic_english.tsv", "purana_english.tsv", "tantra_english.tsv"):
+    for fn in ("epic_english.tsv", "purana_english.tsv", "tantra_english.tsv", "upanisad_english.tsv"):
         hp = os.path.join(REPO, "notes", fn)
         if os.path.exists(hp):
             for a in csv.DictReader(open(hp, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -216,7 +247,7 @@ def main():
         p = os.path.join(DATA, "work", part + ".jsonl")
         if not os.path.exists(p):
             continue
-        rows = unique_ids([r for r in clean_texts(list(read_jsonl(p)), part) if ocr_ok(r)], ids_seen)
+        rows = unique_ids([clean_debris(r) for r in clean_texts(list(read_jsonl(p)), part) if ocr_ok(r)], ids_seen)
         for r in rows:
             if r["id"] in hand:
                 r["english"], r["english_src"] = hand[r["id"]]

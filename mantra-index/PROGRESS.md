@@ -159,3 +159,13 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   chart, conduct during japa) and 17 (inner meanings of guru, dīkṣā, japa, nyāsa, mudrā, yantra …), and the Nārada
   Purāṇa's mantra chapters for Viṣṇu/Varāha/Dharaṇī (1.70) and Nṛsiṃha (1.71). The corrupt spelling-out of the
   'thousand-syllable' Nṛsiṃha mantra (1.71.162–203) is rendered as the recoverable formula words with a note.
+- Release 15: passage detection in the Purāṇas reworked after an audit of the largest automatic passages. Kavacas now
+  need a run of 'may … protect' verses (sandhi forms included) announced as kavaca / varma / rakṣā and run to the
+  kavaca's closing self-mention; name-litanies are the stretch free of narrative verbs after their announcement
+  (stories and tables of contents refused); worship procedures dense with mantra steps are mantra-rule passages.
+  Dropped as false: genealogies, battle and story chapters, the Skanda table of contents (≈ 6,800 records); added:
+  mantra chapters such as Nārada 1.84–1.87 (Devī, yakṣiṇī mantras), Agni Purāṇa rites (≈ 6,400). Link, footnote and
+  heading debris of the online sources removed from verse texts; records that had only Devanagari (VS, TS, SV and
+  six Upaniṣads) now carry an IAST transliteration. English added: Garuḍa and Padma Viṣṇu-sahasranāmas, Padma 7.17,
+  Nārada 1.77, 1.82, 1.83, 1.89, Matsya 93, Skanda 1.17, the Mahābhārata appendix Śiva-sahasranāma (12 App. 28),
+  Īśa and Māṇḍūkya. 24,741 records with English.

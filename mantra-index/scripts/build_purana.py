@@ -223,13 +223,20 @@ def blocks_for_chapter(vs, title):
         near = [k for k in range(max(0, a - 15), b + 1) if KAVACA_NEAR.search(txt[k])]
         if near or KAVACA.search(tl):
             ann = [k for k in near if k < a and a - k <= 6]
+            # the kavaca often goes on past its 'pātu' verses (curses on harmful beings, the deity's names) until it
+            # names itself again ('ya idaṃ … kavacaṃ paṭhet'); extend to that verse if nothing in between is narrative
+            later = [k for k in range(b + 1, min(n, b + 100)) if KAVACA_NEAR.search(txt[k])]
+            if later and narr_rate(txt[b + 1:later[-1] + 1]) < 0.25:
+                b = later[-1]
             blocks.append([ann[0] if ann else a, b, "kavaca"])
     if KAVACA.search(tl) and not any(x[2] == "kavaca" for x in blocks):
         blocks.append([0, n - 1, "kavaca"])
     # (e) worship procedure dense with mantra steps (invocation, nyāsa, mudrā, offerings, japa, homa)
     rit = [k for k, t in enumerate(txt) if RITUAL.search(t)]
     if len(rit) >= max(8, n // 6):
-        blocks.append([rit[0], rit[-1], "mantravidhi"])
+        # a mantra chapter usually ends with the mantra spelled out (yantra, letters) and its fruit, which the step words
+        # above do not catch: run to the chapter end when that is near
+        blocks.append([rit[0], n - 1 if n - 1 - rit[-1] <= 25 else rit[-1], "mantravidhi"])
     # (d) chapter titled as a stotra with no block found
     if not blocks and re.search(r"stotr|stav|stuti|aṣṭak", tl):
         blocks.append([0, n - 1, "hymn"])

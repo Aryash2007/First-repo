@@ -184,3 +184,11 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   not; harmful rites are translated as the text gives them, without endorsement. The Mantra-mahārṇava's long prose
   passages (yakṣiṇī, apsaras, kinnarī and Kātyāyanī rites, the Dhanadā procedure) carry an English summary,
   labelled as such. 26,796 records with English.
+- Release 18: compiler's English for every indexed verse of the Mantra-mahodadhi (1,658 verses, taraṅgas 1–24:
+  bhūtaśuddhi and the fire rite, Gaṇeśa, Kālī and Sumukhī, Tārā and Nīla-Sarasvatī, Chinnamastā, the yakṣiṇīs,
+  Bālā and Laghuśyāmā, Bagalāmukhī and Annapūrṇā, Vārāhī, Śrīvidyā and its nine enclosures, Hanumān, Viṣṇu,
+  Nṛsiṃha and Kṛṣṇa, the Sun, Mars and Vyāsa, Mahāmṛtyuñjaya, Kubera and Gaṅgā, Kārtavīrya and the lamp rite, the
+  six rites, Navārṇa and the Saptaśatī, the earthen liṅga, Yama and Citragupta, Āsurī, the yantras, daily
+  worship, the Damanaka and Pavitra festivals, and the purification of mantras). Coded extractions keep the decoded
+  mantra in brackets where it is clear; the Hindi glosses and Sanskrit commentary lines of the source are
+  translated and marked as such. 28,454 records with English.

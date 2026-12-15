@@ -192,3 +192,8 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   worship, the Damanaka and Pavitra festivals, and the purification of mantras). Coded extractions keep the decoded
   mantra in brackets where it is clear; the Hindi glosses and Sanskrit commentary lines of the source are
   translated and marked as such. 28,454 records with English.
+- Release 19: English for every indexed verse of the Prapañcasāra (262). Its OCR text is damaged in many places, so
+  these are labelled "compiler's rendering (OCR text damaged in places; approximate)", with unreadable stretches
+  marked. Of the books named in the request, every mantra compendium now has English except Kṛṣṇānanda's
+  Tantrasāra, whose Bengali-print OCR is too garbled for a verse translation; supplementary compendia outside the
+  76-book list (Puraścaryārṇava, Mantrakaumudī, Tantrarāja, Rudrayāmala and others) are still without English.

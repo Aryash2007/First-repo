@@ -150,3 +150,7 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   the mantra, japa kinds and counts, rosaries, viniyoga for health, planets, dreams, expiation), Śiva Purāṇa 1.17
   (praṇava and pañcākṣara, japa counts, puraścaraṇa) and Vāyavīya 7.2.12–14; GRETIL '<…>' editorial headings and
   'LiP, 1, 85 /' headers removed from verse texts. 21,507 records with English.
+- Release 13: compiler's English for the Nārada Purāṇa's Hanumān mantra chapter (1.74), Bhīṣma's hymn (MBh 12.47),
+  Vyāsa's Śatarudrīya (MBh 7.173), the end of Dakṣa's hymn (12.274), the Gaṅgā-sahasranāma (Skanda 4.29) and three
+  Purāṇa Śiva-sahasranāmas (Liṅga 1.65 and 1.98, Śiva 4.35); chapter headers after a separator line now removed too.
+  22,507 records with English.

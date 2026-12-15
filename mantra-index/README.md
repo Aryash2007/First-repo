@@ -27,7 +27,7 @@ that its sources do not say; where a record carries only the compiler's summary 
 | Strength tiers | A ≈ 6,400 · B ≈ 17,500 · C ≈ 37,800 · D ≈ 5,100 |
 | Explicit mantra formulas with tantric class | ≈ 810 |
 | Records with a prescribed japa / homa count | ≈ 5,100 |
-| Records with English translation | ≈ 21,500 (Itihāsa ≈ 1,230, incl. the whole Gītā, Viṣṇu- and Śiva-sahasranāma; Purāṇa ≈ 1,680, incl. the whole Devī-māhātmya, Lalitā-sahasranāma and the Pañcākṣara chapters of the Liṅga and Śiva Purāṇas; Tantra ≈ 250) |
+| Records with English translation | ≈ 22,500 (Itihāsa ≈ 1,480, incl. the whole Gītā, both Mahābhārata Śiva-sahasranāmas, the Viṣṇu-sahasranāma, Bhīṣma's hymn and Vyāsa's Śatarudrīya; Purāṇa ≈ 2,420, incl. the whole Devī-māhātmya, the Lalitā-, Gaṅgā- and the Liṅga and Śiva Purāṇa Śiva-sahasranāmas and the Pañcākṣara chapters; Tantra ≈ 250) |
 | Explicit formulas with a word-by-word meaning | ≈ 680 |
 
 ## How to read a record

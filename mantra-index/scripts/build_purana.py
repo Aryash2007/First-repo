@@ -32,6 +32,7 @@ OM = re.compile(r"(?:^|[\s/])(?:oṃ|om|ॐ)(?:\s|$)")
 FORMULA = re.compile(r"(?:āya|aye|āyai|yai|ebhyaḥ|ābhyaḥ|āyaiḥ)\s+(?:namaḥ|svāhā|vauṣaṭ|vaṣaṭ|svadhā)\b")
 NAMELIST = re.compile(r"nāmasahasr|sahasranām|nāmnāṃ sahasr|nāmnām sahasr|aṣṭottaraśat|nāmāṣṭaśat|nāmnām aṣṭaśat|nāmnāṃ śat|śatanām|nāmāṣṭak|dvādaśanām|nāmāṣṭottar|ṣoḍaśanām|nāmāni (?:vakṣyāmi|śṛṇu)")
 KAVACA = re.compile(r"kavac|pañjar|vajrapañjar")
+KAVACA_NEAR = re.compile(r"kavac|pañjar|varma|rakṣāṃ|rakṣām|rakṣāyai|rakṣārth")  # announcement of a protective hymn
 STOTRAW = re.compile(r"stotr|stav|stuti|stuv|aṣṭak|hṛday|gītā|mantr|vidyā|japy")
 DEITIES = [
     ("Viṣṇu", r"viṣṇ|hari|nārāyaṇ|vāsudev|keśav|govind|mādhav|janārdan|acyut|puruṣottam|hṛṣīkeś|padmanābh|dāmodar|trivikram|vaikuṇṭh|cakrapāṇ"),
@@ -98,6 +99,70 @@ def hymn_score(t):
     return s - 1.6 * bool(NARR.search(t))
 
 
+NARR = re.compile(r"(?:ām āsa|āmāsa|ayāṃ cakre|ayāṃcakre)\b|\b(?:abravīt|abruvan|uvāca|ūcuḥ|jagāma|jagmuḥ|babhūva|babhūvuḥ|"
+                  r"cakāra|cakruḥ|dadau|dadṛśe|dṛṣṭvā|śrutvā|gatvā|kṛtvā|tataḥ|tatas|tadā|atha|sma|āsīt|āsan|abhavat|prāha|"
+                  r"provāca|vākyam|vacanam)\b")
+
+
+def narr_rate(txt):
+    """Share of verses with a narrative verb or connective: low in name-litanies, high in stories."""
+    return sum(1 for t in txt if NARR.search(t)) / max(1, len(txt))
+
+
+TOC = re.compile(r"kath|ākhyān|māhātmy|tīrth|kīrtan|varṇan|nirūpaṇ|khaṇḍ|adhyāy")
+
+
+def names_stretch(txt, a0, end, minlen):
+    """Longest stretch in txt[a0:end+1] whose 8-verse windows are mostly free of narrative verbs, if long and clean enough.
+    A story that mentions 'a thousand names' has narrative verbs throughout; a table of contents (lists of shrines and
+    chapters, e.g. Nārada 1.104) is a list but of kathā / tīrtha / māhātmya, so it is refused too."""
+    flags = [1 if NARR.search(t) else 0 for t in txt]
+    best, k = None, a0
+    while k <= end:
+        if sum(flags[k:k + 8]) / len(flags[k:k + 8]) < 0.5:
+            j = k
+            while j + 1 <= end and sum(flags[j + 1:j + 9]) / len(flags[j + 1:j + 9]) < 0.5:
+                j += 1
+            s0, e0 = k, min(end, j + 7)
+            while s0 < e0 and flags[s0]:
+                s0 += 1
+            while e0 > s0 and flags[e0]:
+                e0 -= 1
+            if best is None or e0 - s0 > best[1] - best[0]:
+                best = (s0, e0)
+            k = j + 1
+        else:
+            k += 1
+    if not best or best[1] - best[0] + 1 < minlen:
+        return None
+    n = best[1] - best[0] + 1
+    if sum(flags[best[0]:best[1] + 1]) / n >= 0.25 or sum(1 for t in txt[best[0]:best[1] + 1] if TOC.search(t)) / n >= 0.3:
+        return None
+    return best
+
+
+RITUAL = re.compile(r"āvāhy|āvāhay|avaguṇṭh|mūlamantr|mūlena|nyaset|vinyas|mudrayā|arghyaṃ|pādyaṃ|ācamanīy|naivedy|"
+                    r"visarjay|upacār|āvaraṇ|aṅgāni|dhyātvā|japet|juhuyāt|homay|yajet|pūjayet|arcayet|svāhā|phaṭ|vidmahe|bīja")
+
+
+PROTECT = re.compile(r"pātu|pātv|pāntu|pāyā[tdnc]|(?<!bh)avatu|(?<!bh)avatv|'vatu|'vatv|(?<![bdhk])avyā[tdnc]|'vyā[tdnc]|avatā[tdj]|"
+                     r"rakṣatu|rakṣatv|rakṣantu|gopāyatu|trāyatām|punātu")  # sandhi forms too: pāyān, rakṣatvasau, 'vatu, pātvapathyād
+
+
+def protect_runs(txt):
+    """Runs of at least four verses (gaps of up to two) that ask a deity to protect a part of the body or a quarter."""
+    hits = [k for k, t in enumerate(txt) if PROTECT.search(t)]
+    runs, i = [], 0
+    while i < len(hits):
+        j = i
+        while j + 1 < len(hits) and hits[j + 1] - hits[j] <= 3:
+            j += 1
+        if j - i + 1 >= 4:
+            runs.append((hits[i], hits[j]))
+        i = j + 1
+    return runs
+
+
 def blocks_for_chapter(vs, title):
     n = len(vs)
     txt = [v["text"] for v in vs]
@@ -139,13 +204,32 @@ def blocks_for_chapter(vs, title):
             i += 1
     # (b) name litanies
     tl = title or ""
-    ann = next((k for k, t in enumerate(txt) if NAMELIST.search(t)), None)
+    ann = next((k for k, t in enumerate(txt) if NAMELIST.search(t) and "nām" in t), None)
     if NAMELIST.search(tl) or ann is not None:
-        blocks.append([ann if ann is not None else 0, n - 1, "names"])
-    # (c) kavaca / pañjara
-    kv = [k for k, t in enumerate(txt) if KAVACA.search(t)]
-    if KAVACA.search(tl) or len(kv) >= 3:
-        blocks.append([kv[0] if kv and not KAVACA.search(tl) else 0, n - 1, "kavaca"])
+        end = n - 1
+        if ann is not None:  # a litany announced in the text runs about as long as its announced size, not to the chapter end
+            w = NAMELIST.search(txt[ann]).group(0)
+            cap = 330 if "sahasr" in w else 50 if re.search(r"śat|aṣṭottar", w) else 14 if re.search(r"aṣṭak|dvādaś|ṣoḍaś", w) else 45
+            end = min(n - 1, ann + cap)
+        a0 = ann if ann is not None else 0
+        seg = names_stretch(txt, a0, end, 4 if end - a0 <= 14 else 12)
+        if seg:  # the list itself, with its announcement when that is just before it
+            s0, e0 = seg
+            blocks.append([a0 if s0 - a0 <= 8 else s0, e0, "names"])
+    # (c) kavaca / pañjara: a run of 'may … protect (pātu)' verses announced as a kavaca nearby, or a chapter titled so.
+    # The word alone is not enough: it is also a warrior's armour, a name (Rukmakavaca) and the armour gesture of
+    # worship ('kavacenāvaguṇṭhayet').
+    for a, b in protect_runs(txt):
+        near = [k for k in range(max(0, a - 15), b + 1) if KAVACA_NEAR.search(txt[k])]
+        if near or KAVACA.search(tl):
+            ann = [k for k in near if k < a and a - k <= 6]
+            blocks.append([ann[0] if ann else a, b, "kavaca"])
+    if KAVACA.search(tl) and not any(x[2] == "kavaca" for x in blocks):
+        blocks.append([0, n - 1, "kavaca"])
+    # (e) worship procedure dense with mantra steps (invocation, nyāsa, mudrā, offerings, japa, homa)
+    rit = [k for k, t in enumerate(txt) if RITUAL.search(t)]
+    if len(rit) >= max(8, n // 6):
+        blocks.append([rit[0], rit[-1], "mantravidhi"])
     # (d) chapter titled as a stotra with no block found
     if not blocks and re.search(r"stotr|stav|stuti|aṣṭak", tl):
         blocks.append([0, n - 1, "hymn"])
@@ -162,9 +246,10 @@ def blocks_for_chapter(vs, title):
     merged = []
     for b in blocks:
         if merged and b[0] <= merged[-1][1] + 1:
-            merged[-1][1] = max(merged[-1][1], b[1])
-            if b[2] != "hymn":
-                merged[-1][2] = b[2]
+            m = merged[-1]
+            if b[2] != "hymn" and (m[2] == "hymn" or b[1] - b[0] > m[1] - m[0]):
+                m[2] = b[2]  # the larger specific block names the merged passage; a small kavaca inside a litany does not
+            m[1] = max(m[1], b[1])
         else:
             merged.append(list(b))
     return merged

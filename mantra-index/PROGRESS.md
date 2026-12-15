@@ -146,3 +146,7 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   with the query, then tier. Checked in headless Chromium: no console errors.
 - Release 11: compiler's English for the Mahābhārata's Viṣṇu-sahasranāma (13.135) and Śiva-sahasranāma (13.17,
   incl. the starred passages) in notes/epic_english.tsv; 20,949 records with English.
+- Release 12: compiler's English for the three Pañcākṣara (namaḥ śivāya) passages — Liṅga 1.85 (rules, nyāsa, receiving
+  the mantra, japa kinds and counts, rosaries, viniyoga for health, planets, dreams, expiation), Śiva Purāṇa 1.17
+  (praṇava and pañcākṣara, japa counts, puraścaraṇa) and Vāyavīya 7.2.12–14; GRETIL '<…>' editorial headings and
+  'LiP, 1, 85 /' headers removed from verse texts. 21,507 records with English.

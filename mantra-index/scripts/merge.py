@@ -84,6 +84,11 @@ def search_key(r):
 
 JUNK_IAST = [
     (re.compile(r"_{5,}"), " "),
+    (re.compile(r"&?\blt;.{0,200}?&?gt;"), " "),                               # editorial heading '<pralaya and sṛṣṭi>'
+    (re.compile(r"^[^/]{0,120}?&?gt;\s*/?"), " "),                               # its orphaned end at a verse start
+    (re.compile(r"/?\s*&?\blt;[^/]{0,120}$"), " "),                              # its orphaned start at a verse end
+    (re.compile(r"^\s*[A-Za-z]{2,7},\s*\d+,\s*\d+\s*/"), " "),                   # chapter header 'LiP, 1, 85 /'
+
     (re.compile(r"\biti śrī[^/]{0,240}?(?:'?dh?yāyaḥ|adhyāyaḥ)"), " "),   # colophon of the previous chapter
     (re.compile(r"\S*tamo ?'?dh?yāyaḥ ?-+ ?\d+"), " "),                   # chapter header 'ekāśītitamo 'dhyāyaḥ- 81'
     (re.compile(r"[/.]*\s?\b[A-Za-z]{2,8}_\d+\.\s?\d+[a-z]{0,2}\b"), " "),  # GRETIL line marker 'MarkP_86. 6', 'BrP_33.22a'

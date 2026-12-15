@@ -169,3 +169,10 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   six Upaniṣads) now carry an IAST transliteration. English added: Garuḍa and Padma Viṣṇu-sahasranāmas, Padma 7.17,
   Nārada 1.77, 1.82, 1.83, 1.89, Matsya 93, Skanda 1.17, the Mahābhārata appendix Śiva-sahasranāma (12 App. 28),
   Īśa and Māṇḍūkya. 24,741 records with English.
+- Release 16: kavaca passages carry the Sanskrit genre word in their names (search 'kavaca' finds them); new deities
+  Kārtavīrya and Dattātreya, and the planet (Navagraha) deity no longer triggered by any mention of 'graha' or 'ketu';
+  mantra-rule passages run to the chapter's end when the rite continues there; the Śaṅkara commentary interleaved in
+  the Taittirīya records removed; nasal marks of the Mahānārāyaṇa source fixed; search ranks an exact phrase first.
+  Compiler's English completes the principal Upaniṣads: Kaṭha, Aitareya, Taittirīya, Muṇḍaka, Kauṣītaki,
+  Śvetāśvatara, Chāndogya and Bṛhadāraṇyaka gaps, and the whole Mahānārāyaṇa (1,609 of 1,613 Upaniṣad records).
+  25,461 records with English.

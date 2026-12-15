@@ -508,9 +508,9 @@
   {
    "key": "BrahmaP",
    "book": "Brahma Purāṇa",
-   "count": 572,
+   "count": 578,
    "file": "BrahmaP.json",
-   "with_use": 572
+   "with_use": 578
   },
   {
    "key": "ViP",
@@ -522,23 +522,23 @@
   {
    "key": "SivP",
    "book": "Śiva Purāṇa (Vidyeśvara & Vāyavīya saṃhitās)",
-   "count": 2530,
+   "count": 2567,
    "file": "SivP.json",
-   "with_use": 2530
+   "with_use": 2567
   },
   {
    "key": "BhP",
    "book": "Bhāgavata Purāṇa",
-   "count": 825,
+   "count": 827,
    "file": "BhP.json",
-   "with_use": 825
+   "with_use": 827
   },
   {
    "key": "NarP",
    "book": "Nārada Purāṇa",
-   "count": 4090,
+   "count": 4199,
    "file": "NarP.json",
-   "with_use": 4090
+   "with_use": 4199
   },
   {
    "key": "MarkP",
@@ -550,30 +550,30 @@
   {
    "key": "AgniP",
    "book": "Agni Purāṇa",
-   "count": 1783,
+   "count": 1895,
    "file": "AgniP.json",
-   "with_use": 1783
+   "with_use": 1895
   },
   {
    "key": "LiP",
    "book": "Liṅga Purāṇa",
-   "count": 1726,
+   "count": 1778,
    "file": "LiP.json",
-   "with_use": 1726
+   "with_use": 1778
   },
   {
    "key": "SkP",
    "book": "Skanda Purāṇa (Adhy. 1–31 & Revākhaṇḍa)",
-   "count": 2879,
+   "count": 2928,
    "file": "SkP.json",
-   "with_use": 2879
+   "with_use": 2928
   },
   {
    "key": "VamP",
    "book": "Vāmana Purāṇa",
-   "count": 238,
+   "count": 239,
    "file": "VamP.json",
-   "with_use": 238
+   "with_use": 239
   },
   {
    "key": "KurmP",
@@ -585,30 +585,30 @@
   {
    "key": "MatsP",
    "book": "Matsya Purāṇa (Adhy. 1–176)",
-   "count": 434,
+   "count": 441,
    "file": "MatsP.json",
-   "with_use": 434
+   "with_use": 441
   },
   {
    "key": "GarP",
    "book": "Garuḍa Purāṇa",
-   "count": 1266,
+   "count": 1301,
    "file": "GarP.json",
-   "with_use": 1266
+   "with_use": 1301
   },
   {
    "key": "BndP",
    "book": "Brahmāṇḍa Purāṇa",
-   "count": 726,
+   "count": 727,
    "file": "BndP.json",
-   "with_use": 726
+   "with_use": 727
   },
   {
    "key": "BVP",
    "book": "Brahmavaivarta Purāṇa",
-   "count": 1834,
+   "count": 1862,
    "file": "BVP.json",
-   "with_use": 1834
+   "with_use": 1862
   },
   {
    "key": "PadmaP",
@@ -620,9 +620,9 @@
   {
    "key": "BhavP",
    "book": "Bhaviṣya Purāṇa",
-   "count": 1519,
+   "count": 1600,
    "file": "BhavP.json",
-   "with_use": 1519
+   "with_use": 1600
   },
   {
    "key": "VarP",
@@ -760,9 +760,9 @@
   {
    "key": "RudY",
    "book": "Rudrayāmala, Uttaratantra (OCR of R. P. Tripathi's edition; may contain OCR errors)",
-   "count": 3054,
+   "count": 3050,
    "file": "RudY.json",
-   "with_use": 3054
+   "with_use": 3050
   },
   {
    "key": "PrapS",

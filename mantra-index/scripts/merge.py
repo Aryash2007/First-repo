@@ -181,7 +181,7 @@ def clean_debris(r):
                 r[f] = strip_commentary(r[f])
     for f in ("devanagari", "iast"):
         t = r.get(f) or ""
-        t2 = t
+        t2 = t.replace("{\\m+}", "ṃ" if f == "iast" else "ं")  # anusvāra variant written '{\m+}' in the MNU source
         for rx, rep in DEBRIS:
             t2 = rx.sub(rep, t2)
         t2 = _tidy(t2) if t2 != t else t

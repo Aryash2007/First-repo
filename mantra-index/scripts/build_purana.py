@@ -44,7 +44,8 @@ DEITIES = [
     ("Agni", r"\bagn(?:e|aye|iḥ)\b|hutāśan|vahn|pāvak|jātaved|vaiśvānar"), ("Skanda", r"skand|kumār(?:a|āya)\b|guh(?:a|āya)\b|kārttikey|ṣaṇmukh|senān"),
     ("Brahmā", r"brahm(?:an|ā|aṇe)\b|pitāmah|caturmukh|hiraṇyagarbh|virañc|kamalāsan"), ("Gaṅgā", r"gaṅg|jāhnav|bhāgīrath"),
     ("Hanumān", r"hanum|āñjaney|mārut(?:e|i)\b|vāyuputr|pavanasut"), ("Garuḍa", r"garuḍ|vainatey|suparṇ|tārkṣy"),
-    ("Navagraha", r"navagrah|grahāḥ|śan(?:aiścar|ai)|rāhu|ketu|aṅgārak|bṛhaspat|budh(?:a|āya)\b"), ("Tulasī", r"tulas"),
+    ("Navagraha", r"navagrah|śanaiścar|\brāhu|aṅgārak|bṛhaspat|\bbudh(?:a|āya)\b"), ("Tulasī", r"tulas"),  # not 'grahāḥ' (seizers), 'ketu' (banner)
+    ("Kārtavīrya", r"kārtavīry|haihay|sahasrārjun"), ("Dattātreya", r"dattātrey"),
     ("Yamunā", r"yamun|kālind"), ("Pitṛs", r"pitṛ|pitar|pitṝ"), ("Yama", r"\byam(?:a|āya)\b|dharmarāj|vaivasvat"),
 ]
 SRC = "GRETIL (CC BY-NC-SA)"
@@ -263,6 +264,8 @@ def blocks_for_chapter(vs, title):
 
 
 MVIDHI = re.compile(r"puraścaraṇ|daśāṃś|lakṣa\w* jap|jap\w* lakṣ|ayutaṃ jap|mantroddhār|ṛṣiś chand|ṛṣiśchand|bījaṃ śakti|aṅganyās|ṣaḍaṅg|mantrarāj|mantraṃ vakṣy|mantro 'yaṃ|ity ayaṃ mantr|vahnijāyā|vahnivallabh|māyābīj|tārādy|praṇavādy|dhyānam ucyate|dhyāyet")
+KIND_NAME = {"mantravidhi": "Mantra-śāstra rules (mantra-vidhi)", "hymn": "Hymn of praise (stotra)",
+             "names": "Litany of names (nāmāvalī)", "kavaca": "Kavaca (protective armour-hymn)"}  # Sanskrit word for search
 KIND_EN = {"mantravidhi": "Mantra-śāstra rules (mantra, seer/metre/deity, nyāsa, dhyāna, japa count, homa)", "hymn": "Hymn of praise", "names": "Litany of names (nāmāvalī / sahasranāma)", "kavaca": "Protective armour-hymn (kavaca)",
            "mantra": "Mantra"}
 
@@ -403,7 +406,7 @@ def build_one(key, verses, bno, bname, src):
             ref0, ref1 = seg[0]["ref"], seg[-1]["ref"]
             gkey = f"PUR:{key}:{ref0}"
             name = (tname + " — " if tname and STOTRAW.search(tname + kind) else "") + \
-                   f"{KIND_EN[kind].split(' (')[0]}{' to ' + deity if deity else ''} ({key} {ref0}–{ref1.split('.')[-1]})"
+                   f"{KIND_NAME[kind]}{' to ' + deity if deity else ''} ({key} {ref0}–{ref1.split('.')[-1]})"
             u = use_from(ph, kind, deity, speaker, f"{bname} {ref0}–{ref1}", bno, gkey=gkey, ctx=alltext[:4000])
             for v in seg:
                 in_block.add(v["ref"])

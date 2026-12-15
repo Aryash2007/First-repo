@@ -151,8 +151,34 @@ DEBRIS = [  # editorial debris of the online sources, in every collection (Devan
 ]
 
 
+MARK = re.compile(r"\|\|\s*[0-9०-९]+\s*\|\||॥\s*[0-9०-९]+\s*॥")
+
+
+def strip_commentary(t):
+    """The Taittirīya source carries Śaṅkara's bhāṣya after the root text: after a '|| 1 ||' marker it repeats the
+    opening words (the lemma) or ends '…bhāṣyam'. Keep the root text only."""
+    parts = MARK.split(t)
+    if len(parts) < 2:
+        return t
+    head = parts[0].split()
+    keep = [parts[0]]
+    for seg in parts[1:]:
+        w = seg.split()
+        lemma = len(w) >= 2 and len(head) >= 2 and w[0].strip("|,") == head[0].strip("|,") and w[1][:4] == head[1][:4]
+        if lemma or "bhāṣya" in seg or "भाष्य" in seg:
+            break
+        keep.append(seg)
+    if len(keep) == len(parts):
+        return t
+    return " || ".join(x.strip().strip("|").strip() for x in keep if x.strip().strip("|").strip()) + " ||"
+
+
 def clean_debris(r):
     """Strip link, footnote and heading debris; give records that have only Devanagari an IAST transliteration."""
+    if r.get("id", "").startswith("TU "):
+        for f in ("iast", "devanagari"):
+            if r.get(f):
+                r[f] = strip_commentary(r[f])
     for f in ("devanagari", "iast"):
         t = r.get(f) or ""
         t2 = t

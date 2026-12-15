@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Viniyoga Mantra Index</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,9 +284,12 @@ section.about p, section.about ul { margin: 0 0 8px; color: var(--muted); }
     if (q && q.length) {
       // name containing every term first; then a name that begins with the first term; then strength tier; then records
       // that have uses
+      // a verse that begins with (or contains) the typed words as a phrase comes before other matches
+      const ph = q.join(" ");
       const rank = (x) => { const n = fold(x.r[1] || ""); let s = 0; for (const t of q) if (!n.includes(t)) { s = 1; break; }
         const starts = n.startsWith(q[0]) ? 0 : 1;
-        return s * 100 + starts * 20 + ({ A: 0, B: 1, C: 2, D: 3 }[x.r[9]] ?? 3) * 5 + (x.r[12] ? 0 : 1); };
+        const flat = x.r[15] || "", phrase = q.length > 1 ? (flat.startsWith(ph) ? 0 : flat.includes(ph) ? 1 : 2) : 0;
+        return s * 100 + phrase * 30 + starts * 20 + ({ A: 0, B: 1, C: 2, D: 3 }[x.r[9]] ?? 3) * 5 + (x.r[12] ? 0 : 1); };
       current = current.map((x, i) => [rank(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((y) => y[2]);
     }
     $("count").textContent = current.length.toLocaleString();

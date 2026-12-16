@@ -197,3 +197,10 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   marked. Of the books named in the request, every mantra compendium now has English except Kṛṣṇānanda's
   Tantrasāra, whose Bengali-print OCR is too garbled for a verse translation; supplementary compendia outside the
   76-book list (Puraścaryārṇava, Mantrakaumudī, Tantrarāja, Rudrayāmala and others) are still without English.
+- Release 20: an English summary for every indexed passage of Kṛṣṇānanda's Tantrasāra (743 records: the
+  preliminaries, initiation, the Mātṛkā and bhūtaśuddhi, then the mantras of Bhuvaneśvarī, Śūlinī, Durgā,
+  Mahiṣamardinī, Jayadurgā, Nityā and Vajraprastāriṇī, Sarasvatī/Vāgīśvarī and Pārijāta-Sarasvatī, the Gaṇapati
+  family (Mahāgaṇapati, Heramba, Kṣipraprasāda, Haridrā and Ucchiṣṭa Gaṇeśa), Lakṣmī and Mahālakṣmī). The Bengali-
+  print OCR is too garbled for a verse translation, so each is labelled "compiler's summary of the passage (OCR text
+  damaged)"; mantras are given decoded where the extraction is clear and marked "(?)" where not. With this, every
+  mantra compendium named in the request has English. 29,459 records with English.

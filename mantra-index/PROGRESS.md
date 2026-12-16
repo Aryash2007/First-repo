@@ -218,3 +218,7 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
 - Release 23: the rest of the Vaikhānasa Mantrapraśna (all 609 indexed passages now have English; praśna 7's
   obscure oblation hymn to Viṣṇu as the Supreme Self, in two recensions, is summarised and labelled approximate).
   The Mantrakaumudī (1,257 passages) is in progress.
+- Release 24: English for the whole Mantrakaumudī (all 1,257 indexed passages), including its closing catalogue of
+  coded mantras (chapter 36: Dhūmāvatī, Durgā, Śūlinī, Chinnamastā, Tripurabhairavī, the Śrīvidyā kūṭas, Mahākālī,
+  Mātaṅgī, Gaṇapati, Rāma, Varāha, Nṛsiṃha, Gopāla-Kṛṣṇa, Dakṣiṇāmūrti, Aghora-astra and others), each decoded where
+  the code is clear and marked "(?)" where it is not. 32,789 records with English. The Tantrarāja is in progress.

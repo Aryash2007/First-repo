@@ -211,3 +211,7 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   glosses) are translated and marked as commentary; coded name- and seed-mantras are given decoded with their
   meaning (e.g. the Lakṣmī-tantra's Śrī-sūkta name-mantras, the Ahirbudhnya weapon-mantras). 30,574 records with
   English.
+- Release 22: English for every indexed passage of the Sātvata Saṃhitā (349; most records are lines of Alaśiṅga
+  Bhaṭṭa's commentary, so those carry a labelled summary, the verses a translation) and for most of the Vaikhānasa
+  Mantrapraśna (473 of 609: the index lines are described as such; the long lists of invocation, svāhā and namaḥ
+  formulas are rendered name by name; quoted Vedic verses are translated or identified). 31,396 records with English.

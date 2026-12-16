@@ -204,3 +204,10 @@ build_rv.py → rv.jsonl · build_rv_full.py → rv_full.jsonl (+ Sāyaṇa + �
   print OCR is too garbled for a verse translation, so each is labelled "compiler's summary of the passage (OCR text
   damaged)"; mantras are given decoded where the extraction is clear and marked "(?)" where not. With this, every
   mantra compendium named in the request has English. 29,459 records with English.
+- Release 21: English for every indexed verse of the smaller Āgamas and Saṃhitās — the Ahirbudhnya (206), Jayākhya
+  (269) and Lakṣmī-tantra (322) Saṃhitās, the Tripurā-rahasya (11), the Kāmika (54), Kāraṇa (25), Raurava (109) and
+  Ajita (22) Āgamas, and the remaining gaps of the Kulārṇava (57) and Mahānirvāṇa (40). The Raurava and Ajita scans
+  are damaged OCR, so those are labelled approximate; commentary lines (the Lakṣmī-tantra's, the edition's Hindi
+  glosses) are translated and marked as commentary; coded name- and seed-mantras are given decoded with their
+  meaning (e.g. the Lakṣmī-tantra's Śrī-sūkta name-mantras, the Ahirbudhnya weapon-mantras). 30,574 records with
+  English.
